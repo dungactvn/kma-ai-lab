@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khóa API · KMAI</title><link rel="stylesheet" href="/static/app.css"></head>
+<body><main class="content"><a href="/">← Về KMAI</a><h1>Khóa API</h1>
+<p>Khóa được lưu trong api_keys.local.json trên máy chạy KMAI. Ollama dùng được riêng.</p>
+<div id="forms"></div><p id="status" role="status"></p>
+<template id="provider"><form class="card pad"><h2></h2><p class="state"></p><label>Khóa mới
+<input class="control" type="password" autocomplete="off" maxlength="512" spellcheck="false"></label>
+<button class="btn" type="submit">Lưu khóa</button>
+<button class="btn" type="button" data-action="check">Kiểm tra kết nối</button>
+<button class="btn" type="button" data-action="delete">Xóa khóa cục bộ</button></form></template>
+<script src="/static/keys.js"></script></main></body></html>

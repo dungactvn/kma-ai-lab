@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+
+targets.local.json
+api_keys.local.json
+api_keys.local.*.tmp
+
+.env
+.env.*
+!.env.example
+
+/psca_clean/**/output/
+/psca_clean/**/cache/
+/psca_clean/**/logs/
+
+# Ban sao luu va goi cuc bo
+.kmai-*-backup/
+*.before-*
+*.zip
+*.patch
+/psca_clean/**/input/
+/psca_clean/**/*.log
+/psca_clean/**/*.jsonl
+*.bak-*
