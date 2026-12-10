@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KMAI · Thực nghiệm sạch</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main class="content">
+  <h1>Thực nghiệm sạch</h1>
+  <section class="card pad">
+    <h2>Chạy truy hồi</h2>
+    <form id="run">
+      <label>Bộ dữ liệu
+        <select name="dataset"><option value="smoke">Mẫu 5 câu</option><option value="multihop-clean">MultiHop-RAG · 25 câu</option></select>
+      </label>
+      <label>Phương pháp
+        <select name="mode"><option value="bm25">BM25</option><option value="hybrid">RAG phẳng lai</option><option value="local">GraphRAG Local</option></select>
+      </label>
+      <label>Mô hình
+        <select name="model"><option value="mistral">Mistral 7B</option><option value="qwen">Qwen2.5 7B</option></select>
+      </label>
+      <button class="btn" type="submit">Chạy</button>
+    </form>
+    <p id="run-status" role="status"></p>
+  </section>
+  <section class="card pad">
+    <h2>Mở báo cáo KMAI</h2>
+    <label>Tệp JSON <input id="report-file" type="file" accept=".json,application/json"></label>
+    <p id="report-status" role="status"></p>
+    <div id="report"></div>
+  </section>
+</main>
+<script src="/static/clean.js"></script>
+</body>
+</html>
