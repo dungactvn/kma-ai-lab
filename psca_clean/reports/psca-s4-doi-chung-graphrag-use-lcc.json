@@ -1,0 +1,1672 @@
+{
+  "schema_version": 1,
+  "dataset_id": "psca-s4-clean-smoke-v1",
+  "origin": "measured",
+  "summary": {
+    "Mistral 7B · GraphRAG Global · use_lcc=false": {
+      "expected_rows": 5,
+      "recorded_rows": 5,
+      "generation_ok": 5,
+      "retrieval_only": 0,
+      "errors": 0,
+      "source_hits": null,
+      "source_checked": 0,
+      "graded": 5,
+      "correct": 0,
+      "accuracy_on_graded": 0.0
+    },
+    "Mistral 7B · GraphRAG Global · use_lcc=true": {
+      "expected_rows": 5,
+      "recorded_rows": 5,
+      "generation_ok": 5,
+      "retrieval_only": 0,
+      "errors": 0,
+      "source_hits": null,
+      "source_checked": 0,
+      "graded": 5,
+      "correct": 0,
+      "accuracy_on_graded": 0.0
+    },
+    "Mistral 7B · GraphRAG Local · use_lcc=false": {
+      "expected_rows": 5,
+      "recorded_rows": 5,
+      "generation_ok": 5,
+      "retrieval_only": 0,
+      "errors": 0,
+      "source_hits": 5,
+      "source_checked": 5,
+      "graded": 5,
+      "correct": 3,
+      "accuracy_on_graded": 0.6
+    },
+    "Mistral 7B · GraphRAG Local · use_lcc=true": {
+      "expected_rows": 5,
+      "recorded_rows": 5,
+      "generation_ok": 5,
+      "retrieval_only": 0,
+      "errors": 0,
+      "source_hits": 2,
+      "source_checked": 5,
+      "graded": 5,
+      "correct": 2,
+      "accuracy_on_graded": 0.4
+    },
+    "Qwen2.5 7B · GraphRAG Global · use_lcc=false": {
+      "expected_rows": 5,
+      "recorded_rows": 5,
+      "generation_ok": 5,
+      "retrieval_only": 0,
+      "errors": 0,
+      "source_hits": null,
+      "source_checked": 0,
+      "graded": 5,
+      "correct": 2,
+      "accuracy_on_graded": 0.4
+    },
+    "Qwen2.5 7B · GraphRAG Global · use_lcc=true": {
+      "expected_rows": 5,
+      "recorded_rows": 5,
+      "generation_ok": 5,
+      "retrieval_only": 0,
+      "errors": 0,
+      "source_hits": null,
+      "source_checked": 0,
+      "graded": 5,
+      "correct": 2,
+      "accuracy_on_graded": 0.4
+    },
+    "Qwen2.5 7B · GraphRAG Local · use_lcc=false": {
+      "expected_rows": 5,
+      "recorded_rows": 5,
+      "generation_ok": 5,
+      "retrieval_only": 0,
+      "errors": 0,
+      "source_hits": 5,
+      "source_checked": 5,
+      "graded": 5,
+      "correct": 5,
+      "accuracy_on_graded": 1.0
+    },
+    "Qwen2.5 7B · GraphRAG Local · use_lcc=true": {
+      "expected_rows": 5,
+      "recorded_rows": 5,
+      "generation_ok": 5,
+      "retrieval_only": 0,
+      "errors": 0,
+      "source_hits": 3,
+      "source_checked": 5,
+      "graded": 5,
+      "correct": 3,
+      "accuracy_on_graded": 0.6
+    }
+  },
+  "rows": [
+    {
+      "system": "Mistral 7B · GraphRAG Global · use_lcc=false",
+      "question_id": "Q01",
+      "question": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là gì?",
+      "reference_answer": "A101",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "I am sorry but I am unable to answer this question given the provided data.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Hoc Vien Minh Hai Community: Consultation for Course Registration",
+        "Student Library Borrowing Community",
+        "Thứ Ba and Đào Tạo",
+        "An Binch Building and Room A101"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Global · use_lcc=false",
+      "question_id": "Q02",
+      "question": "Văn phòng đào tạo tiếp nhận hồ sơ vào thứ mấy?",
+      "reference_answer": "Thứ Ba",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D02"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "I am sorry but I am unable to answer this question given the provided data.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Hoc Vien Minh Hai Community: Consultation for Course Registration",
+        "Student Library Borrowing Community",
+        "Thứ Ba and Đào Tạo",
+        "An Binch Building and Room A101"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Global · use_lcc=false",
+      "question_id": "Q03",
+      "question": "Thư viện mở cửa lúc mấy giờ? Trả lời theo định dạng HH:MM.",
+      "reference_answer": "08:00",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "I am sorry but I am unable to answer this question given the provided data.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Hoc Vien Minh Hai Community: Consultation for Course Registration",
+        "Student Library Borrowing Community",
+        "Thứ Ba and Đào Tạo",
+        "An Binch Building and Room A101"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Global · use_lcc=false",
+      "question_id": "Q04",
+      "question": "Mỗi sinh viên được mượn tối đa bao nhiêu cuốn sách cùng lúc?",
+      "reference_answer": "3 cuốn",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "I am sorry but I am unable to answer this question given the provided data.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Hoc Vien Minh Hai Community: Consultation for Course Registration",
+        "Student Library Borrowing Community",
+        "Thứ Ba and Đào Tạo",
+        "An Binch Building and Room A101"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Global · use_lcc=false",
+      "question_id": "Q05",
+      "question": "Buổi tư vấn đăng ký học phần diễn ra ở tòa nhà nào?",
+      "reference_answer": "Tòa nhà An Bình",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01",
+        "D04"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "I am sorry but I am unable to answer this question given the provided data.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Hoc Vien Minh Hai Community: Consultation for Course Registration",
+        "Student Library Borrowing Community",
+        "Thứ Ba and Đào Tạo",
+        "An Binch Building and Room A101"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Global · use_lcc=true",
+      "question_id": "Q01",
+      "question": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là gì?",
+      "reference_answer": "A101",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "Phòng tổ chức buổi tư vấn đăng ký học phần là một không gian cho phép học sinh gặp với tư vấn viên để thảo luận và hoàn thành quá trình đăng ký học phần cho kì học tới.\n\nPhòng này được thiết kế để giúp học sinh đẩy nhanh và hiệu quả các quá trình đăng ký học phần, đảm bảo học sinh đã được đáp ứng được điều kiện tiên quyết và yêu cầu.\n\nCác tư vấn viên trong phòng này trách nhiệm để xem xét hồ sơ học sinh, thảo luận về các khóa học có sẵn, và cung cấp hướng dẫn cho việc chọn khóa học.\n\nKết cấu của phòng có thể khác nhau tùy thuộc vào trường học, nhưng thường gồm một bàn làm việc cho tư vấn viên và gồm có chỗ ngồi cho học sinh.\n\nHọc sinh được yêu cầu đưa theo hồ sơ học tập của mình, bao gồm các thông tin chứa trong chứng thư học tập và thông tin điều kiện tiên quyết, để hoàn thành quá trình đăng ký học phần.\n\n[Data: Reports (3, 2, 4, 1, 5)]",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Global · use_lcc=true",
+      "question_id": "Q02",
+      "question": "Văn phòng đào tạo tiếp nhận hồ sơ vào thứ mấy?",
+      "reference_answer": "Thứ Ba",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D02"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "I am sorry but I am unable to answer this question given the provided data.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Global · use_lcc=true",
+      "question_id": "Q03",
+      "question": "Thư viện mở cửa lúc mấy giờ? Trả lời theo định dạng HH:MM.",
+      "reference_answer": "08:00",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "I am sorry but I am unable to answer this question given the provided data.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Global · use_lcc=true",
+      "question_id": "Q04",
+      "question": "Mỗi sinh viên được mượn tối đa bao nhiêu cuốn sách cùng lúc?",
+      "reference_answer": "3 cuốn",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "I am sorry but I am unable to answer this question given the provided data.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Global · use_lcc=true",
+      "question_id": "Q05",
+      "question": "Buổi tư vấn đăng ký học phần diễn ra ở tòa nhà nào?",
+      "reference_answer": "Tòa nhà An Bình",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01",
+        "D04"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "I am sorry but I am unable to answer this question given the provided data.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Local · use_lcc=false",
+      "question_id": "Q01",
+      "question": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là gì?",
+      "reference_answer": "A101",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "answer_or_cli_output": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là phòng A101, nằm trong tòa nhà Học viện Minh Hải [Data: Entities (1, 15); Relationships (0)]. Trong một điều kiện chung, buổi tư vấn diễn ra thứ ba [Data: Sources (1)], nên phòng A101 là một điểm quan trọng trong quá trình đăng ký học phần [Data: Entities (+more)].",
+      "correct": 0,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community",
+        "Hoc Vien Minh Hai Community: Consultation for Course Registration",
+        "Thứ Ba and Đào Tạo",
+        "An Binch Building and Room A101"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Local · use_lcc=false",
+      "question_id": "Q02",
+      "question": "Văn phòng đào tạo tiếp nhận hồ sơ vào thứ mấy?",
+      "reference_answer": "Thứ Ba",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D02"
+      ],
+      "retrieved_doc_ids": [
+        "D02",
+        "D01",
+        "D03",
+        "D04"
+      ],
+      "answer_or_cli_output": "* The community centered around a consultation for course registration takes place on Thứ Ba (Third Day of the Week) [Data: Relationships (1)].\n* The consultation for course registration is happening at Room A101 in the Hoc Vien Minh Hai institution [Data: Relationships (0)].\n* The learning institution, Hoc Vien Minh Hai, is the main entity in this community and serves as the location for the consultation [Data: Entities (0)].\n* Room A101 plays a crucial role in facilitating the consultation process, and its efficiency and effectiveness could significantly impact the students' experience [Data: Relationships (0)].\n* Since the provided data does not specify any other entities or relationships, it is unclear if there are other rooms or individuals associated with the consultation [Data: Entities (+more)].",
+      "correct": 0,
+      "retrieved_chunks": [
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community",
+        "Hoc Vien Minh Hai Community: Consultation for Course Registration",
+        "Thứ Ba and Đào Tạo",
+        "An Binch Building and Room A101"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Local · use_lcc=false",
+      "question_id": "Q03",
+      "question": "Thư viện mở cửa lúc mấy giờ? Trả lời theo định dạng HH:MM.",
+      "reference_answer": "08:00",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "answer_or_cli_output": "Giờ mở cửa thư viện theo dữ liệu đã cung cấp là 8:00.\n\nTrích dẫn: \"Thư viện mở cửa lúc 08:00 [Data: Sources (2)].\"",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community",
+        "Hoc Vien Minh Hai Community: Consultation for Course Registration",
+        "Thứ Ba and Đào Tạo",
+        "An Binch Building and Room A101"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Local · use_lcc=false",
+      "question_id": "Q04",
+      "question": "Mỗi sinh viên được mượn tối đa bao nhiêu cuốn sách cùng lúc?",
+      "reference_answer": "3 cuốn",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D03",
+        "D02",
+        "D04"
+      ],
+      "answer_or_cli_output": "Mỗi sinh viên được mượn tối đa **3 cuốn sách** cùng lúc [Data: Entities (13)].\n\nĐây là một hạn chế quan trọng trong gian học thư viện, giúp đảm bảo rằng tất cả các sinh viên có thể truy cập được những tài liệu của thư viện với độ phẳng đối xứng.",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community",
+        "Hoc Vien Minh Hai Community: Consultation for Course Registration",
+        "Thứ Ba and Đào Tạo",
+        "An Binch Building and Room A101"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Local · use_lcc=false",
+      "question_id": "Q05",
+      "question": "Buổi tư vấn đăng ký học phần diễn ra ở tòa nhà nào?",
+      "reference_answer": "Tòa nhà An Bình",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01",
+        "D04"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D04",
+        "D03"
+      ],
+      "answer_or_cli_output": "Hội thoại tư vấn đăng ký học phần của Học viện Minh Hải diễn ra ở phòng A101, một phòng nằm trong tòa nhà An Bình. [Data: Sources (0)]\n\nTrong khi Học viện Minh Hải là điểm trung tâm của hội thoại, phòng A101 chính là khoảng trong đó những giáo viên và học sinh thực hiện quá trình tư vấn.\n\nNếu bạn có thắc mắc về hội thoại khác, hãy liên hệ với tổng đài Học viện Minh Hải để được hỗ trợ.",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        },
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community",
+        "Hoc Vien Minh Hai Community: Consultation for Course Registration",
+        "Thứ Ba and Đào Tạo",
+        "An Binch Building and Room A101"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Local · use_lcc=true",
+      "question_id": "Q01",
+      "question": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là gì?",
+      "reference_answer": "A101",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01"
+      ],
+      "retrieved_doc_ids": [
+        "D03"
+      ],
+      "answer_or_cli_output": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là một thuộc tính của `SINH VIÊN` (nhà sản xuất sinh viên) trong bảng `Entities`. Nhưng nguồn thông tin này không được cung cấp trong bảng hiện tại.\n\nTuy nhiên, ta có thể tìm hiểu thông tin về mã phòng tổ chức bằng cách xem qua một trong những nguồn thông tin bên dưới:\n\n- Một trong những nguồn có thể liên quan đến vấn đề này là bảng `Sources`. Nhưng nguồn thông tin cụ thể về mã phòng tổ chức không được chỉ ra trong bảng này.\n- Cũng có thể tìm hiểu thông tin về mã phòng tổ chức bằng cách tìm hiểu thêm về các mối quan hệ giữa `SINH VIÊN` và các `Relationships` khác. Nhưng lần này, nguồn thông tin về mã phòng tổ chức cũng không được chỉ ra trong bảng này.\n\nTa không có thông tin chính xác về mã phòng tổ chức đăng ký học phần. Nếu có thêm thông tin về mã phòng tổ chức, ta sẽ cố gắng cung cấp thông tin phù hợp.",
+      "correct": 0,
+      "retrieved_chunks": [
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Local · use_lcc=true",
+      "question_id": "Q02",
+      "question": "Văn phòng đào tạo tiếp nhận hồ sơ vào thứ mấy?",
+      "reference_answer": "Thứ Ba",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D02"
+      ],
+      "retrieved_doc_ids": [
+        "D03"
+      ],
+      "answer_or_cli_output": "Một văn phòng đào tạo nào đó tiếp nhận hồ sơ của học sinh theo quy định như sau:\n\n**Học sinh và quyền mượn sách**\n\nTrong văn phòng này, học sinh là những người quan trọng nhất. Mỗi học sinh được đánh giá và được cho phép mượn một số lượng đặt trước của sách. Điều này giúp đảm bảo rằng tất cả học sinh có thể trọng tâm vào cuốn sách mà họ muốn đọc. [Data: Entities (12)]\n\n**Số lượng sách mượn cho mỗi học sinh**\n\nSố lượng sách mỗi học sinh được cho phép mượn tại một thời điểm là một yếu tố quan trọng trong văn phòng đào tạo. Điều này giúp đảm bảo sự thông minh và thông minh trong văn phòng đào tạo. [Data: Entities (13)]\n\n**Cuốn sách được mượn bởi học sinh**\n\nCuốn sách được mượn bởi học sinh trong văn phòng này là các đối tượng quan trọng. Văn phòng đào tạo này có một tổng hợp lớn của các cuốn sách, mang lại cho học sinh các nguồn thông tin cho việc học tập. [Data: Entities (14)]\n\n**Quan hệ giữa học sinh và văn phòng**\n\nQuan hệ giữa học sinh và văn phòng là một yếu tố quan trọng trong môi trường học tập. Văn phòng đào tạo đưa ra những cuốn sách cho học sinh, trong khi học sinh đảm nhiệm quy định về việc mượn sách để đảm bảo rằng mọi người có thể trọng tâm vào cuốn sách mà họ muốn đọc. [Data: Relationships (2)]\n\n**Quy định về quá trình mượn sách**\n\nCó một số quy định về quá trình mượn sách trong văn phòng này, bao gồm quy định về số lượng sách mỗi học sinh được mượn tại một thời điểm. Những quy định này giúp đảm bảo sự thông minh và thông minh trong văn phòng đào tạo. [Data: Relationships (3)]\n\nThông tin trên đã được xác định theo các tham khảo dữ liệu cung cấp. Tuy nhiên, chưa có thông tin về thời điểm mà văn phòng nào đã tiếp nhận hồ sơ của học sinh.",
+      "correct": 0,
+      "retrieved_chunks": [
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Local · use_lcc=true",
+      "question_id": "Q03",
+      "question": "Thư viện mở cửa lúc mấy giờ? Trả lời theo định dạng HH:MM.",
+      "reference_answer": "08:00",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": [
+        "D03"
+      ],
+      "answer_or_cli_output": "The library opens at 08:00 AM. [Data: Sources (2)]",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Local · use_lcc=true",
+      "question_id": "Q04",
+      "question": "Mỗi sinh viên được mượn tối đa bao nhiêu cuốn sách cùng lúc?",
+      "reference_answer": "3 cuốn",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": [
+        "D03"
+      ],
+      "answer_or_cli_output": "Mỗi sinh viên được mượn tối đa **3 cuốn sách** cùng lúc [Data: Entities (13)].",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community"
+      ]
+    },
+    {
+      "system": "Mistral 7B · GraphRAG Local · use_lcc=true",
+      "question_id": "Q05",
+      "question": "Buổi tư vấn đăng ký học phần diễn ra ở tòa nhà nào?",
+      "reference_answer": "Tòa nhà An Bình",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01",
+        "D04"
+      ],
+      "retrieved_doc_ids": [
+        "D03"
+      ],
+      "answer_or_cli_output": "**Câu trả lời:**\n\n**Lớp học diễn ra ở tòa nhà thư viện.**\n\nLớp học được tiến hành trong tòa nhà thư viện, nơi mà các sinh viên có thể mượn các cuốn sách phù hợp với những học phần mà họ đăng ký.\n\n**[Data: Relationships (3)]**",
+      "correct": 0,
+      "retrieved_chunks": [
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Student Library Borrowing Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Global · use_lcc=false",
+      "question_id": "Q01",
+      "question": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là gì?",
+      "reference_answer": "A101",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là A101 [Data: Reports (1, 2)].\n\n---\n\n### Trích dẫn từ báo cáo phân tích:\nPhòng A101 là nơi tổ chức các buổi tư vấn đăng ký học phần [Data: Reports (1, 2)].",
+      "correct": 1,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community",
+        "Thư viện Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Global · use_lcc=false",
+      "question_id": "Q02",
+      "question": "Văn phòng đào tạo tiếp nhận hồ sơ vào thứ mấy?",
+      "reference_answer": "Thứ Ba",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D02"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "Văn phòng đào tạo tại Học viện Minh Hải tiếp nhận hồ sơ vào thứ Hai [Data: Reports (2, 1)].",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community",
+        "Thư viện Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Global · use_lcc=false",
+      "question_id": "Q03",
+      "question": "Thư viện mở cửa lúc mấy giờ? Trả lời theo định dạng HH:MM.",
+      "reference_answer": "08:00",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "Thư viện mở cửa lúc 08:00 [Data: Reports (0, 8, 13)].",
+      "correct": 1,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community",
+        "Thư viện Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Global · use_lcc=false",
+      "question_id": "Q04",
+      "question": "Mỗi sinh viên được mượn tối đa bao nhiêu cuốn sách cùng lúc?",
+      "reference_answer": "3 cuốn",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "Dữ liệu không trực tiếp cung cấp số lượng sách tối đa mà mỗi sinh viên được mượn cùng lúc. Theo thông tin có sẵn, Thư viện hoạt động trong khuôn khổ của các quy định quản lý thư viện, và thông thường, quy định về số lượng sách mượn được quản lý tại thư viện. Tuy nhiên, không có thông tin cụ thể về số lượng sách tối đa. [Data: Reports (8, 9, 10, 13)]\n\nĐể có được thông tin chính xác về quy định mượn sách của sinh viên, bạn có thể tham khảo quy chế hoặc chính sách mượn sách của Thư viện. Đây thường là tài liệu chính thức được nhà trường phát hành và cung cấp thông tin về các quy định chi tiết liên quan đến việc mượn sách.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community",
+        "Thư viện Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Global · use_lcc=false",
+      "question_id": "Q05",
+      "question": "Buổi tư vấn đăng ký học phần diễn ra ở tòa nhà nào?",
+      "reference_answer": "Tòa nhà An Bình",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01",
+        "D04"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "Buổi tư vấn đăng ký học phần diễn ra tại Phòng A101 [Data: Reports (1, 2, 4)].",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community",
+        "Thư viện Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Global · use_lcc=true",
+      "question_id": "Q01",
+      "question": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là gì?",
+      "reference_answer": "A101",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là A101 [Data: Reports (1, 0)].\n\n### Giải Thích\nPhòng A101 đã được xác định là nơi tổ chức buổi tư vấn đăng ký học phần tại Học viện Minh Hải. Điều này có thể hữu ích cho các sinh viên và học viên khi họ cần tìm hiểu thông tin chi tiết về các khóa học và quy trình đăng ký.",
+      "correct": 1,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Global · use_lcc=true",
+      "question_id": "Q02",
+      "question": "Văn phòng đào tạo tiếp nhận hồ sơ vào thứ mấy?",
+      "reference_answer": "Thứ Ba",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D02"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "Văn phòng đào tạo tại Học viện Minh Hải tiếp nhận hồ sơ vào thứ Hai [Data: Reports (1, 0)].",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Global · use_lcc=true",
+      "question_id": "Q03",
+      "question": "Thư viện mở cửa lúc mấy giờ? Trả lời theo định dạng HH:MM.",
+      "reference_answer": "08:00",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "Dữ liệu hiện tại không cung cấp thông tin về thời gian mở cửa của thư viện Học viện Minh Hải. Tuy nhiên, thông tin về các hoạt động và địa điểm khác của Học viện có thể hữu ích để hiểu thêm về hoạt động của Học viện [Data: Reports (1, 0)].\n\nDo không có thông tin cụ thể về thời gian mở cửa thư viện, chúng tôi sẽ cần tra cứu thêm từ các nguồn khác để cung cấp thông tin chính xác.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Global · use_lcc=true",
+      "question_id": "Q04",
+      "question": "Mỗi sinh viên được mượn tối đa bao nhiêu cuốn sách cùng lúc?",
+      "reference_answer": "3 cuốn",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "Theo các báo cáo không có thông tin cụ thể về quy định số lượng sách mà mỗi sinh viên được mượn cùng lúc. Tuy nhiên, báo cáo đề cập rằng Học viện Minh Hải cung cấp các dịch vụ giáo dục và hỗ trợ học sinh, sinh viên trong quá trình học tập. [Data: Reports (1, 0)]\n\nĐể có thông tin chính xác về số lượng sách tối đa mà mỗi sinh viên được mượn, có thể cần tra cứu thêm chính sách của Học viện Minh Hải hoặc liên hệ trực tiếp với ban quản lý học viện.",
+      "correct": 0,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Global · use_lcc=true",
+      "question_id": "Q05",
+      "question": "Buổi tư vấn đăng ký học phần diễn ra ở tòa nhà nào?",
+      "reference_answer": "Tòa nhà An Bình",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01",
+        "D04"
+      ],
+      "retrieved_doc_ids": null,
+      "answer_or_cli_output": "Buổi tư vấn đăng ký học phần diễn ra ở tòa An Bình, cụ thể là Phòng A101. [Data: Reports (1, 0)]",
+      "correct": 1,
+      "retrieved_chunks": null,
+      "source_mapping": "community_context",
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Local · use_lcc=false",
+      "question_id": "Q01",
+      "question": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là gì?",
+      "reference_answer": "A101",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D04",
+        "D03"
+      ],
+      "answer_or_cli_output": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là PHÒNG A101. [Data: Reports (2); Sources (0)].",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        },
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Thư viện Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Local · use_lcc=false",
+      "question_id": "Q02",
+      "question": "Văn phòng đào tạo tiếp nhận hồ sơ vào thứ mấy?",
+      "reference_answer": "Thứ Ba",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D02"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "answer_or_cli_output": "Văn phòng đào tạo của Học viện Minh Hải tiếp nhận hồ sơ vào thứ Ba [Data: Reports (1); Relationships (5)].",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Thư viện Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Local · use_lcc=false",
+      "question_id": "Q03",
+      "question": "Thư viện mở cửa lúc mấy giờ? Trả lời theo định dạng HH:MM.",
+      "reference_answer": "08:00",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "answer_or_cli_output": "Thư viện mở cửa lúc 08:00. [Data: Reports (13)]",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Thư viện Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Local · use_lcc=false",
+      "question_id": "Q04",
+      "question": "Mỗi sinh viên được mượn tối đa bao nhiêu cuốn sách cùng lúc?",
+      "reference_answer": "3 cuốn",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "answer_or_cli_output": "Mỗi sinh viên được mượn tối đa 3 cuốn sách cùng lúc [Data: Sources (0)].",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Thư viện Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Local · use_lcc=false",
+      "question_id": "Q05",
+      "question": "Buổi tư vấn đăng ký học phần diễn ra ở tòa nhà nào?",
+      "reference_answer": "Tòa nhà An Bình",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01",
+        "D04"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D04",
+        "D03"
+      ],
+      "answer_or_cli_output": "Buổi tư vấn đăng ký học phần diễn ra tại Phòng A101, một phần của Toà hành An Bình [Data: Reports (1); Entities (2, 12); Relationships (0, 14, 15)].",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        },
+        {
+          "context_id": "2",
+          "text_unit_id": "2f4d6ce5df3976e59a9bde4326702b3648a06e9fad50e22a1085b2843c1c4e109c3d39153d2c9a94c9abab007580b792652f57123aad39801ff69da337fa979b",
+          "doc_ids": [
+            "D03"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Thư viện Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Local · use_lcc=true",
+      "question_id": "Q01",
+      "question": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là gì?",
+      "reference_answer": "A101",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D04"
+      ],
+      "answer_or_cli_output": "Mã phòng tổ chức buổi tư vấn đăng ký học phần là A101. Đây là thông tin được hỗ trợ bởi báo cáo [Data: Reports (0)].",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Local · use_lcc=true",
+      "question_id": "Q02",
+      "question": "Văn phòng đào tạo tiếp nhận hồ sơ vào thứ mấy?",
+      "reference_answer": "Thứ Ba",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D02"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D04"
+      ],
+      "answer_or_cli_output": "Văn phòng đào tạo của Học viện Minh Hải tiếp nhận hồ sơ vào thứ Ba [Data: Reports (3); Entities (4); Relationships (5)].",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Local · use_lcc=true",
+      "question_id": "Q03",
+      "question": "Thư viện mở cửa lúc mấy giờ? Trả lời theo định dạng HH:MM.",
+      "reference_answer": "08:00",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D04"
+      ],
+      "answer_or_cli_output": "Thông tin về giờ mở cửa thư viện không được đề cập trong các bảng dữ liệu cung cấp. Do đó, tôi không thể cung cấp thời gian chính xác. [Data: Reports (0, 1, 3); Sources (0, 1, 3)].",
+      "correct": 0,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Local · use_lcc=true",
+      "question_id": "Q04",
+      "question": "Mỗi sinh viên được mượn tối đa bao nhiêu cuốn sách cùng lúc?",
+      "reference_answer": "3 cuốn",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D03"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D04"
+      ],
+      "answer_or_cli_output": "Thông tin về số lượng sách tối đa mà mỗi sinh viên được mượn cùng lúc không có trong các dữ liệu được cung cấp. Dữ liệu tập trung chủ yếu vào quy trình đăng ký học phần và các hoạt động liên quan của Học viện Minh Hải, không đề cập đến chính sách mượn sách của thư viện, nếu có.\n\nNếu bạn cần thông tin chi tiết về quy định mượn sách tại Học viện Minh Hải, bạn có thể tham khảo thêm thông tin từ nguồn chính thức của Học viện hoặc bộ phận thư viện.\n\nData: Reports (0); Sources (0).",
+      "correct": 0,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    },
+    {
+      "system": "Qwen2.5 7B · GraphRAG Local · use_lcc=true",
+      "question_id": "Q05",
+      "question": "Buổi tư vấn đăng ký học phần diễn ra ở tòa nhà nào?",
+      "reference_answer": "Tòa nhà An Bình",
+      "status": "ok",
+      "reference_doc_ids": [
+        "D01",
+        "D04"
+      ],
+      "retrieved_doc_ids": [
+        "D01",
+        "D02",
+        "D04"
+      ],
+      "answer_or_cli_output": "Buổi tư vấn đăng ký học phần diễn ra tại Phòng A101, nằm trong tòa nhà An Bình. [Data: Reports (0); Relationships (0)].",
+      "correct": 1,
+      "retrieved_chunks": [
+        {
+          "context_id": "0",
+          "text_unit_id": "486c05e8a6c3ac5d3f7cf7a2baafc40fd9b41a4ac9fc7bc7709374c4717627cda91a887e602c092b20832b331798c592f96e487a2e3714d263d48fc05e94669f",
+          "doc_ids": [
+            "D01"
+          ]
+        },
+        {
+          "context_id": "1",
+          "text_unit_id": "465328831a116291b541a2df75ae000d702c9c4b8888b7b5c3636a894c27202c47dec68595f511062678d4ef11a7319e135c4ca8fff1e0cfd54e775288a6e9fa",
+          "doc_ids": [
+            "D02"
+          ]
+        },
+        {
+          "context_id": "3",
+          "text_unit_id": "21e65a9039314670f63fff4df870710dc6e49a3f683bf560e28fa530cb7931976c134e41ec70395ba33310956f7a7d4b0d824869f87ac6baf6d6617a38f6ed77",
+          "doc_ids": [
+            "D04"
+          ]
+        }
+      ],
+      "source_mapping": "complete",
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log",
+      "community_report_titles": [
+        "Học viện Minh Hải Community",
+        "Học viện Minh Hải Administrative Community"
+      ]
+    }
+  ],
+  "grading_note": "Chấm 1 nếu câu trả lời nêu đúng nội dung được hỏi. Chấp nhận lỗi chính tả rõ ràng khi vẫn nhận diện duy nhất thực thể và quan hệ. Văn phong lủng củng hoặc lời khuyên chung không trừ điểm. Chấm 0 nếu thiếu đáp án, từ chối, hay thêm khẳng định sai về chính đối tượng hoặc sự kiện được hỏi. Điểm nội dung tách khỏi độ phủ nguồn. Cả bốn tài liệu được đưa vào mọi câu Local khi tắt use_lcc, nên độ phủ 5/5 chưa cho thấy khả năng chọn lọc nguồn tốt hơn.",
+  "run_metadata": {
+    "Mistral 7B · GraphRAG Local · use_lcc=true": {
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log"
+    },
+    "Mistral 7B · GraphRAG Local · use_lcc=false": {
+      "configuration": "ms_graphrag_local",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log"
+    },
+    "Mistral 7B · GraphRAG Global · use_lcc=true": {
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log"
+    },
+    "Mistral 7B · GraphRAG Global · use_lcc=false": {
+      "configuration": "ms_graphrag_global",
+      "chat_model": "mistral:7b",
+      "model_family": "Mistral 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log"
+    },
+    "Qwen2.5 7B · GraphRAG Local · use_lcc=true": {
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log"
+    },
+    "Qwen2.5 7B · GraphRAG Local · use_lcc=false": {
+      "configuration": "ms_graphrag_local",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log"
+    },
+    "Qwen2.5 7B · GraphRAG Global · use_lcc=true": {
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=true",
+      "use_lcc": true,
+      "record_origin": "runner_log"
+    },
+    "Qwen2.5 7B · GraphRAG Global · use_lcc=false": {
+      "configuration": "ms_graphrag_global",
+      "chat_model": "psca-qwen25-7b",
+      "model_family": "Qwen2.5 7B · use_lcc=false",
+      "use_lcc": false,
+      "record_origin": "runner_log"
+    }
+  }
+}

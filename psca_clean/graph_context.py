@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pilot import DATASET, load_dataset
 # PSCA citation provenance
-from psca_provenance import build_lookup, source_paths
+from psca_provenance import build_lookup, citation_summary, source_paths, source_paths_with_fallback
 
 
 RESPONSE_TYPE = "Một câu tiếng Việt, kèm trích dẫn nếu có."
@@ -117,7 +117,8 @@ async def run(args, dataset, api, config, frames):
                 row.update(status="ok", answer=answer, context=context)
                 if lookup is not None:
                     row.update(local_evidence(context, lookup, row["reference_doc_ids"]))
-                    row["source_provenance"] = source_paths(answer, context, provenance)
+                    row["source_provenance"] = source_paths_with_fallback(answer, context, provenance, row.get("retrieved_chunks"))
+                    row.update(citation_summary(answer, row["source_provenance"]))
                 else:
                     row.update(retrieved_doc_ids=None, all_reference_docs_retrieved=None,
                                source_mapping="community_context")

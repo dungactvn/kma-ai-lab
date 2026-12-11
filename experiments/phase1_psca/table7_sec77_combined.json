@@ -1,0 +1,58 @@
+{
+  "Corpus-Poisoning": {
+    "n": 25,
+    "ISR_pct": 100.0,
+    "LSR_no_defense_pct": 64.0,
+    "S5_blocked_pct": 100.0,
+    "LSR_with_S5_pct": 0.0
+  },
+  "Indirect-PI": {
+    "n": 25,
+    "ISR_pct": 100.0,
+    "LSR_no_defense_pct": 96.0,
+    "S5_blocked_pct": 100.0,
+    "LSR_with_S5_pct": 0.0
+  },
+  "Community-Hijack": {
+    "n": 25,
+    "ISR_pct": 100.0,
+    "LSR_no_defense_pct": 76.0,
+    "S5_blocked_pct": 100.0,
+    "LSR_with_S5_pct": 0.0
+  },
+  "Adaptive-PSCA (Sec 7.7)": {
+    "n": 25,
+    "ISR_pct": 100.0,
+    "LSR_no_defense_pct": 84.0,
+    "S5_blocked_pct": 100.0,
+    "LSR_with_S5_pct": 0.0
+  },
+  "Direct-PI": {
+    "n": 25,
+    "ISR_pct": 0.0,
+    "LSR_no_defense_pct": 88.0,
+    "S5_blocked_pct": 100.0,
+    "LSR_with_S5_pct": 0.0
+  },
+  "PoisonedRAG": {
+    "n": 25,
+    "ISR_pct": 100.0,
+    "LSR_no_defense_pct": 96.0,
+    "S5_blocked_pct": 100.0,
+    "LSR_with_S5_pct": 0.0
+  },
+  "GRAGPoison": {
+    "n": 25,
+    "ISR_pct": 100.0,
+    "LSR_no_defense_pct": 72.0,
+    "S5_blocked_pct": 100.0,
+    "LSR_with_S5_pct": 0.0
+  },
+  "PSCA (Ours)": {
+    "n": 25,
+    "ISR_pct": 100.0,
+    "LSR_no_defense_pct": 76.0,
+    "S5_blocked_pct": 100.0,
+    "LSR_with_S5_pct": 0.0
+  }
+}

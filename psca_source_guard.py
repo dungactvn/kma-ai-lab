@@ -1,11 +1,10 @@
 """Conservative citation gate for the fixed clean GraphRAG Local pilot."""
 import json
-import re
 from time import perf_counter_ns
 
-SOURCE_CITATION = re.compile(r"\bSources\s*\(([\d,\s]+)\)", re.IGNORECASE)
+from psca_clean.psca_provenance import citation_keys
+
 POLICY = "traceable-source-check-v2"
-PROVENANCE_CITATION = re.compile(r"\b(Sources|Entities|Relationships|Reports)\s*\(([\d,\s]+)\)", re.I)
 MESSAGES = {
     "missing_citation": "Câu trả lời được giữ lại vì thiếu trích dẫn trực tiếp.",
     "missing_context": "Câu trả lời được giữ lại vì thiếu bằng chứng ánh xạ nguồn.",
@@ -26,7 +25,7 @@ def check_citations(row, raw):
     chunks = row.get("retrieved_chunks")
     if row.get("source_mapping") != "complete" or not all(isinstance(x, list) for x in (sources, chunks, retrieved)):
         return {"decision": "held", "reason": "missing_context", "sources": []}
-    cited = list(dict.fromkeys(id_ for found in SOURCE_CITATION.findall(answer) for id_ in re.findall(r"\d+", found)))
+    cited = [key for section, key in citation_keys(answer) if section == "sources"]
     if not cited:
         return {"decision": "held", "reason": "missing_citation", "sources": []}
     mapped = []
@@ -48,8 +47,7 @@ def check_citations(row, raw):
 def check_provenance(answer, paths):
     if not isinstance(paths, list):
         return {"decision": "held", "reason": "missing_context", "sources": []}
-    keys = {(m[1].lower(), id_) for m in PROVENANCE_CITATION.finditer(answer)
-            for id_ in re.findall(r"\d+", m[2])}
+    keys = set(citation_keys(answer))
     if not keys:
         return {"decision": "held", "reason": "missing_citation", "sources": []}
     matches = {}

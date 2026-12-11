@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 
+import local_provider_keys
 import psca_clean_web
 
 
@@ -12,6 +13,8 @@ STATIC = Path(__file__).resolve().parent / "static"
 ASSETS = {
     "/": ("clean.html", "text/html; charset=utf-8"),
     "/static/clean.js": ("clean.js", "text/javascript; charset=utf-8"),
+    "/settings/keys": ("keys.html", "text/html; charset=utf-8"),
+    "/static/keys.js": ("keys.js", "text/javascript; charset=utf-8"),
     "/static/app.css": ("app.css", "text/css; charset=utf-8"),
 }
 
@@ -45,6 +48,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_payload(403, {"error": "Host không được phép."})
         if self.path == "/api/psca-clean":
             return self.send_payload(200, psca_clean_web.status())
+        if self.path == "/api/local-keys":
+            try:
+                return self.send_payload(200, local_provider_keys.key_status())
+            except ValueError as exc:
+                return self.send_payload(400, {"error": str(exc)})
         asset = ASSETS.get(self.path)
         if asset is None:
             return self.send_payload(404, {"error": "Không tìm thấy đường dẫn."})
@@ -59,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
         origin = self.origin()
         if origin is None or self.headers.get("Origin") != origin:
             return self.send_payload(403, {"error": "Yêu cầu phải đến từ trang KMAI cục bộ."})
-        if self.path != "/api/psca-clean":
+        if self.path not in ("/api/psca-clean", "/api/local-keys"):
             return self.send_payload(404, {"error": "Không tìm thấy đường dẫn."})
         if self.headers.get_content_type() != "application/json":
             return self.send_payload(415, {"error": "Yêu cầu phải là JSON."})
@@ -69,9 +77,16 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
             self.connection.settimeout(5)
             payload = json.loads(self.rfile.read(length))
-            if not isinstance(payload, dict) or payload.get("mode") not in ("bm25", "hybrid", "local"):
+            if not isinstance(payload, dict):
                 raise ValueError
         except (ValueError, OSError, RecursionError):
+            return self.send_payload(400, {"error": "Dữ liệu yêu cầu không hợp lệ."})
+        if self.path == "/api/local-keys":
+            try:
+                return self.send_payload(200, local_provider_keys.apply_action(payload))
+            except ValueError as exc:
+                return self.send_payload(400, {"error": str(exc)})
+        if payload.get("mode") not in ("bm25", "hybrid", "local"):
             return self.send_payload(400, {"error": "Cấu hình truy hồi không hợp lệ."})
         return self.send_payload(*psca_clean_web.start(payload))
 

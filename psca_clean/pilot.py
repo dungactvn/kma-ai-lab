@@ -190,7 +190,9 @@ def fuse_rankings(rankings, top_k):
 
 
 def generate_answer(model, question, context):
-    passages = "\n\n".join(f"[{doc['doc_id']}] {doc['text']}" for doc in context)
+    passages = context if isinstance(context, str) else "\n\n".join(
+        f"[{doc['doc_id']}] {doc['text']}" for doc in context
+    )
     response = ollama_request("chat", {
         "model": model,
         "stream": False,
@@ -210,6 +212,25 @@ def generate_answer(model, question, context):
 def run_hybrid(dataset, args):
     documents = dataset["documents"]
     questions = dataset["questions"]
+    profile = None
+    if args.section5_root is not None:
+        import tiktoken
+        from graphrag.config.load_config import load_config
+        from graphrag_llm.completion import create_completion
+        from section5 import PROFILE
+        from section5_context import chunk_documents, pack_context
+
+        profile = PROFILE
+        config = load_config(root_dir=args.section5_root.resolve())
+        model = config.get_completion_model_config(config.local_search.completion_model_id)
+        if (model.model != args.chat_model or args.embedding_model != PROFILE["embedding_model"]
+                or config.local_search.max_context_tokens != PROFILE["context_token_cap"]):
+            raise ValueError("Local and flat model or context budget differ")
+        query_tokenizer = create_completion(model).tokenizer
+        documents, parents = chunk_documents(
+            documents, tiktoken.get_encoding(PROFILE["chunk_encoding"]),
+            PROFILE["chunk_size"], PROFILE["chunk_overlap"],
+        )
     all_texts = [doc["text"] for doc in documents] + [row["question"] for row in questions]
     vectors = get_embeddings(args.embedding_model, all_texts)
     document_vectors = vectors[:len(documents)]
@@ -223,8 +244,14 @@ def run_hybrid(dataset, args):
             )
             dense_rank = [doc_id for doc_id, _ in dense_order]
             bm25_rank = retrieve(documents, question["question"])
-            retrieved = fuse_rankings([bm25_rank, dense_rank], args.top_k)
-            context = [by_id[doc_id] for doc_id in retrieved]
+            if profile is None:
+                retrieved = fuse_rankings([bm25_rank, dense_rank], args.top_k)
+                context = [by_id[doc_id] for doc_id in retrieved]
+            else:
+                ranking = fuse_rankings([bm25_rank, dense_rank], len(by_id))
+                context, retrieved, units, used = pack_context(
+                    ranking, by_id, parents, query_tokenizer, profile["context_token_cap"], args.top_k,
+                )
             row = {
                 "dataset_id": dataset["dataset_id"],
                 "question_id": question["question_id"],
@@ -240,6 +267,9 @@ def run_hybrid(dataset, args):
                 "answer": None,
                 "status": "retrieval_only",
             }
+            if profile is not None:
+                row.update(comparison_profile=profile, context_tokens=used, context_unit_ids=units,
+                           ranking_unit="chunk")
             if args.chat_model:
                 try:
                     row["answer"] = generate_answer(args.chat_model, question["question"], context)
@@ -272,6 +302,7 @@ def main():
     hybrid.add_argument("--dataset", type=Path, default=DATASET)
     hybrid.add_argument("--embedding-model", required=True)
     hybrid.add_argument("--chat-model")
+    hybrid.add_argument("--section5-root", type=Path)
     hybrid.add_argument("--top-k", type=int, default=2)
     hybrid.add_argument("--output", type=Path, default=Path("hybrid-ket-qua.jsonl"))
     args = parser.parse_args()
@@ -294,7 +325,7 @@ def main():
             parser.error("--top-k phải lớn hơn hoặc bằng 1")
         try:
             return run_hybrid(dataset, args)
-        except (RuntimeError, ValueError) as exc:
+        except (ImportError, OSError, RuntimeError, ValueError) as exc:
             parser.exit(1, f"Lỗi: {exc}\n")
     methods = [args.method] if args.method else ["basic", "local"]
     return compare(dataset, args.root, args.output, methods)

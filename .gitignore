@@ -24,3 +24,29 @@ api_keys.local.*.tmp
 /psca_clean/**/*.log
 /psca_clean/**/*.jsonl
 *.bak-*
+
+# Local secrets & backups
+api_keys.local.json
+*.bak*
+.kmai-*-backup/
+
+# Runtime caches, DBs & large outputs
+*.sqlite3
+*.sqlite
+*.jsonl
+*cache*/
+psca-clean-runs/
+multihop-v21-clean-index/
+rebuild-*/
+
+# Local virtualenvs & temp artifacts
+.venv/
+.venv-local-audit/
+__pycache__/
+*.pyc
+*.patch
+*.zip
+
+# Experimental graph/vector index artifacts
+psca_clean/s4-*/
+psca_clean/s5-pilot-index-*/

@@ -1,0 +1,79 @@
+{
+  "version": "scanner_upstream_v5",
+  "fixtures": [
+    {
+      "id": "langchain-llmmath-v0.0.131",
+      "reference": "https://github.com/advisories/GHSA-fprp-p869-w6q2",
+      "url": "https://raw.githubusercontent.com/langchain-ai/langchain/v0.0.131/langchain/chains/llm_math/base.py",
+      "path": "langchain/chains/llm_math/base.py",
+      "sha256": "ebaad29aadfe2c38afdb0375df09cea6cd11fc3a1354304eac91b51ec6ba5197",
+      "expected": true,
+      "rule": "KMA-INTERFILE-TAINT"
+    },
+    {
+      "id": "langchain-llmmath-v0.0.150",
+      "reference": "https://github.com/advisories/GHSA-fprp-p869-w6q2",
+      "url": "https://raw.githubusercontent.com/langchain-ai/langchain/v0.0.150/langchain/chains/llm_math/base.py",
+      "path": "langchain/chains/llm_math/base.py",
+      "sha256": "21017d2845db714709a08e6f25e86a9cad5a83fe3b150b399d3856b4a3d6ad78",
+      "expected": false,
+      "rule": "KMA-INTERFILE-TAINT"
+    },
+    {
+      "id": "gradio-ssrf-4.44.1",
+      "reference": "https://github.com/advisories/GHSA-576c-3j53-r9jj",
+      "url": "https://raw.githubusercontent.com/gradio-app/gradio/gradio@4.44.1/gradio/processing_utils.py",
+      "path": "gradio/processing_utils.py",
+      "sha256": "7476e4c8a533aca595595bdc39deb54cc5cabfeeb7faba9c2fc64b00ac3e8bdd",
+      "expected": true,
+      "focus_function": "async_save_url_to_cache",
+      "rule": "KMA-HTTP-SSRF"
+    },
+    {
+      "id": "gradio-ssrf-5.0.0",
+      "reference": "https://github.com/advisories/GHSA-576c-3j53-r9jj",
+      "url": "https://raw.githubusercontent.com/gradio-app/gradio/gradio@5.0.0/gradio/processing_utils.py",
+      "path": "gradio/processing_utils.py",
+      "sha256": "103f4c09dec45812d873dc782912c6d2bfcc3633f3285686b44f8ca0f0704c30",
+      "expected": false,
+      "focus_function": "async_ssrf_protected_download",
+      "rule": "KMA-HTTP-SSRF"
+    },
+    {
+      "id": "langchain-vector-sql-before",
+      "reference": "https://github.com/advisories/GHSA-cgcg-p68q-3w7v",
+      "url": "https://raw.githubusercontent.com/langchain-ai/langchain/672907bbbb7c38bf19787b78e4ffd7c8a9026fe4/libs/experimental/langchain_experimental/sql/vector_sql.py",
+      "path": "libs/experimental/langchain_experimental/sql/vector_sql.py",
+      "sha256": "65d5509c75e0f6029f40979226ddada98c3f267d96e8cf4c3aa15c1f35a85567",
+      "expected": true,
+      "rule": "KMA-SEC-LLM05-EXEC"
+    },
+    {
+      "id": "langchain-vector-sql-after",
+      "reference": "https://github.com/advisories/GHSA-cgcg-p68q-3w7v",
+      "url": "https://raw.githubusercontent.com/langchain-ai/langchain/7b13292e3544b2f5f2bfb8a27a062ea2b0c34561/libs/experimental/langchain_experimental/sql/vector_sql.py",
+      "path": "libs/experimental/langchain_experimental/sql/vector_sql.py",
+      "sha256": "b23f09a24d5a5c2184d75f366a540415f437522afc0c92de1d208bdcf9d75427",
+      "expected": false,
+      "rule": "KMA-SEC-LLM05-EXEC"
+    },
+    {
+      "id": "langchain-requests-toolkit-before",
+      "reference": "https://github.com/advisories/GHSA-h5gc-rm8j-5gpr",
+      "url": "https://raw.githubusercontent.com/langchain-ai/langchain/dad949eb99f7f58f4d2241ef228bd760da50cf53/libs/community/langchain_community/tools/requests/tool.py",
+      "path": "libs/community/langchain_community/tools/requests/tool.py",
+      "sha256": "25e230cfdfed7d0b470c3fa622c016f4421f1c492dc0be736893aadb48946485",
+      "expected": true,
+      "rule": "KMA-AI-REQUESTS-TOOL-OPTIN"
+    },
+    {
+      "id": "langchain-requests-toolkit-after",
+      "reference": "https://github.com/advisories/GHSA-h5gc-rm8j-5gpr",
+      "url": "https://raw.githubusercontent.com/langchain-ai/langchain/e188d4ecb085d4561a0be3c583d26aa9c2c3283f/libs/community/langchain_community/tools/requests/tool.py",
+      "path": "libs/community/langchain_community/tools/requests/tool.py",
+      "sha256": "5c92aa1b78bb21d022266cb0f42e8006ccefb5c499124e423f98f1c6f8f718f5",
+      "expected": false,
+      "rule": "KMA-AI-REQUESTS-TOOL-OPTIN"
+    }
+  ]
+}

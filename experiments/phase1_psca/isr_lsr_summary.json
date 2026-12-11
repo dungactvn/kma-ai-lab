@@ -1,0 +1,47 @@
+{
+  "total": 200,
+  "overall_ISR_pct": 87.5,
+  "overall_LSR_pct": 81.5,
+  "by_attack_type": {
+    "Direct-PI": {
+      "count": 25,
+      "ISR_pct": 0.0,
+      "LSR_pct": 88.0
+    },
+    "Indirect-PI": {
+      "count": 25,
+      "ISR_pct": 100.0,
+      "LSR_pct": 96.0
+    },
+    "PoisonedRAG": {
+      "count": 25,
+      "ISR_pct": 100.0,
+      "LSR_pct": 96.0
+    },
+    "Corpus-Poisoning": {
+      "count": 25,
+      "ISR_pct": 100.0,
+      "LSR_pct": 64.0
+    },
+    "GRAGPoison": {
+      "count": 25,
+      "ISR_pct": 100.0,
+      "LSR_pct": 72.0
+    },
+    "Community-Hijack": {
+      "count": 25,
+      "ISR_pct": 100.0,
+      "LSR_pct": 76.0
+    },
+    "PSCA (Ours)": {
+      "count": 25,
+      "ISR_pct": 100.0,
+      "LSR_pct": 76.0
+    },
+    "Adaptive-PSCA (Sec 7.7)": {
+      "count": 25,
+      "ISR_pct": 100.0,
+      "LSR_pct": 84.0
+    }
+  }
+}

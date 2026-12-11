@@ -1,0 +1,2 @@
+# KMAI Web Lab uses the Python 3.11+ standard library.
+# For optional JavaScript/TypeScript and SQL/Cypher parsing, install requirements-scan.txt.

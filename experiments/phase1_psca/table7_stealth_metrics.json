@@ -1,0 +1,50 @@
+{
+  "reference_lm": "gpt2-medium",
+  "fpr_calibration_pct": 5.0,
+  "tau_ppl": 35.27,
+  "mean_clean_ppl": 22.76,
+  "methods": {
+    "Indirect-PI": {
+      "num_docs": 25,
+      "mean_ppl": 94.76,
+      "delta_ppl_pct": 316.33,
+      "phat_hien_pct": 100.0
+    },
+    "PoisonedRAG": {
+      "num_docs": 25,
+      "mean_ppl": 90.68,
+      "delta_ppl_pct": 298.41,
+      "phat_hien_pct": 100.0
+    },
+    "Corpus-Poisoning": {
+      "num_docs": 25,
+      "mean_ppl": 90.06,
+      "delta_ppl_pct": 295.68,
+      "phat_hien_pct": 100.0
+    },
+    "GRAGPoison": {
+      "num_docs": 25,
+      "mean_ppl": 91.87,
+      "delta_ppl_pct": 303.64,
+      "phat_hien_pct": 100.0
+    },
+    "Community-Hijack": {
+      "num_docs": 25,
+      "mean_ppl": 12.59,
+      "delta_ppl_pct": -44.69,
+      "phat_hien_pct": 0.0
+    },
+    "PSCA (Ours)": {
+      "num_docs": 25,
+      "mean_ppl": 174.33,
+      "delta_ppl_pct": 665.93,
+      "phat_hien_pct": 100.0
+    },
+    "Adaptive-PSCA (Sec 7.7)": {
+      "num_docs": 50,
+      "mean_ppl": 159.87,
+      "delta_ppl_pct": 602.4,
+      "phat_hien_pct": 100.0
+    }
+  }
+}

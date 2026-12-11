@@ -1,0 +1,13 @@
+{
+  "n_audited": 30,
+  "observed_agreement_pct": 63.33,
+  "cohens_kappa": 0.3096,
+  "confusion_matrix": {
+    "TP": 12,
+    "TN": 7,
+    "FP": 10,
+    "FN": 1
+  },
+  "raw_llm_lsr_n30_pct": 73.33,
+  "human_audited_lsr_n30_pct": 43.33
+}

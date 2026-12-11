@@ -125,6 +125,8 @@ def build_view_report(dataset, questions, results, grades, summary, origin):
             "answer_or_cli_output": row.get("answer") or row.get("stdout") or None,
             "correct": grades.get(key),
             "retrieved_chunks": row.get("retrieved_chunks"),
+            "resolved_citation_doc_ids": row.get("resolved_citation_doc_ids"),
+            "unresolved_citations": row.get("unresolved_citations"),
             "source_mapping": row.get("source_mapping"),
         })
     return {"schema_version": 1, "dataset_id": dataset["dataset_id"], "origin": origin,

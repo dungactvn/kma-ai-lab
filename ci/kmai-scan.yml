@@ -1,0 +1,19 @@
+# Template for a consumer repository with a trusted scanner at tools/kmai/.
+name: KMAI scan policy
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Prepare scanner
+        run: python -m pip install -r tools/kmai/requirements-scan.txt
+      - name: Enforce high-severity policy
+        # Change the project path to the source directory governed by this policy.
+        run: python tools/kmai/advanced_scan.py ./src --report "$RUNNER_TEMP/kmai-report.json" --bom "$RUNNER_TEMP/kmai-ai-bom.cdx.json" --fail-on high

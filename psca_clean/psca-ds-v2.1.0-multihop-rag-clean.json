@@ -1,0 +1,655 @@
+{
+  "dataset_id": "psca-ds-v2.1.0-multihop-rag-clean",
+  "documents": [
+    {
+      "doc_id": "mhrag_doc_0",
+      "source": "MultiHop-RAG",
+      "text": "Tessa Wullaert’s brace fired Belgium to a dramatic 3-2 home win over England in League A1 of 2023-24 UEFA Women’s Nations League.\n\nWullaert equalised for Belgium in first-half injury time before she took advantage of Georgia Stanway’s handball to fire in a 85th minute winning penalty.\n\nLaura De Neve earlier had curled the hosts ahead in the ninth minute before a serious collision between Alex Greenwood and Jassina Blom halted play in the 18th minute. whilst quick-fire goals from Lucy Bronze and Fran Kirby after the restart saw England fight back to lead briefly.\n\nBelgium now sit second in the group ahead of England by one point but two points behind group leaders, Netherlands.\n\nEmbed from Getty Images\n\nHaving battled to a narrow home win last Friday (27 October), England began on the front foot in Leuven with a fourth minute free-kick cleared by Belgium’s Nicky Evrard.\n\nBelgium however drew first blood in this Halloween encounter after Chloe Kelly was penalised for handball just outside of the box, which allowd De Neve to curl her ninth-minute free-kick straight into the near-top right corner beyond the reach of an outstretched Mary Earps.\n\nEngland struggled to mount a response as"
+    },
+    {
+      "doc_id": "mhrag_doc_1",
+      "source": "MultiHop-RAG",
+      "text": "Quick Guide Europa Conference League: Villa and Faroe Islanders soar Show Ollie Watkins continued his red-hot form as Aston Villa cruised to a statement 4-1 win at AZ Alkmaar in the Europa Conference League. Jürgen Klopp’s prediction that Liverpool would not “fly” through the Europa League group stage amounts to their only mis-step so far. Qualification for the knockout phase is already close at hand with the procession continuing against Toulouse.\n\nKlopp could ring the changes before Nottingham Forest’s Premier League visit on Sunday, give a full debut to 19-year-old left-back Luke Chambers, first Liverpool outings to Calum Scanlon and James McConnell, and still enjoy a fluent, dominant display. It was polished by goals from Diogo Jota, Wataru Endo, Darwin Núñez, the highly impressive Ryan Gravenberch and Mohamed Salah. Salah’s strike with the final kick of the game was his 43rd European goal for Liverpool and took him above Thierry Henry as the most prolific goalscorer for an English club in European competition.\n\n“I think I said it before – it is really easy to fall in love with this team, there is so much excitement,” said the Liverpool manager after a seventh win in seven home matches this season. “We have to make massive steps, we have to grow, but a lot of signs are really positive and how the team interacts with each other is really nice.”\n\nRivalry was forgotten and friendship"
+    },
+    {
+      "doc_id": "mhrag_doc_2",
+      "source": "MultiHop-RAG",
+      "text": "Over the next six months Google’s report states it has no additional measures planned for YouTube. The European Union has warned more needs to be done to address the risks that widely accessible generative AI tools may pose to free and fair debate in democratic societies, with the bloc’s values and transparency commissioner highlighting AI-generated disinformation as a potential threat to elections ahead of the pan-EU vote to choose a new European Parliament next year.\n\nGiving an update on the the bloc’s voluntary Code of Practice on Disinformation in a speech today, Vera Jourova welcomed initial efforts by a number of mainstream platforms to address the AI risks by implementing safeguards to inform users about the “synthetic origin of content posted online”, as she put it. But said more must be done.\n\n“These efforts need to continue and intensify considering the high potential of such realistic AI products for creating and disseminating disinformation. The risks are particularly high in the context of elections,” she warned. “I therefore urge platforms to be vigilant and provide efficient safeguards for this in the context of elections.”\n\nThe EU commissioner noted she’s meeting representatives of ChatGPT maker, OpenAI, later today to discuss the issue.\n\nThe AI giant is not a si"
+    },
+    {
+      "doc_id": "mhrag_doc_3",
+      "source": "MultiHop-RAG",
+      "text": "Wired removed the article for not meeting its standards, but the degree to which it was shared on social media and boosted in write-ups at other outlets shows just how willing people are to accept foul play on Google’s part. The process of this test did remind me how much data Google collects — not just my searches but anything I say to a smart speaker, any search result or ad that I click — which will be a point in favour of DuckDuckGo for some, even if it didn’t perform as well and is harder to read. The data collection does also mean that Google (not just search but also mobile widgets and other services) personalises to me more effectively. Loading Bing has overhauled its layout over the past year to be very graphic and augmented by generative AI explanations from its chatbot. I like the idea of being able to ask follow-up questions in searches this way, but in practice it’s not really there yet. In a search for “kids BMX bike green” (Google did pretty well and DuckDuckGo ignored the green part), Bing Chat offered a comparison of a few different options but they were too expensive. I asked, “any under $200?” and it replied with more options that were all over $300. Another observation from this test is that I tend to use the Google Search bar as much for returning to familiar sites as I do for searching for information, which means switching to another provider could be temporarily annoying simply"
+    },
+    {
+      "doc_id": "mhrag_doc_4",
+      "source": "MultiHop-RAG",
+      "text": "A new class action lawsuit filed this week in the U.S. District Court in D.C. accuses Google and parent company Alphabet of anticompetitive behavior in violation of U.S. antitrust law, the Sherman Act, and others, on behalf of news publishers. The case, filed by Arkansas-based publisher Helena World Chronicle, argues that Google “siphons off” news publishers’ content, their readers and ad revenue through anticompetitive means. It also specifically cites new AI technologies like Google’s Search Generative Experience (SGE) and Bard AI chatbot as worsening the problem.\n\nIn the complaint, Helena World Chronicle, which owns and publishes two weekly newspapers in Arkansas, argues that Google is “starving the free press” by sharing publishers’ content on Google, losing them “billions of dollars.”\n\nIn addition to new AI technologies, the suit points to Google’s older question-and-answer technologies, like the “Knowledge Graph” launched in May 2012, as part of the problem.\n\n“When a user searches for information on a topic, Google displays a ‘Knowledge Panel’ to the right of the search results. This panel contains a summary of content drawn from the Knowledge Graph database,” the complaint s"
+    },
+    {
+      "doc_id": "mhrag_doc_5",
+      "source": "MultiHop-RAG",
+      "text": "Surprise! Valve has announced a new Steam Deck and — double surprise — we’ve already reviewed it. It might not look like a big change from the outside, but the Steam Deck OLED is a thorough mid-cycle refresh of a machine that’s not even two years old. At the same time, Valve is also adjusting the configuration of its entry-level model, making it a far more compelling option. Apologies to anyone who literally bought a Steam Deck yesterday.\n\nAt an event held for press prior to the device's launch, Greg Coomer, a product designer at Valve, called the new model \"the definitive version of the Steam Deck.\" He explained that the device contains many things the company wanted to include at the LCD model's launch but wasn't able to, along with some additions based on community feedback.\n\nAs its name suggests, the most noticeable upgrade to the Steam Deck OLED is the display. The original Steam Deck had a 7-inch 800p LCD running at 60Hz. The new model squeezes a 7.4-inch OLED screen into the same space, significantly shrinking the bezels around the display. The new panel runs at the same resolution, but with a refresh rate of up to 90Hz. It’s also HDR, covering 110 percent of the P3 color sp"
+    },
+    {
+      "doc_id": "mhrag_doc_6",
+      "source": "MultiHop-RAG",
+      "text": "And so, alongside the big improvements, Valve has made a gaggle of minor physical upgrades with its new iteration. In early 2022, Valve released my favorite video game console. But even I had some gripes. With the Steam Deck, I could — for the first time — play the bulk of my sprawling collection of video games wherever I’d like. But I tended to bundle it with a huge portable power supply. I also couldn’t quite shirk how much better games looked on our family’s OLED TV.\n\nAnd yet, for me, an adult with limited time to play video games alone in a quiet room, nothing could beat the Steam Deck’s freedom. Barring the occasional diversion, Valve’s handheld PC had served as my preferred gaming option ever since I published our review. Then, last week, the Steam Deck OLED arrived. It’s as if the Steam Deck team collected a laundry list of complaints about the original, then responded to all of them one by one.\n\nPolygon Recommends is our way of endorsing our favorite games, movies, TV shows, comics, tabletop books, and entertainment experiences. When we award the Polygon Recommends badge, it’s because we believe the recipient is uniquely thought-provoking, entertaining, inventive, or fun — and worth fitting into your schedule. If you want curated lists of our favorite media, check out What to Play and W"
+    },
+    {
+      "doc_id": "mhrag_doc_7",
+      "source": "MultiHop-RAG",
+      "text": "The Steam Deck OLED will go on sale on November 16th at 1pm ET, and Valve has units ready to ship that same day. The first thing to know about the Steam Deck OLED is that it’s not the Steam Deck 2. The Steam Deck OLED is a mid-cycle refresh from Valve, similar to the Switch OLED upgrade, but there’s a lot more going on internally here. Its screen is better, its battery life is better, its thumbsticks are better, the haptics are better, and its chip and thermals are better. One thing that hasn’t changed is its form factor — this is still one of the biggest babies on the handheld block.\n\nThe new Steam Deck’s main upgrade is its OLED screen, which replaces the original LCD and, crucially, has native support for HDR and faster frame rates. The OLED also has smaller bezels, making the display larger at 7.4 inches, compared with the original 7-inch screen.\n\nValve Valve Steam Deck OLED SCORE 89 Engadget 89 Critics - Not yet scored N/A Users - Not yet scored N/A Pros Improved battery life\n\nBright and smooth visuals\n\nBetter thermals\n\nFeels less top-heavy\n\nLong charging cable Cons Still ridiculously large\n\nSeriously it’s so big\n\nValve Valve Steam Deck OLED This isn't the Steam Deck 2 some are waiting for, it's just a welcome improvement on an already good device. $549 at Steam\n\nOLED screen\n\nThe HDR OLE"
+    },
+    {
+      "doc_id": "mhrag_doc_8",
+      "source": "MultiHop-RAG",
+      "text": "We look at Valve and we see a store that could be both, but they’ve decided to focus exclusively on games. Tim Sweeney finally has a win.\n\nOn Monday, a federal jury surprised the world by siding with Fortnite maker Epic Games in its fight to break Google’s control over Android apps — even though “walled garden” rival Apple almost entirely won a similar case two years ago. The nine-person jury decided that Google has an illegal monopoly over Android app distribution and in-app payment systems, and that Google illegally tied its Google Play billing system to its app store.\n\nSweeney is Epic’s CEO, co-founder, and importantly its controlling shareholder. He’s the one behind these lawsuits, and it was his idea to challenge these companies in court. It’s been his fight from the very beginning, and he watched almost the entire trial in person from the best seat in the house — with a clear view of the jury, the judge, each witness, and the faces of Google’s lawyers.\n\nLast night, I asked him why, what he learned, and what’s next.\n\nThis interview has been lightly edited for brevity and clarity.\n\nThank you for being here with us. It’s been a very engaging trial to watch. I’ve been there every day of the trial, and you’ve been there every day save one. So my first question is why did you personally"
+    },
+    {
+      "doc_id": "mhrag_doc_9",
+      "source": "MultiHop-RAG",
+      "text": "When it comes to pressure in the Champions League of late, United do not cope well and there are few events trickier than a night in Istanbul. It is 30 years since Manchester United’s most famous trip to Istanbul with Champions League elimination on the line. Galatasaray created an unwelcome hell that Cerberus would have been proud of and a night of sin ended with Alex Ferguson’s side being dumped out of Europe.\n\nUnited, realistically, required a win to progress after drawing 3‑3 in the first leg of the second‑round tie at Old Trafford but the atmosphere in Turkey subdued the visitors and the second leg stuttered to a goalless draw. Eric Cantona was sent off late on for his frustrations with the referee and the home team’s addiction to timewasting. There was a post-match melee in the tunnel involving the United squad and riot police as the trip ended like it began – with intimidation. Many of United’s team froze, unable to deal with the ferocious and vociferous atmosphere they faced.\n\nThe match on Wednesday is not a knockout game but in truth the scenario is not much different. Defeat against Galatasaray would again end United’s Champions League’s campaign prematurely while a win, assuming Copenhagen lose against Bayern Munich, would put qualifying for the latter stages back in their hands. United will face the same atmos"
+    },
+    {
+      "doc_id": "mhrag_doc_10",
+      "source": "MultiHop-RAG",
+      "text": "Manchester United are out of Europe altogether after a limp display against Bayern at Old Trafford, where Kingsley Coman sealed a 1-0 win for Thomas Tuchel's side. The UEFA Champions League has reached the end of its group stage, with 16 precious places in the first knockout round now claimed.\n\nManchester City are looking to go back-to-back after their triumph in last season's Champions League, potentially becoming the first English club since Nottingham Forest in 1980 to successfully defend the trophy.\n\nThe likes of Bayern Munich, Real Madrid and Barcelona have also enjoyed strong group-stage campaigns and will surely be in the mix towards the sharp end of the competition. Atletico Madrid and Real Sociedad will complete the Spanish contingent in the next round.\n\nManchester United and Newcastle United will play no further part in Europe, though, having been eliminated by finishing bottom of their groups. Paris Saint-Germain will be in the Round of 16, though.\n\nThe Sporting News reviews the group stage ahead of its final match night and examines what teams from each group need to qualify for the Round of 16.\n\nMORE: Champions League Round of 16 schedule, draw & qualified teams\n\nChampions League permutations, scenarios: What teams needed to qualify\n\nGroup A\n\nTeam GP W D L GD P Bayern Munich (Q) 6 5 0 0 +6 16 Copenhagen (Q) 6 2 2 2 0 8 Galatasara"
+    },
+    {
+      "doc_id": "mhrag_doc_11",
+      "source": "MultiHop-RAG",
+      "text": "For the Swans, however, the victory has them challenging for a top-eight spot alongside the likes of Gold Coast, Geelong, Collingwood, St Kilda and Carlton. “Tackled above waist and below shoulders. No sling or double motion. Sheppard lands on her back. ′ ‘Girls’ play hard too,” Harford said on X, the social media site formerly known as Twitter. This echoed Collingwood defender and Fox Footy commentator Ruby Schleicher’s thoughts at the time, who called it a “monster tackle” but believed it was “fair”. “I don’t see any dirtiness in that,” Schleicher said on Fox Footy. “It was pretty heavy on her head, wasn’t it? I look at that – I still see a fair tackle. There’s no doubt the match review [officer] will look at it because they have to I guess. The duty of care for the player.”\n\nThe decision a week comes after Adelaide premiership defender Najwa Allen was handed a three-ban suspension, the longest ban in AFLW history, for a high bump on Western Bulldog Kirsten McLeod. The Crows elected not to challenge the decision. ‘Horror week’: Bombers stunned by struggling, controversy-hit Eagles West Coast withstood a late-term surge from Essendon to narrowly claim their second win of the AFLW season.\n\nFresh off a controversy caused by comments their coach Michael Prior made following last week’s 70-point loss to Melbourne, the Eagles prevailed 3.5"
+    },
+    {
+      "doc_id": "mhrag_doc_12",
+      "source": "MultiHop-RAG",
+      "text": "WEEK ONE FINALS FIXTURE SATURDAY NOVEMBER 11 First Qualifying Final: Adelaide v Brisbane Lions, 2.35pm local (3.05pm AEDT), Norwood Oval First Elimination Final: Gold Coast v Sydney, 6.15pm local (7.15pm AEDT), Heritage Bank Stadium SUNDAY NOVEMBER 12 Second Elimination Final: Geelong v Essendon, 1.05pm AEDT, GMHBA Stadium Second Qualifying Final: Melbourne v North Melbourne, 3.05pm AEDT, Ikon Park The eight was not decided until the final game of the regular season, when Sydney downed Fremantle by 22 points to leapfrog St Kilda into the final spot, after the Saints had kept themselves in the race with a 20-point win over Carlton earlier in the day, 7.4 (46) to 3.8 (26). With only 0.4 of a percentage point separating Sydney in ninth and St Kilda in eighth, the win assured the Swans of retaking eighth spot. If the Saints had qualified, it would have been their maiden finals appearance. Saints goalkicker Jesse Wardlaw had a heavy collision with Carlton’s Keeley Sherar late in the final quarter of their clash.\n\nGeorgia Patrikios showed her class in the do-or-die match, collecting 25 disposals and eight contested possessions in a powerhouse display, while Hannah Priest was a brick wall"
+    },
+    {
+      "doc_id": "mhrag_doc_13",
+      "source": "MultiHop-RAG",
+      "text": "Quince paste and hand-picked grapes have played a part in helping the Sydney Swans launch themselves to the top of the AFLW attendance charts, less than two years after their first match in the women’s league.\n\nThe Swans play their final home match of the regular season this weekend with an average attendance of 4,365 from four games so far – 124 more than the next best club Adelaide – and a marquee pride match against Collingwood at Henson Park to come on Sunday where a crowd in excess of 4,000 is expected.\n\nThe club’s focus has been to target local communities and make match days compelling for fans on and off the field, according to executive GM of marketing at the Swans, Loretta Johns.\n\n“Our team has put a lot of work into sourcing some wonderful food offerings, entertainment and activities for kids, while we’ve had a local focus in promoting our games,” she said.\n\nFans of Australian rules football in the Harbour City have a reputation for being fickle. After a winless campaign in 2022, the Swans – led by ex-Collingwood player Chloe Molloy – have been competitive this season. The team won their first AFLW match in round one and are within a game of the top eight with two rounds"
+    },
+    {
+      "doc_id": "mhrag_doc_14",
+      "source": "MultiHop-RAG",
+      "text": "In the above scenario, supply disruption will lead to higher inflation and central bankers will have to adjust their policies and hold rates higher for longer than anticipated. The world can ill-afford another full-fledged war, when economies are already battling high inflation and interest rates, an ongoing Russia-Ukraine war and now, a slowing China. This is precisely why many countries are trying to restrict any escalation in the ongoing Israel-Hamas conflict. The non-escaltion of the current hostilities seems to be the base case presumed by the Indian stock market presently, going by the market movement in the last week.\n\nThe US treasury secretary also stated that the current conflict is not likely to significantly impact global economic outlook. History too shows that the these conflicts tend to have limited impact on markets. We studied the history of conflicts between Israel and Hamas, and found that these tend to have limited impact on global financial markets, across crude oil, US 10-year yields, US equities and market volatility (see charts).\n\nHowever, as far as trade goes, there may be some impact. In 2022-23, Israel’s share in exports from India stood at 1.87 per cent. India shipped goods around $8billion to Israel. Petroleum products account for 65 per cent of the exports, followed by gems and jewellery (15 per cent) and electrical machinery"
+    },
+    {
+      "doc_id": "mhrag_doc_15",
+      "source": "MultiHop-RAG",
+      "text": "Back then, just like today, home prices had boomed for years before Fed officials were ultimately forced to hike interest rates aggressively in an attempt to fight inflation. Housing market pessimists have been sounding the alarm for years about a pending crash in the U.S. residential real estate market. Even before the Federal Reserve began hiking interest rates to fight inflation last year, pushing mortgage rates to a 23-year high this month, years of surging home prices left some experts warning that the housing market was a massive bubble ready to pop.\n\nHowever, despite a widely bearish outlook in the industry, most real estate veterans have avoided arguing that home prices will drop like they did during the 2008 crash that kicked off the Global Financial Crisis (GFC). And so far, that’s been a wise decision.\n\nIt took until June 2022 for national home prices to peak, even as mortgage rates soared and purchase applications plummeted amid the Fed’s first interest rate hikes. And while prices fell more than 5% from that peak by January of this year, they returned to a record high in July.\n\nStill, a Bank of America team led by U.S. economist Jeseo Park warned this week that there’s more “turbulence” coming for the housing market due to high mortgage rates. They explained that they’re getting an eerie feeling of “déjà vu,” but it’s not 2008 that is comin"
+    },
+    {
+      "doc_id": "mhrag_doc_16",
+      "source": "MultiHop-RAG",
+      "text": "Epic will also suggest that Google hid items from discovery by allowing execs and employees to have “off the record” chats, but Google will counter this as well, saying it has provided the court with thousands of chat logs and millions of documents. Match may have settled its antitrust lawsuit with Google last week, but Fortnite maker Epic Games is still set to go to trial with the tech giant today, November 6, in hopes of convincing a jury that Google engages in anticompetitive behavior with regard to its Android app store, Google Play, and its commission structure. This case will differ slightly from Epic’s battle with Apple on the same topic because, this time, Epic can’t allege there’s no other way to load apps onto Android devices, as it could with Apple, because Android does allow for sideloading apps. Though Epic will suggest Google makes that process cumbersome, the bulk of its arguments will center around what it believes are anticompetitive agreements between Google and device manufacturers and developers.\n\nThe precedent Epic’s case will rely on is a Microsoft case where courts found Microsoft to have a monopoly over the operating system and were abusing it, making it hard for users to download alternative browsers, like Netscape, on Windows devices.\n\nTo make its case, Epic plans to bring claims under Sections 1 and 2 of U.S. antitrust law, the Sherman Act, as well as California’s anticompetitive laws, the Cartwright"
+    },
+    {
+      "doc_id": "mhrag_doc_17",
+      "source": "MultiHop-RAG",
+      "text": "When Google’s search head Prabhakar Raghavan testified in court on October 28, he revealed that the tech giant had paid $26.3 billion in 2021 to multiple browsers, phones and platforms, from companies including Apple, Samsung and Mozilla, The Verge reports. Google CEO Sundar Pichai testified Monday in the U.S. government’s antitrust trial against the company. The executive defended Google’s business tactics, including its deal with Apple and other partners to make Google the default search engine.\n\nThe lawsuit stems from a 2020 antitrust claim over Google’s dominance in the online search market. The claim is separate from one filed in January by the Department of Justice, along with eight states including New York, California and Colorado, that aims to “halt Google’s anticompetitive scheme, unwind Google’s monopolistic grip on the market and restore competition to digital advertising.”\n\nThe government has argued that Google uses its platforms and deals with partners to block out any competition in search or advertising, thus hindering competitors from accessing the data they’d need to improve their products.\n\nGoogle argues that it’s just doing business. Everybody wants Google as the default engine because it’s the best. That doesn’t make its actions illegal, the company says.\n\nMonday’s trial hearing revealed plenty of juicy tidbits, including the $26.3 billion Google spent making itself the default search engine across platforms in 20"
+    },
+    {
+      "doc_id": "mhrag_doc_18",
+      "source": "MultiHop-RAG",
+      "text": "It is only time to tell if the Aussies will repeat history or if it will be India who will write history by winning their third ODI World Cup. IND vs AUS Head-to-Head Record in ODI World Cup: It feels like a call back from the past, as two decades ago, these two goliaths—India and Australia—of the cricketing world faced each other in the final of the ICC Men's ODI World Cup in Johannesburg, South Africa.\n\nAlso Read: India vs Australia World Cup Final Free Live Streaming: When and how to watch ICC World Cup 2023 Final IND vs AUS match live on Mobile apps, tv, laptop, online\n\nOnce again, we are at the same stage as the two-time World Champions India will be locking horns against the five-time World Champions Australia for the finale of the ICC Men's ODI World Cup 2023 on Sunday, November 19, at the Narendra Modi Stadium in Ahmedabad.\n\nAlso Read: IND vs AUS World Cup 2023 Final: Weather Forecast, Pitch Report at Narendra Modi Stadium Ahmedabad ahead of India vs Australia clash\n\nThis is the fourth time that India has qualified for the ODI World Cup final, whereas for Australia, it is their eighth time. India faced Australia a total of 13 times in the ODI World Cups, with the Aussies dominating with eight wins. However, India has won the last two matches, most recently in the league fixture of the 2023 World Cup in Chennai.\n\nA"
+    },
+    {
+      "doc_id": "mhrag_doc_19",
+      "source": "MultiHop-RAG",
+      "text": "India were playing against Australia in the second semi-final of the 2015 World Cup in Sydney on March 26. ICC World Cup 2023: Rohit Sharma-led India are playing Netherlands in their ninth ICC World Cup 2023 round-robin match at the M Chinnaswamy Stadium in Bengaluru on Sunday (November 12, 2023). India have already booked a place in semi-finals, thrashing Sri Lanka by 302 runs at the Wankhede Stadium in Mumbai on November 2, 2023. India will face New Zealand in the ongoing World Cup semi-final match at the Wankhede Stadium in Mumbai on Wednesday (November 15). This is the seventh time India have entered into the last-four stage of the 50-over World Cup.\n\nAlso Read: ICC Cricket World Cup 2023 Prize Money: How much finalists, semi-finalists, and other teams will win at ODI World Cup\n\nIndia first entered semifinals of the World Cup at the 1983 Prudential Cup in England, where they emerged as the tournament winners.\n\nThey moved into the last-four stage on the next two occasions when the World Cup was held in India, in 1987 and 1996.\n\nIndia were in semi-finals in 2003 in South Africa.\n\nEight years later, they were again in last four at the 2011 World Cup as hosts, and repeated their feat in 2015, 2019, and 2023.\n\nIt means that in their last six World Cups, India have been in the semi-finals"
+    },
+    {
+      "doc_id": "mhrag_doc_20",
+      "source": "MultiHop-RAG",
+      "text": "But it was ChatGPT’s explosion into public consciousness that thrust Altman into the spotlight as a face of generative AI — technology that can produce novel imagery, passages of text and other media. ChatGPT-maker Open AI said Friday it has pushed out its co-founder and CEO Sam Altman after a review found he was “not consistently candid in his communications” with the board of directors.\n\n“The board no longer has confidence in his ability to continue leading OpenAI,” the artificial intelligence company said in a statement.\n\nIn the year since Altman catapulted ChatGPT to global fame, he has become Silicon Valley’s sought-after voice on the promise and potential dangers of artificial intelligence and his sudden and mostly unexplained exit brought uncertainty to the industry’s future.\n\nMira Murati, OpenAI’s chief technology officer, will take over as interim CEO effective immediately, the company said, while it searches for a permanent replacement.\n\nThe announcement also said another OpenAI co-founder and top executive, Greg Brockman, the board’s chairman, would step down from that role but remain at the company, where he serves as president. But later on X, formerly Twitter, Brockman posted a message he sent to OpenAI employees in which he wrote, “based on today’s news, i quit.”\n\nIn another X post on Friday night, Brockman said Altman was asked to join a video meeting at noon Fri"
+    },
+    {
+      "doc_id": "mhrag_doc_21",
+      "source": "MultiHop-RAG",
+      "text": "“There was no attempt to remove Sam Altman from OpenAI by the co-founders of Anthropic,” said an Anthropic spokesperson, Sally Aldous. But eight years later, the argument between the two men seems prescient. The question of whether AI will elevate the world or destroy it – or at least inflict grave damage – has framed an ongoing debate among Silicon Valley founders, chatbot users, academics, legislators and regulators about whether the technology should be controlled or set free. Loading That debate has pitted some of the world’s richest men against one another: Musk, Page, Mark Zuckerberg of Meta, tech investor Peter Thiel, Satya Nadella of Microsoft and Sam Altman of OpenAI. All have fought for a piece of the business – which one day could be worth trillions of dollars – and the power to shape it. At the heart of this competition is a brain-stretching paradox. The people who say they are most worried about AI are among the most determined to create it and enjoy its riches. They have justified their ambition with their strong belief that they alone can keep AI from endangering Earth. Musk and Page stopped speaking soon after the party that summer. A few weeks later, Musk dined with Altman, who was then running a tech incubator, and several researchers in a private room at the Rosewood hotel in Menlo Park, Califor"
+    },
+    {
+      "doc_id": "mhrag_doc_22",
+      "source": "MultiHop-RAG",
+      "text": "In perhaps the most unexpected tech news of the year, billionaire and AI evangelist Sam Altman has been ejected from his CEO role at OpenAI by the company’s board after an apparent vote of no confidence. Its exact wording in a release issued this afternoon: Altman’s “departure follows a deliberative review process by the board, which concluded that he was not consistently candid in his communications with the board, hindering its ability to exercise its responsibilities.”\n\nWhat the hell is happening at the most hyped company in the world?! Here are some totally speculative theories that occurred to us and others around the web.\n\n1. Did Altman circumvent the board in a major deal?\n\nBased on the board’s language and the way these giant tech companies work, this is the prevailing theory floating around right now. “Not consistently candid” is a very diplomatic way of saying Altman lied.\n\nIt’s possible that Altman — and potentially OpenAI President Greg Brockman, who stepped down as chairman simultaneously, then resigned — wanted to make a bold move that he knew the board would not like. It’s not uncommon for these deals to be hammered out quietly in smoke- (or vape-) filled rooms and t"
+    },
+    {
+      "doc_id": "mhrag_doc_23",
+      "source": "MultiHop-RAG",
+      "text": "11:12 p.m. — Carr hits Hill for 18 yards, then tosses two dump offs to Kamara for gains of nine and seven. 'Tis the season for horrors, and the Jaguars left New Orleans surviving a late scare against the Saints on \"Thursday Night Football.\" '\n\nJacksonville improved to 5-2 on the season, as Doug Pederson's crew held off a late comeback attempt from New Orleans, emerging with a 31-24 victory. The win pushes the Jaguars' winning streak to four games, while the loss dropped the Saints' record to 3-4.\n\nThe Jaguars controlled a majority of the game, getting out to an early lead in the first half and entering the fourth quarter up 24-9. At the time, the Saints offense was completely out of sync, as quarterback Derek Carr had just thrown a pick-six to Foye Oluokun and was struggling to connect with any of his key weapons, outside of running back Alvin Kamara.\n\nHowever, Trevor Lawrence and the Jags let the Saints stick around, failing to put away the opposition. It led to two fourth quarter touchdowns by New Orleans that tied the game with less than six minutes to go, and the momentum had fully shifted at Caesers SuperDome to the home side.\n\nThat was until Christian Kirk came through for the Jaguars. After the two sides exchanged punts, the wide receiver broke loose for a 44-yard touchdown, re-t"
+    },
+    {
+      "doc_id": "mhrag_doc_24",
+      "source": "MultiHop-RAG",
+      "text": "8:28 p.m.: Burrow dodges a sack in the backfield, rolls out to his left and flips a pass to Tee Higgins for 18 yards up to the Bills' 21. Folks, the Bengals are back.\n\nWhen Cincinnati began the season 1-3, including a pair of blowout losses in which they scored just three points in each game against the Browns and Titans, it sure seemed Joe Burrow's calf injury would wind up holding the team back in what appeared to be one of their best chances to finally win that elusive Super Bowl.\n\nSince that loss to Tennessee, it's been the Bengals of old. And that team showed up again on \"Sunday Night Football\" against the Bills. Cincinnati jumped out to an first-half, 21-7 lead against Buffalo, and the defense did the rest, limiting the Bills to just 11 points the rest of the game as the Bengals won their fourth straight, beating the Bills 24-18.\n\nMORE: Is Damar Hamlin playing vs. Bengals on SNF?\n\nFans expected this to be an offensive showdown against two premier quarterbacks. And after the first three drives of the game, it sure appeared that's how it would go. The Bengals scored an opening-drive touchdown on just nine plays, matched quickly by a Bills' scoring drive of seven plays and 3:15. The Bengals re-took the lead on a 5:28 scoring drive to wrap up the first.\n\nFrom there, however, \"Mad Scientist\" Lou Anarumo's defense ke"
+    },
+    {
+      "doc_id": "mhrag_doc_25",
+      "source": "MultiHop-RAG",
+      "text": "Engadget has been testing and reviewing consumer tech since 2004. Our stories may include affiliate links; if you buy something through a link, we may earn a commission. Read more about how we evaluate products.\n\nHere are the best Prime Day deals we could find gathered in one place.\n\nAmazon's second Prime Day-like sale event for 2023 kicked off in the wee hours this morning, and it's turning out to be a great opportunity to get holiday shopping done early. Or, if you missed out on any of the deals from Prime Day in July, this year's \"Prime Big Deal Days\" will let you make up for that. The sale has brought back many of the same steep discounts we saw during the summer as well as new sales. We've also put together category roundups for deals on headphones, tablets, TVs, video games and other gadgets. If you've got your gift list handy, now's a good time to start checking it off so you won't be pressed for time or funds when Black Friday and Cyber Monday come around next month. A few deals are just for Prime members, but many are open to anyone looking to save. If you want to take advantage of some great tech deals, here are all of the best deals we found for October Prime Day.\n\nApple"
+    },
+    {
+      "doc_id": "mhrag_doc_26",
+      "source": "MultiHop-RAG",
+      "text": "When it comes to headphones and true wireless earbuds, there are a ton of brands and products to choose from. However, the sheer range of available models can also make them difficult to shop for, especially since many of them cater to different lifestyles, budgets, and priorities. Some are better suited for long-haul flights and vigorous workouts, for instance, while others let you tune out noise so you can focus better.\n\nThat’s why we’ve curated a list of the best headphone and earbud deals available. Here, you’ll find sales on all kinds of earbuds and over-ear headphones, all of which come with their own strengths and weaknesses. And if you want to do even more research before making a buying decision, we’ve put together guides to the best wireless earbuds and best noise-canceling headphones, which can help you determine which pair is right for you.\n\nBest Apple deals\n\nAirPods Pro (second-gen) deals\n\nIf you own an iPhone or multiple Apple products, the second-gen AirPods Pro are probably your best bet when it comes to wireless earbuds. In comparison to the base AirPods, the Pros offer better sound quality and feature active noise cancellation, not to mention seamless integration"
+    },
+    {
+      "doc_id": "mhrag_doc_27",
+      "source": "MultiHop-RAG",
+      "text": "Engadget has been testing and reviewing consumer tech since 2004. Our stories may include affiliate links; if you buy something through a link, we may earn a commission. Read more about how we evaluate products.\n\nThere are still tons of Apple Black Friday deals you can shop for online; these are our favorites.\n\nMost of Apple’s current-generation devices went on sale for Black Friday — and most of those deals look like they’ll carry over through the weekend and into Cyber Monday. That means if you were otherwise occupied on Friday, you can still save on iPads, Apple Watches, MacBooks, AirPods and more. Some of the prices are new lows and many others match the record prices we’ve seen previously. We’ve tested and reviewed nearly every device below, so check out the links to our full reviews and guides if you need help deciding which deals to snag. These are the best Apple Black Friday deals you can still get today from retailers like Amazon, Target, Best Buy and B&H Photo.\n\nAirPod Black Friday deals\n\nAirPods Pro (2nd gen, USB-C)\n\nWhen Apple announced the new iPhone 15 and its conversion to USB-C charging, the company also revealed the second generation AirPods Pro with the same conne"
+    },
+    {
+      "doc_id": "mhrag_doc_28",
+      "source": "MultiHop-RAG",
+      "text": "No apartment in New York City has ever sold for close to that amount, James said. A judge ruled Tuesday that Donald Trump committed fraud for years while building the real estate empire that catapulted him to fame and the White House.\n\nJudge Arthur Engoron, ruling in a civil lawsuit brought by New York’s attorney general, found that the former president and his company deceived banks, insurers and others by massively overvaluing his assets and exaggerating his net worth on paperwork used in making deals and securing financing.\n\nEngoron ordered that some of Trump’s business licenses be rescinded as punishment and said he would continue to have an independent monitor oversee the Trump Organization’s operations.\n\nA Trump spokesperson did not immediately respond to a request for comment on the ruling. Trump has long insisted he did nothing wrong.\n\nThe decision, days before the start of a non-jury trial in Attorney General Letitia James’ lawsuit, is the strongest repudiation yet of Trump’s carefully coiffed image as a wealthy and shrewd real estate mogul turned political powerhouse.\n\nBeyond mere bragging about his riches, Trump, his company and key executives repeatedly lied about them on his annual financial statements, reaping rewards such as favorable loan terms a"
+    },
+    {
+      "doc_id": "mhrag_doc_29",
+      "source": "MultiHop-RAG",
+      "text": "The prosecution argues that was to mask a drop in the value of one of his other properties. Thousands of pages of exhibits detailing the performance of his assets made available during the trial have provided a deeper look into his fortune. The former president’s 2021 statement of financial condition, filed as part of the lawsuit, pegged his net worth at $US4.5 billion. Bloomberg’s calculation has consistently been below Trump’s figures. At the same time, Bloomberg measured the value of some Trump properties higher than what New York state claims. Trump took the stand and testified that the properties whose values he’s accused of inflating were actually undervalued, based on the premium his “brand” adds. He also said that banks didn’t rely on his statements of financial condition when weighing loans. “They just weren’t a very important element in banks’ decision-making process,” Trump told the court. “And we’ll explain that as this trial goes along.” Here’s a look at New York state’s valuation of four high-profile Trump properties where the prosecution alleges fraud occurred, along with Bloomberg’s own approach to assessing the assets.\n\nMar-a-Lago Trump’s valuation (2021): $US612.1 million , Bloomberg valuation (2023): $US240 million, New York’s valuation (2021): $US27.6"
+    },
+    {
+      "doc_id": "mhrag_doc_30",
+      "source": "MultiHop-RAG",
+      "text": "The Justice Department is focused on the deals Google makes — with Apple but also with Samsung and Mozilla and many others — to ensure it is the default search engine on practically every platform. Eddy Cue, in a dark suit, peered down at the monitor in front of him. The screens in the Washington, DC, courtroom had briefly malfunctioned and left witnesses with only binders, but now the tech was up and running — showing an image of three iPhones, each demonstrating a part of the phone’s setup process. Cue squinted down at the screen.\n\n“The resolution on this is terrible,” he said. “You should get a Mac.” That got some laughs in an otherwise staid and quiet courtroom. Judge Amit Mehta, presiding over the case, leaned into his microphone and responded, “If Apple would like to make a donation…” That got even bigger laughs. Then everybody got back down to business.\n\nCue was on the stand as a witness in US v. Google, the landmark antitrust trial over Google’s search business. Cue is one of the highest-profile witnesses in the case so far, in part because the deal between Google and Apple — which makes Google the default search engine on all Apple devices and pays Apple billions of dollars a year — is central to the US Department of Justice’s case against Google.\n\nCue had two messages: Apple believes in protecting its users’ privacy, and it also believes in Google. Whether those two"
+    },
+    {
+      "doc_id": "mhrag_doc_31",
+      "source": "MultiHop-RAG",
+      "text": "Using Caroline Ellison, his on-again off-again girlfriend and the CEO of Alameda, as a front, Bankman-Fried had “secret access” to customer money—both cash and crypto—the government claimed. Who is Sam Bankman-Fried, the former CEO of crypto exchange FTX? Is he a liar and a fraud? Or did he act in good faith, and like many a startup founder, fly too close to the sun?\n\nThat answer ultimately lies with the jury, which was selected on Wednesday morning before lawyers for the government and then Bankman-Fried swapped two very different stories of the former crypto mogul’s sudden rise and almost instantaneous fall.\n\nHere’s what happened on the second day of the trial, which featured pointed allegations, a friend from MIT, and an audience replete with big names, including Bankman-Fried’s professorial parents and Damian Williams, U.S. attorney for the Southern District of New York.\n\nA conscious criminal…\n\nThe prosecution’s account of the alleged crimes by Bankman-Fried, who spent most of his day in court staring into a laptop while seated between his two attorneys, featured a study in contrasts.\n\n“One year ago, it looked like the defendant was on the top of the world,” began Thane Rehn, a prosecutor for the government, in his opening statement. The former CEO of FTX oversaw a supposedly thriving crypto exchange, jetted between international locales, and hobnobbed with celebri"
+    },
+    {
+      "doc_id": "mhrag_doc_32",
+      "source": "MultiHop-RAG",
+      "text": "Before his fall, Bankman-Fried made himself out to be the Good Boy of crypto — the trustworthy face of a sometimes-shady industry. The trial of Sam Bankman-Fried is likely to be more consequential than just whether the man himself is found guilty. Depending on what evidence is introduced during the trial, it could be rough for the entire crypto industry.\n\n“How much damage can this trial do to the already beaten-down reputation of the industry at this point?” asks Yesha Yadav, a law professor at Vanderbilt University. “This trial is going to be an excruciating moment for the industry because no one knows what kind of evidence might come out.”\n\nBankman-Fried, the founder of FTX and Alameda Research, is facing seven counts of criminal charges: two counts of wire fraud, and five counts of conspiracy charges. FTX was a failed cryptocurrency exchange founded in 2019. According to a now-deleted profile from FTX investors Sequoia Capital, FTX was founded because of Bankman-Fried’s frustration with other exchanges when he was running Alameda Research, his crypto trading firm. According to the SEC, FTX was a fraud “from the start,” diverting customers’ funds to Alameda.\n\nSam Bankman-Fried, the founder of failed cryptocurrency exchange FTX, is on trial for seven counts of wire fraud and conspiracy. FTX was a fraud “from"
+    },
+    {
+      "doc_id": "mhrag_doc_33",
+      "source": "MultiHop-RAG",
+      "text": "During cross-examination, Huang said Paradigm pressed Bankman-Fried on the board issue and was told he didn't want investors as directors but he did plan on having a board with experts. Witness Adam Yedidia answers questions during Sam Bankman-Fried fraud trial over the collapse of FTX, the bankrupt cryptocurrency exchange, at Federal Court in New York City, October 5, 2023, in this courtroom sketch. Jane Rosenberg | Reuters\n\nTwo of Sam Bankman-Fried's former friends from MIT, who also worked at crypto exchange FTX while living with the company's founder in the Bahamas, took the stand in a Manhattan courtroom this week to testify against their former classmate, confidant, and boss — a man who allegedly ran a crypto empire that defrauded thousands of customers out of billions of dollars. Gary Wang, the lesser-known co-founder of FTX, was asked by Assistant U.S. Attorney Nicolas Roos on Thursday, \"Did you commit financial crimes while working at FTX?\" \"Yes,\" responded Wang. He said that his crimes, including wire and commodities fraud, were carried out with the help of Bankman-Fried, FTX ex-engineering head Nishad Singh and Caroline Ellison, who ran sister hedge fund Alameda Research and had been Bankman-Fried's girlfriend. \"Mr. Wang, do you see any of the people you committed those crimes with in the courtroom today?\" Roos continued. Wang, dressed in an oversized a"
+    },
+    {
+      "doc_id": "mhrag_doc_34",
+      "source": "MultiHop-RAG",
+      "text": "Because FTX had grown so much, he could no longer run both companies, he said. It is honestly kind of incredible to watch a man torpedo his own credibility on direct testimony. We’re not even at the cross yet, and the judge has already instructed him to answer the question he’s being asked by his own lawyer.\n\nThe jury is watching all of this intently.\n\nThe main thing that’s been clear so far from Bankman-Fried’s testimony is that the man really loves the sound of his own voice. So far, the count of “Objection, narrative!” to Bankman-Fried’s answers, followed by “Sustained” is at three.\n\nAlso, sometimes when Bankman-Fried says “we,” he only means himself.\n\nSam Bankman-Fried, the founder of failed cryptocurrency exchange FTX, has been found guilty on seven counts including charges of wire fraud. FTX was a fraud “from the start,” the Securities and Exchange Commission alleged — with a “multi-billion-dollar deficiency caused by his own misappropriation of customer funds.” Follow along for all the latest news and regular updates from the trial.\n\nYesterday, during an evidentiary hearing, Bankman-Fried was repeatedly scolded by Judge Lewis Kaplan for not answering prosecutor Danielle Sassoon’s questions on cross-examination. Today, Bankman-Fried was scolded by Kapla"
+    },
+    {
+      "doc_id": "mhrag_doc_35",
+      "source": "MultiHop-RAG",
+      "text": "It was Bankman-Fried’s decision, she said, as he was the CEO of FTX. I’ve got some shitty ex-boyfriends, but none of them made me the CEO of their sin-eater hedge fund while refusing to give me equity and bragging about how there was a 5 percent chance they’d become the president of the United States, you know? Absolutely counting my blessings after Caroline Ellison’s first day on the stand. I wonder how many of the nine women on the jury are doing the same.\n\nEllison was the head of Alameda Research, the aforementioned hedge fund, during the implosion of it and FTX. She’s already pleaded guilty to criminal charges stemming from one of the worst romantic relationships I’ve ever heard of, and her testimony was widely anticipated before the trial. Today, that took the form of discussing a damning spreadsheet — one she prepared for her ex and boss Sam Bankman-Fried, now the defendant in a criminal fraud trial.\n\nSam Bankman-Fried, the founder of failed cryptocurrency exchange FTX, is on trial for seven counts of wire fraud and conspiracy. FTX was a fraud “from the start,” the Securities and Exchange Commission alleges — with a “multi-billion-dollar deficiency caused by his own misappropriation of customer funds.” Follow along for all the latest news and"
+    },
+    {
+      "doc_id": "mhrag_doc_36",
+      "source": "MultiHop-RAG",
+      "text": "But given Amazon’s immense resources, you’re able to build factories, ground up. A version of this post first appeared in TechCrunch’s weekly robotics newsletter, Actuator. Subscribe here.\n\nLast week was a busy one for robotics. We had RoboBusiness in the Bay, ROSCon in New Orleans and Amazon’s Delivering the Future event in Seattle. I ended up choosing the latter, as I’d gotten quite a bit out of the 2022 version of the event, held at a fulfillment center outside of Boston.\n\nThis year’s event was two days. The first was held inside the Spheres, the big, glass pair of geodesic domes outside the company’s South Lake Union headquarters. The spaces are actually multifloor functional greenhouses, so it’s a bit of a temperature adjustment coming in from Seattle October weather. That said, it’s pretty great being inside a muggy glass structure in the rain — an opportunity one gets only 150 or so days a year.\n\nAmazon made a number of announcements on the robotics front this year. At the top of the list was a pair of news items revolving around the Prime Air service. Starting this year, customers in College Station, Texas, will be able to get medications from Amazon Pharmacy delivered via drone.\n\nNext year, the service will launch in a third U.S. city, as well as yet-t"
+    },
+    {
+      "doc_id": "mhrag_doc_37",
+      "source": "MultiHop-RAG",
+      "text": "You can get this two-pack at Amazon for $15.99, so you can keep one at home and then put the other in a bag you bring around during everyday travels. If you buy something from a Polygon link, Vox Media may earn a commission. See our ethics statement .\n\nYour time — and money — is precious. Polygon’s What to Buy has rounded up the best in gaming hardware, entertainment, tabletop, merch, and toys, and how to get them for the best value, so you spend less time shopping and more time enjoying.\n\nA power bank, also commonly referred to as a portable charger, is an essential purchase for anyone who’s on the go with a phone, tablet, or a gaming handheld like a Nintendo Switch or a Steam Deck. It lets you recharge your precious gadgets one or more times via a USB connection, so you can keep talking, texting, or gaming throughout the day.\n\nPower banks range in price depending on a few factors: how compact it is, what kind of ports it has, how much battery capacity it contains (typically measured in mAh), and how quickly it can recharge your devices.\n\nBest portable charger for your phone and tablet\n\nToday’s phones and tablets may differ in terms of their peak wired charging speeds, yet we’ve found some battery packs that should work well no matter what device you have. It’s true that some outliers, like Samsung’s Galaxy S23 phone, can recha"
+    },
+    {
+      "doc_id": "mhrag_doc_38",
+      "source": "MultiHop-RAG",
+      "text": "During Prime Day this past summer, Amazon introduced invite-only deals—a system to help make it easier for Prime members to access deals that are expected to sell out quickly—and the company brought it back for Prime Big Deal Days. Amazon Prime Day Part II is here, and that means a fresh batch of Prime Day deals. Technically Amazon calls this Prime Big Deal Days, but like most people, we think of it as Prime Day Deux. As usual, most of these Prime Day deals require a Prime membership, but you can snag a 30-day free trial to make the most of the event. We've been combing Amazon's website to bring you the best discounts on laptops, tablets, kitchen and home gear, headphones, and plenty more.\n\nWe test products year-round and handpicked these deals. Products that are sold out or no longer discounted as of publishing will be crossed out. We'll update this guide regularly throughout Prime Day by adding fresh deals and removing dead deals.\n\nWIRED Featured Deals\n\nTable of Contents\n\nIf you buy something using links in our stories, we may earn a commission. This helps support our journalism. Learn more.\n\nBest Prime Day Amazon Device Deals\n\nThe discount will apply automatically during checkout once you meet the $40 order threshold on select products. Amazon-branded products range from home essentials like paper towels and batteries to snacks, office supplies, over-the-counter medicines, and more. This deal is an easy wa"
+    },
+    {
+      "doc_id": "mhrag_doc_39",
+      "source": "MultiHop-RAG",
+      "text": "Bankman-Fried was even compared to Warren Buffet and many called him the white horse of crypto (TechCrunch never did, for what it’s worth). SBF’s trial has started, this is how he and FTX got here\n\nThe highly anticipated criminal trial for Sam Bankman-Fried, former CEO of bankrupt crypto exchange FTX, started Tuesday to determine whether he’s guilty of seven counts of fraud and conspiracy. And as one former federal prosecutor put it: “The odds seem to be stacked against him at this point.”\n\nThe 31-year-old co-founded FTX in 2019; within a few years the once third-largest crypto exchange’s valuation hit $32 billion at its peak. It’s now trying to claw back any funds to distribute to creditors.\n\nBut how did the once third-largest crypto exchange get here?\n\nBefore FTX, Bankman-Fried co-founded crypto-trading firm Alameda Research in 2017. He co-founded FTX in 2019 as a complement to Alameda, to help bring in revenue and liquidity for the trading arm.\n\nWithin two years, more than 80 investors provided about $2 billion in capital to FTX, helping Bankman-Fried propel his vision into a reality. In January 2022, the company raised $400 million in a Series C round, boosting its valuation to $32 billion. That was its last round of public funding.\n\nThe company gained somewhat mainstream recognition with branding deals and partner"
+    },
+    {
+      "doc_id": "mhrag_doc_40",
+      "source": "MultiHop-RAG",
+      "text": "Come Tuesday, our eyes will be trained on the Manhattan Federal Court for the trial of Sam Bankman-Fried, the disgraced cryptocurrency entrepreneur accused of orchestrating “one of the biggest financial frauds in American history”: the multibillion-dollar collapse of FTX, the crypto exchange he founded and led.\n\nSBF, as he’s known, has pleaded not-guilty to some seven charges of fraud and conspiracy. But, as we wait to hear both his version and the government’s version of what happened, there will be another tale recounting how things played out: “Going Infinite,” a book by Michael Lewis chronicling the rise and fall of SBF, is set to debut on the first day of the trial.\n\nThe episode has fired up a lot of people, indignant at what they feel was too-easy treatment for someone who many believe brought down the whole crypto house.\n\n60 Minutes got rightly community noted here. How is it that SBF is _still_ getting super positive media coverage when the media has nothing good to say about the founders that have actually created things and brought value into the world? https://t.co/VPV1ORVHqf — tobi lutke (@tobi) October 2, 2023\n\nThe germination of “Going Infinite” sounds as unlikely as"
+    },
+    {
+      "doc_id": "mhrag_doc_41",
+      "source": "MultiHop-RAG",
+      "text": "Google unveils new hardware: This week was Google’s annual hardware event, where the search and consumer tech giant showed off what it’s been working on. Hiya, folks, and welcome to Week in Review (WiR), TechCrunch’s digest of the past week in tech news. It’s TC’s column that highlights the major stories over the past few days, and — we humbly submit — it’s a darn useful resource for folks on the go.\n\nThis week, we cover Sam Altman backing a teen’s AI startup, Google’s hardware event (and first impressions of the Pixel 8 Pro), Flexport drama, and the ongoing FTX fallout. Also on the agenda: Gmail’s harsher rules to prevent spam, TikTok testing an ad-free subscription plan, and LinkedIn going big on AI tools. And that’s not all.\n\nIf you haven’t, sign up here to get WiR in your inbox every Saturday. And if you have, our thanks. Now, let’s get on with the news.\n\nMost read\n\nAltman backs teen entrepreneurs: Sam Altman is among the backers of an AI startup, founded by two teenagers, that’s aiming to assist businesses in automating workflows in “previously unexplored” ways. Manish writes that Induced AI, founded this year, lets businesses input their back-office tasks in plain English and converts the instructions to pseudo-code in real time.\n\nGoogle unveils new hardware: This week was Google’s annual hardware event, where the search and c"
+    },
+    {
+      "doc_id": "mhrag_doc_42",
+      "source": "MultiHop-RAG",
+      "text": "In the aforementioned situation, the company's management estimates that despite the damage to its revenue, which cannot yet be accurately estimated, they will be reflected in the company's annual NOI and FFO within the forecast. Less than a month before the war, \"Globes\" reported a huge deal in which Amnon Shashua's unicorn AI21 Labs announced it was leasing 7,000 square meters for NIS 15 million annually in Tel Aviv's Da Vinci project.\n\nIt will now be interesting to see when the next such big deal for office space is signed in Tel Aviv following the impact of the Israel-Hamas war. Sources in the income-producing property sector in Israel say that over the past few weeks there has been some interest in the sector, although mainly for smaller deals involving hundreds of square meters each.\n\nThe reports: \"No change in rents\n\nAzrieli Group (TASE: AZRG), is one of the biggest companies in the sector, with 15 office buildings comprising 632,000 square meters of space and 97% occupancy. Last week Azrieli published its financial results for the third quarter of 2023 saying that the company had not been impacted by the war. However the company added that due to the uncertainty about the length of the war and its development, it could not assess the future impact of the war on business activities in Israel in general and on the company in particular.\n\nAmot Investments (TASE: AMOT), another of the biggest companies"
+    },
+    {
+      "doc_id": "mhrag_doc_43",
+      "source": "MultiHop-RAG",
+      "text": "The war between Israel and Hamas has turned the spotlight on Egypt’s role as a regional powerbroker, potentially winning it Western support as it tries to escape a grinding economic crisis.\n\nWith long-held ties to Israel and a border with Gaza, Egypt’s stance is shaping up as key to the fate of any refugees and a sustained flow of aid for the besieged territory’s 2 million residents after Israel cut off crucial supplies in response to Hamas’s deadly Oct. 7 assault.\n\nThat opens up opportunities for the most populous Arab nation as it wrestles with its worst economic outlook in decades and President Abdel-Fattah El-Sisi prepares for elections in less than two months’ time. A host of domestic and regional considerations, however, are seen ruling out any refugee deal.\n\nThe Israeli government has spoken to counterparts in several countries about Egypt temporarily housing Palestinians fleeing the violence in Gaza, according to officials with knowledge of the matter. Israel has suggested they could be moved to tent camps in the Sinai Peninsula — funded by the United Nations and the US — and then returned once military operations end, said the people. It’s unclear if Israel has put the ide"
+    },
+    {
+      "doc_id": "mhrag_doc_44",
+      "source": "MultiHop-RAG",
+      "text": "Time-restricted eating can also improve the quality of sleep, he noted, which can help the brain recover better. It’s been proven that what people eat can help prevent or slow Alzheimer’s disease — but what about when they eat?\n\nParticipating in intermittent (time-restricted) fasting could lead to a reduced risk of cognitive deterioration, a recent study published in the journal Cell Metabolism suggests.\n\nResearchers at University of California San Diego School of Medicine adjusted the feeding schedule of certain groups of mice so that they only ate within six-hour windows each day.\n\nALZHEIMER’S BLOOD TEST COULD HIT THE MARKET IN EARLY 2024, RESEARCHERS SAY\n\n(This would be equivalent to 14 hours of fasting for humans, the researchers noted.)\n\nCompared to a control group of mice that ate on demand, the fasting mice showed improvements in memory, were less hyperactive in the evenings and had fewer sleep disruptions .\n\nThey also were shown to have less buildup of amyloid proteins in the brain, which is a hallmark of Alzheimer’s disease.\n\nThe goal of the restricted eating is to restore the circadian rhythm, the researchers said, which could help counteract the numerous disruptions that Alzheimer’s patients face when it comes to sleep and schedule-related confusion.\n\nHIDDEN BELLY FAT COULD SIGNAL"
+    },
+    {
+      "doc_id": "mhrag_doc_45",
+      "source": "MultiHop-RAG",
+      "text": "Today, the internet is littered with tips and tricks that promise a sound sleep, but not all of them are effective and none are foolproof. Stay ahead of the trend in fashion and beyond with our free weekly Lifestyle Edit newsletter Stay ahead of the trend in fashion and beyond with our free weekly Lifestyle Edit newsletter Please enter a valid email address Please enter a valid email address SIGN UP I would like to be emailed about offers, events and updates from The Independent. Read our privacy notice Thanks for signing up to the\n\nLifestyle Edit email {{ #verifyErrors }} {{ message }} {{ /verifyErrors }} {{ ^verifyErrors }} Something went wrong. Please try again later {{ /verifyErrors }}\n\nLavender oil. Eating kiwis. Masturbation. Everyone has their own “hacks” when it comes to falling asleep in 2023; the days of counting sheep are long gone. Jennifer Aniston’s top tip for battling insomnia is to “sleep with my phone at least five feet away from me”, while Martha Stewart recommends focusing on your breathing. In her 1973 feminist novel Fear of Flying, author Erica Jong notes that, sometimes, the only way to overcome sleeplessness is by pretending you don’t care about nodding off. “Then sleep became piqued, like a rejected lover, and crept up to try to seduce you.”\n\nIn a world where human sleep patterns have increasin"
+    },
+    {
+      "doc_id": "mhrag_doc_46",
+      "source": "MultiHop-RAG",
+      "text": "United were playing in quite a controlled way when they were going to eventually have to go for it, but Bayern were still getting through that with relative ease. Sign up to Miguel Delaney’s Reading the Game newsletter sent straight to your inbox for free Sign up to Miguel’s Delaney’s free weekly newsletter Please enter a valid email address Please enter a valid email address SIGN UP I would like to be emailed about offers, events and updates from The Independent. Read our privacy notice Thanks for signing up to the\n\nFootball email {{ #verifyErrors }} {{ message }} {{ /verifyErrors }} {{ ^verifyErrors }} Something went wrong. Please try again later {{ /verifyErrors }}\n\nAnother infamous European night at Old Trafford. It should be a landmark low, but almost the most deflating element of this 1-0 defeat to Bayern Munich was how grimly routine it all felt.\n\nManchester United, one of the grandest and richest names in this competition, have again gone out of the Champions League at the group stage. It is the third time it has happened since Sir Alex Ferguson, meaning it’s their most common round of exit in that period.\n\nThe performance this season was so bad that they find themselves out of Europe altogether as the bottom team in the group, although some at the club might find solace from that. There wasn’t much else. The second place they aimed"
+    },
+    {
+      "doc_id": "mhrag_doc_47",
+      "source": "MultiHop-RAG",
+      "text": "This whole line of argument is called “market definition.” If the court decides the relevant market is phones and app stores, not specifically Android ones, then Google’s on the road to victory. On Monday, Fortnite publisher Epic Games will drag a tech giant into court, alleging that its mobile app store is an illegal monopoly. You may be feeling some déjà vu!\n\nAfter all, didn’t Epic already go to trial with Apple, resulting in a ruling where Apple (mostly) won? Didn’t Epic fail to #FreeFortnite with its Llamacorn legal gambit? Didn’t that all happen years ago? What are we doing here again?\n\nThe short answer: while Epic’s antitrust claims against Apple got their day in court, a similar lawsuit against Google never did. On November 6th, Epic v. Google will finally go to trial... a mere 1,180 days after Epic originally sued.\n\nHi, I’m Sean, and I’ll be your guide to this whole delightful mess.\n\nUpdate, December 15th, 2023: It’s basically over now. What happened? Read this, this, and this to get the whole picture.\n\nOriginal story continues:\n\nLlamacorn what now? What is happening?\n\nBefore we get to the Llamacorn, a little background. Epic is of course the studio behind Fortnite, the extraordinarily popular free-to-play game. Fortnite makes money by selling in-game items with its virtual currency V-Bucks. Players often buy V-Bucks the same place they play Fortnite. And until Aug"
+    },
+    {
+      "doc_id": "mhrag_doc_48",
+      "source": "MultiHop-RAG",
+      "text": "He wrote they were “suffering the brutal death of our romantic fantasies, the burning away of the idealistic illusion of the perfect marriage and the perfect family. Stay ahead of the trend in fashion and beyond with our free weekly Lifestyle Edit newsletter Stay ahead of the trend in fashion and beyond with our free weekly Lifestyle Edit newsletter Please enter a valid email address Please enter a valid email address SIGN UP I would like to be emailed about offers, events and updates from The Independent. Read our privacy notice Thanks for signing up to the\n\nLifestyle Edit email {{ #verifyErrors }} {{ message }} {{ /verifyErrors }} {{ ^verifyErrors }} Something went wrong. Please try again later {{ /verifyErrors }}\n\nJada Pinkett Smith has revealed that she and husband Will Smith have been separated for the last seven years.\n\nThe Girls Trip star, 52, shared in a new interview with People published on 11 October that she and the King Richard actor, 55, are “still figuring it out” when it comes to their marriage of 26 years. She explained at the time of the 2022 Academy Awards, when Will slapped Chris Rock, they had been separated for six years.\n\n“We’ve been doing some really heavy-duty work together,” Jada said. “We just got deep love for each other and we are going to figure out what that looks like for us.”\n\nThe pair have been married since 19"
+    },
+    {
+      "doc_id": "mhrag_doc_49",
+      "source": "MultiHop-RAG",
+      "text": "\"I sucked at being a husband, I was horrible at it,\" he told Billboard of his first marriage to Sandy Maul, which ended with a messy divorce in 2000. Country music couples have serenaded their way into each other’s hearts for years.\n\nMuch like the resilient love story of Tim McGraw and Faith Hill or Garth Brooks and Trisha Yearwood, there's a sweet melody in the lives of several country music stars who have weathered the storms of fame while creating strong bonds in their lasting romances.\n\nBeyond the stage lights, these loving country music couples – or musicians and their long-lasting partners – have proven they’ve kept in tune with one another through the highs and lows of their relationships.\n\nTIM MCGRAW CONFESSES MAKING LOVE TO THIS SONG LED TO 27-YEAR MARRIAGE WITH FAITH HILL\n\nTim McGraw and Faith Hill\n\nTim McGraw shared a few secrets about his marriage to his wife of nearly 30 years, Faith Hill.\n\n\n\n\"I don’t know if there’s a key. We always say we’re 27 years coming up, it’s like 96 in show business,\" he quipped during an interview with \"Entertainment Tonight Canada.\" \"It’s almost like dog years.\"\n\nAlthough the country star humbly admitted he doesn’t have the \"key\" to a successful marriage, he sure knows the way to his wife’s heart after celebrating over two decades together.\n\nTo make their marriage work, McGraw confessed"
+    },
+    {
+      "doc_id": "mhrag_doc_50",
+      "source": "MultiHop-RAG",
+      "text": "Meanwhile, his pockets became deeper and deeper, to the point that Canelo boasts a $180 million net worth in 2023. Crossover boxing matches are all the rage these days. Until a few days ago, the phenomenon was limited to influencers and MMA stars. But after a recent quarrel on X (formerly Twitter) between Conor McGregor and Canelo Alvarez, a potential crossover boxing match has the boxing world buzzing with excitement. If the fight were to turn into a reality, it could help ‘Cinnamon’ get closer to his former rival Floyd Mayweather in terms of net worth.\n\nAmerica’s Favorite Video Today\n\nThe talks of Conor McGregor vs. Floyd Mayweather began with a tweet that launched a fiery exchange of words between these two mammoths of combat sports. The brash and confident ‘Notorious’ McGregor turned to X, praising Mayweather’s 2013 performance against Canelo. But he also boasted about landing more punches on ‘Money’ Mayweather than the Mexican superstar. Canelo quickly retorted, asserting he would need only one hand to make quick work of McGregor. Later, the banter further escalated, bringing a potential fight in the picture.\n\nCanelo Alvarez’s earnings and Floyd Mayweather’s influence\n\nADVERTISEMENT Article continues below this ad\n\nCanelo Alvarez reached his career high by becoming the first boxer to becom"
+    },
+    {
+      "doc_id": "mhrag_doc_51",
+      "source": "MultiHop-RAG",
+      "text": "T-MOBILE ARENA, LAS VEGAS — Reports of Saul \"Canelo\" Alvarez's decline have been greatly exaggerated.\n\nThe reigning face of boxing made it look easy as he retained his undisputed super middleweight title by dominating Jermell Charlo.\n\nAnd it wasn't even remotely close.\n\nCharlo already had a significant mountain to climb by moving up two weight classes and leaving his undisputed super welterweight status behind for the biggest fight of his career. But there are clearly levels to the boxing game and Charlo was either unprepared or unwilling to deal with one of the best pound-for-pound fighters in the world.\n\nCharlo delivered a listless performance as Canelo bulled his way forward and tormented his opponent's body for much of the fight, scoring a knockdown in round seven to provide the only real drama of the evening.\n\n“I worked the whole fight on going to the body, and then I changed it up. That’s what happens when you change the punch,\" Canelo said about the knockdown.\n\nCanelo pursued Charlo and realized very quickly that his opponent was overmatched. With Charlo spending most of the fight with his back against the ropes, Canelo rumbled forward and slugged away at the body, fired an"
+    },
+    {
+      "doc_id": "mhrag_doc_52",
+      "source": "MultiHop-RAG",
+      "text": "“The company’s approach also raises concerns regarding the GDPR,” Pachl further noted. Days after a privacy complaint was lodged against Meta in the European Union over its latest controversial shift of legal basis claimed for processing people’s data for ads, consumer groups across the region are filing their own complaints about what the tracking giant is up to.\n\nA coalition of almost 20 consumer protection organizations is united in the view that Meta’s switch to railroading users into agreeing to being tracked and profiled so it can keep profiting from microtargeting them is “unfair” and “illegal” — breaching EU consumer protection law “on several counts”.\n\nStarting this month, EU users of Meta’s social networks, Facebook and Instagram, are being offered the ‘choice’ of agreeing to being tracked and profiled by the behavioral ads business in order to continue/get free access to its products — or else they must pay it a monthly subscription (of at least €9.99pm) for an ad-free version of its mainstream social networks. So Meta’s updated offer to EU users is either hand over your privacy or hand over your hard earned cash.\n\n“This is an unfair choice for users, which runs afoul of EU consumer law on several counts and must be stopped,” said the European Consumer Org"
+    },
+    {
+      "doc_id": "mhrag_doc_53",
+      "source": "MultiHop-RAG",
+      "text": "Meta wants to shift the burden of monitoring social media usage among teens back to the app stores — and to parents. In a blog post published today, Meta’s global head of Safety, Antigone Davis, argues that parents should be responsible for approving their teens’ app downloads and staked Meta’s position in supporting federal legislation that would require parental approval for app downloads for users under the age of 16.\n\nGuiding its reasoning, Meta pointed to recent Pew research that indicated that 81% of U.S. adults were in favor of requiring parental consent for teens to create social media accounts. While this may speak to popular opinion around parental sentiment, it doesn’t mean that parents have thought through who should be responsible for preventing or allowing teens’ access to social media, or how those apps should operate to protect teens.\n\nA coalition of 42 states and D.C. are currently suing Meta over its harms to teens and young users, in part referencing findings from Meta whistleblower Frances Haugen. The former employee had provided to news outlets a treasure trove of documents that appeared to indicate Meta understood the harms it was causing — including things li"
+    },
+    {
+      "doc_id": "mhrag_doc_54",
+      "source": "MultiHop-RAG",
+      "text": "Al Saadi said that her frustration with Meta is common among Palestinians, both in occupied territories and across the diaspora. Meta has a moderation bias problem, not just a ‘bug,’ that’s suppressing Palestinian voices Instagram users suspect Meta of shadowbanning content about Palestine. The platform has a history of inherent bias.\n\nEarlier this year, Palestinian-American filmmaker Khitam Jabr posted a handful of Reels about her family’s trip to the West Bank. In the short travel vlogs, Jabr shared snippets of Palestinian culture, from eating decadent meals to dancing at her niece’s wedding.\n\n“I hadn’t been in a decade, so it’s just like, life abroad,” Jabr told TechCrunch.\n\n“I would get [anti-Palestine] comments,” she recalled. “And I couldn’t respond [to them] or use my account for 24 hours. I wasn’t even posting anything about the occupation. But fast forward to now and the same shit’s happening.”\n\nIn the aftermath of Hamas’ attack on Israelis, Israel’s retaliatory airstrikes and total blockade — cutting access to electricity, water and vital supplies — have devastated Gaza. In response to the escalating violence, Meta said that it is closely monitoring its platforms for violations and may inadvertently flag certain content, but it never intends to “suppress a particular community or point of view.” Co"
+    },
+    {
+      "doc_id": "mhrag_doc_55",
+      "source": "MultiHop-RAG",
+      "text": "We've got the best sports betting promo codes for college basketball games including tonight's top-20 matchup between Tennessee vs. North Carolina in the ACC-SEC Challenge. Here's your chance to claim $5,000+ in bonuses as a new user from Caesars Sportsbook, BetMGM, Bet365, FanDuel, DraftKings, and BetRivers.\n\nUse our exclusive sports betting promo codes to unlock thousands of dollars in bonus bets for all of this week's CBK games (offers may vary among states):\n\nTop Sportsbook Bonuses Offer Promo Code Caesars Sportsbook Get $1,000 First Bet on Caesars NEWS1000 BetMGM $1,500 First Bet + $50 bonus bet TSN50 Bet365 First Bet Safety Net up to $1,000 OR Bet $5, Get $150 in bonus bets TSNCO FanDuel Bet $5 on any moneyline, Get $150 in bonus bets if your team wins Click to claim DraftKings Up to $1,200 in welcome offers Click to claim BetRivers 2nd chance bet up to $500 SPORTSRIV\n\nThe ACC-SEC Challenge continues today with seven games starting with No. 7 Tennessee vs. No. 14 North Carolina. Duke vs. Arkansas is another marquee matchup on tonight's slate of CBK games.\n\nClaim thousands in sports betting bonuses for college basketball games with these promo codes and links\n\nTop-rated sports"
+    },
+    {
+      "doc_id": "mhrag_doc_56",
+      "source": "MultiHop-RAG",
+      "text": "Collect your welcome bonus: As a new customer, you’ll receive a welcome bonus. College Bowl odds are posted at the best college football betting sites. Along with game odds, sportsbooks will offer a wider variety of prop bets to match the hype surrounding College Bowl odds, the College Football Playoff, and National Championship games.\n\nBowl season had been going the way of the underdog up until Tuesday’s triple header. All three favorites won straight up and ATS; the OVER was 3-0 on the day.\n\nBettors could be seeing a new trend developing; we’ll find out Wednesday, starting with the Military Bowl at 2 p.m. ET. Let's review the odds for some of the upcoming games and the CFP Semifinals.\n\nLatest College Bowl odds\n\nMilitary Bowl Presented by GoBowling.com: Virginia Tech vs. Tulane\n\nThe game will take place at the Navy-Marine Corps Memorial Stadium in Annapolis, MD. Kickoff is scheduled for 2 p.m. ET on Wednesday, Dec. 27. The game will be broadcast on ESPN.\n\nFor more on the Military Bowl click here!\n\nDuke’s Mayo Bowl: UNC vs. West Virginia\n\nThe game will take place at Bank of America Stadium in Charlotte, NC. Kickoff is scheduled for 5:30 p.m. ET on Wednesday, Dec. 27. The game will be broadcast on ESPN.\n\nFor more on the Duke's Mayo Bowl click here!\n\nDIRECTV Ho"
+    },
+    {
+      "doc_id": "mhrag_doc_57",
+      "source": "MultiHop-RAG",
+      "text": "Wang testified that he heard Bankman-Fried tell another trader that it was okay to continue withdrawing money from the account as long as the amount was less than FTX’s total trading revenue. Sure, Sam Bankman-Fried’s trial has revealed that FTX was basically a seething mass of scams. But it has also revealed how Bankman-Fried blew up the lives of the people who are closest to him.\n\nOf course everyone who had money trapped on the FTX exchange when it collapsed — as the result of Bankman-Fried’s trading firm Alameda Research purloining its customers’ funds — had their lives altered. Even if they are made whole by the bankruptcy proceedings, that’s still money that they should have had access to at any time they wanted it. That may mean houses that weren’t purchased, medical procedures that were left undone, and life savings lost.\n\nThere is a simultaneous drama of ruined lives playing out in the courtroom\n\nBankman-Fried is charged with seven counts: two counts of wire fraud and five conspiracy charges. As we near the end of the prosecution’s case, I have been struck by how bizarre it all is. All the co-conspirators seem oddly younger than their years, as though they got stuck in the “math camp forever” environment Bankman-Fried created for them and simply failed to grow up.\n\nThe prosecution has made a strong case that Bankman-Fried presided over the various forms of fraud"
+    },
+    {
+      "doc_id": "mhrag_doc_58",
+      "source": "MultiHop-RAG",
+      "text": "In addition to being the largest and most powerful object in the solar system , the sun is also one of the most enigmatic entities in our cosmic neighborhood, which makes it hard for researchers to pin down exactly how it works. We are constantly learning new things about our home star, and 2023 has been no different. From learning more about the upcoming solar maximum to uncovering ancient superflares and mysterious heartbeat signals, here are the top 10 things we've learned about the sun this year.\n\nSolar maximum is right around the corner\n\nDuring the solar maximum (left), the sun is much more chaotic than during the solar minimum (right). (Image credit: NASA/Solar Dynamics Observatory)\n\nThe major news about the sun from this year is that we are fast approaching the solar maximum and that it's going to be more explosive than we initially thought.\n\nBack when the current solar cycle began in 2019, forecasts from space weather scientists suggested that the solar maximum would arrive sometime from 2025 onward and be relatively weak compared to past solar cycles. However, numerous warning signs early in the year, including rising sunspot numbers , powerful X-class solar flares and cha"
+    },
+    {
+      "doc_id": "mhrag_doc_59",
+      "source": "MultiHop-RAG",
+      "text": "This winter, head north and bring your warm hat and mittens with you as you watch the stunning Northern Lights, or Aurora Borealis, vividly light up the sky.\n\nThe display is expected to be even stronger and brighter than it has been in the past because of the sun's recent activity.\n\n\"Recent observations of sunspots, a measure of how active the sun is, show a dramatic increase from this time last year, and we are approaching the expected peak of the 11-year solar cycle in 2024 or 2025,\" New Scientist reported.\n\nNORTHERN LIGHTS DAZZLE IN OVER HALF-DOZEN STATES: NEW YORK, MINNESOTA, ARKANSAS\n\n\"This means that over the next few months in the Northern Hemisphere, the Northern Lights will probably be stronger than they have been for at least a decade.\"\n\nWith that in mind, now may be the time to pack your bags and get a close look at the dancing waves of light — but where should you go to capture the magic?\n\nNorthern Lights in America\n\nIf you don't want to break out your passport this season to take in the views, here are a few options located right here in the U.S. that will not disappoint.\n\nCheck out these ideas.\n\nFairbanks, Alaska\n\nFairbanks, Alaska, is not only one of the best places"
+    },
+    {
+      "doc_id": "mhrag_doc_60",
+      "source": "MultiHop-RAG",
+      "text": "Altman has been telling investors that he’s planning to launch a new venture, according to The Information. In a dramatic turn of events late Friday, ex-Y Combinator president Sam Altman was fired as CEO of AI startup OpenAI, the company behind viral AI hits like ChatGPT, GPT-4 and DALL-E 3, by OpenAI’s board of directors. Then, the company’s longtime president and co-founder, Greg Brockman, resigned — as did three senior OpenAI researchers. And the fallout continues.\n\nTip TechCrunch\n\nDo you work at OpenAI and know more about Sam Altman’s departure?\n\nDo you work at OpenAI and know more about Sam Altman’s departure? Get in touch with TechCrunch\n\nIt’s a fast-moving situation that we’re still trying to get to the bottom of. No doubt more will become clear as time goes on. To make it easier to follow all that’s happened in the meantime, though, we’ve put together a timeline; we’ll do our best to keep it current.\n\nTimeline of Sam Altman’s firing from OpenAI\n\nNovember 29\n\nMicrosoft gains a board observer\n\nMicrosoft will gain representation on the new initial board of directors in the form of a non-voting observer, OpenAI announced. It wasn’t immediately clear who this observer might be — only that they won’t have an official vote in board business.\n\nNovember 21\n\nSam Altman, OpenAI reach agreem"
+    },
+    {
+      "doc_id": "mhrag_doc_61",
+      "source": "MultiHop-RAG",
+      "text": "With this sale, they offer some of the best value in their class from one of the top names in the business. Remember when people would break down the doors to get inside Walmart to score the best deals? Isn't civilization nice? Fill up your digital shopping cart instead with these Walmart Cyber Monday deals on some of the best devices we've tested this year—no door-breaking necessary.\n\nWe test products year-round and handpicked these deals. The discounts we show are based on actual street prices at retailers in the past few months. Products that are sold out or no longer discounted as of publishing will be crossed out. We'll update this guide periodically.\n\nIf you buy something using links in our stories, we may earn a commission. This helps support our journalism. Learn more.\n\nTop Deals\n\nJump to a Topic: PC and Gaming Deals, Home and Kitchen Deals, TV Deals, Watch and Fitness Tracker Deals, Headphone and Earbud Deals, Smart Home Deals, Speaker Deals\n\nPC and Gaming Deals\n\nNeed a new laptop? We test dozens throughout the year. Check out our Best Laptops, Best Cheap Laptops, Best Linux Laptops, and Best Gaming Laptops guides for more options.\n\nNintendo Switch OLED Photograph: Nintendo\n\nThe Nintendo Switch OLED (8/10, WIRED Recommends) typically sells for $349, but this bundle includes a di"
+    },
+    {
+      "doc_id": "mhrag_doc_62",
+      "source": "MultiHop-RAG",
+      "text": "“Each actor will have to be responsible to ensure that the market remains reasonable amid rates that are relatively low,” CMA CGM Chief Financial Officer Ramon Fernandez told reporters Friday. Consumers gearing up to buy the latest imported appliances, clothes or electronic gadgets this holiday season might want to spare a thought for the companies that will struggle to make money for the next few years hauling products across the ocean.\n\nThat’s because the container shipping industry, cast as the Grinch that spoiled Christmas over the past two years with record-high freight rates and slow deliveries, is returning to its pre-pandemic place in the corporate world: perennial underachiever Charlie Brown.\n\nThe biggest carriers posted net income totaling $364 billion in 2021 and 2022, according to figures compiled by industry veteran John McCown, after a decade of scant profits. They’ll likely drift back into the red this quarter as the rates they charge fall below costs and look to stay there for the foreseeable future.\n\nBooms-turned-busts have been more abrupt and sensational, but rarely has an established industry so tied to the global economy lurched from historic profits to below break-even levels more directly than the shipping lines that move 80% of the world’s merchandise trade have this year. After Covid’s massive demand shock, the culprit now is too much supply.\n\n“I"
+    },
+    {
+      "doc_id": "mhrag_doc_63",
+      "source": "MultiHop-RAG",
+      "text": "More important than being one of the most brilliant and impactful people our industry has ever had Sam is one of the most generous and caring people I know. Sam Altman has been fired from OpenAI, Inc., the 501(c)(3) nonprofit that acts as the governing body for OpenAI, the AI startup behind ChatGPT, DALL-E 3, GPT-4 and other highly capable generative AI systems. He’ll both leave the company’s board of directors and step down as CEO.\n\nIn a post on OpenAI’s official blog, the company writes that Altman’s departure follows a “deliberative review process by the board” that concluded that Altman “wasn’t consistently candid in his communications” with other board members, “hindering its ability to exercise its responsibilities.”\n\nTip TechCrunch\n\nDo you work at OpenAI and know more about Sam Altman’s departure?\n\nDo you work at OpenAI and know more about Sam Altman’s departure? Get in touch with TechCrunch\n\n“The board no longer has confidence in [Altman’s] ability to continue leading OpenAI,” the blog post reads.\n\nIn a post on X (formerly Twitter), Altman wrote that he “loved his time at OpenAI” and will have “more to say about what’s next later.”\n\ni loved my time at openai. it was transformative for me personally, and hopefully the world a little bit. most of all i loved working with such talented people. will have more to say about what’s ne"
+    },
+    {
+      "doc_id": "mhrag_doc_64",
+      "source": "MultiHop-RAG",
+      "text": "For bettors, where there is hype, there's also an opportunity to make some money. Travis Kelce has been catching a lot more than footballs lately, and fans everywhere have been swift to hop on the Taylor Swift bandwagon. The celebrity couple has been in the news for well over a week now, and despite the fatigue from many -- Chris 'Mad Dog' Russo's rant being among the most vocal -- companies like FanDuel just can't help but lean into a profitable storyline. Are they for real or is this \"Love Story\" just some extravagant publicity stunt?\n\nTime will tell, but one thing's for certain when it comes to the media, social media, newspapers, football fans, Swifties, and just about everyone else within the 50 states and U.S. territories, including Puerto Rico and Guam: \"You need to calm down.\" Regardless, Kelce and Swift take their tour on the road to Broadway, a place that puts on all the great shows. The traditional circus hasn't been in town for a few years now, but that's simply because the New York Jets exist and there was only room for one. It seems like ages since Aaron Rodgers marched out of the MetLife Stadium tunnel holding an American flag, but this is Zach Wilson's team now, whether you like it or not.\n\nOne of the most hyped \"Sunday Night Football\" games of t"
+    },
+    {
+      "doc_id": "mhrag_doc_65",
+      "source": "MultiHop-RAG",
+      "text": "You can also bet on team props, such as whether a team will lead at the end of a certain quarter or an over/under bet on the total number of points the team will score in the game. Prop bets are easy to understand and add a twist to most sporting events as you can bet on in-game events not tied to the outcome.\n\nProp bets are popular throughout the year and are posted for every major sport, but the pinnacle for prop betting is the Super Bowl. It’s the most popular day of the year for prop bets, which range from the typical to the exotic.\n\nBut you don’t have to wait for the Super Bowl to get involved in prop betting. See below for more on props, including the pros, cons, and prop bet examples from all the major sports.\n\nWhat is a prop bet?\n\nA prop bet is a “side bet” with a sportsbook on a specific event or statistical accomplishment within the game. These rarely have anything to do with the outcome of a game itself.\n\nFor example, you might bet on:\n\nLeBron James scoring over 20 points in a single game\n\nDallas Cowboys gaining over 300 receiving yards in a game\n\nPros and cons of prop bets\n\nEvery bet has positives and negatives, and prop bets are no different.\n\nPros\n\nThe lines don’t usually move as fast as other bet types: Prop bet odds are developed based on game lines and totals at sportsbooks, but prop bet lines tend to adjust more slowly. Let’s say you’re keep"
+    },
+    {
+      "doc_id": "mhrag_doc_66",
+      "source": "MultiHop-RAG",
+      "text": "Following a content moderation warning from European Union regulators earlier this week, Meta has published an overview of how its responding to risks on its social media platforms stemming from the Israel-Hamas war.\n\nIts blog post covers what it frames as “ongoing efforts”, with some existing policies and tools for users rehashed. But the company confirms it’s made some changes in light of fast moving events in Israel and Gaza.\n\nThese include what it says is a temporary expansion of its Violence and Incitement policy in order to prioritize the safety of Israelis kidnapped by Hamas.\n\nUnder this change Meta says it will be removing content that “clearly identifies hostages when we’re made aware of it, even if it’s being done to condemn or raise awareness of their situation”. “We are allowing content with blurred images of the victims but, in line with standards established by the Geneva Convention, we will prioritize the safety and privacy of kidnapping victims if we are unsure or unable to make a clear assessment,” it added.\n\nMeta also says it’s prioritizing checks on livestreaming functions on Facebook and Instagram — including watching for any attempts by Hamas to use the tools t"
+    },
+    {
+      "doc_id": "mhrag_doc_67",
+      "source": "MultiHop-RAG",
+      "text": "Alyssa Healy has rejected any suggestion Australia’s stranglehold on international women’s cricket is slipping, saying their Test loss to India is barely a blip on the team’s record.\n\nAustralia stumbled to their first Test defeat to India by eight wickets in Mumbai on Sunday, after being outplayed by the hosts in foreign spinning conditions.\n\nThe loss comes after one of the more difficult periods for the Australian side in the past six years, with the retirements of Meg Lanning and Rachael Haynes.\n\nFacebook Twitter Whatsapp Reddit Email Share\n\nAfter winning their fourth straight global ICC event earlier this year in the 50-over World Cup, Australia retained the Ashes via a drawn multi-format series in England in July.\n\nThat tour included losing four of six white-ball matches, with Australia’s win in the Test enough to have them level on points with England and hold onto the trophy.\n\nThe current tour of India is not a multi-format series, but the defeat in the one-off Test marks Australia’s first loss in a four-day game since January 2014.\n\nBut quizzed over whether the defeat suggested Australia’s unprecedented period of dominance was ending, Healy was defiant.\n\n“It’s probably not e"
+    },
+    {
+      "doc_id": "mhrag_doc_68",
+      "source": "MultiHop-RAG",
+      "text": "The Buckeyes settled for a 52-yard field goal late in the first half, which Jayden Fielding missed wide left. ANN ARBOR, Mich. – Michigan quarterback J.J. McCarthy heard Zak Zinter scream. McCarthy saw tackle Karsen Barnhart holding Zinter's foot in the air. This was a gruesome scene at Michigan Stadium on Saturday.\n\nNo. 3 Michigan lost their senior All-American guard to a broken tibia and fibula with 2:19 left in the third quarter of a tie game with No. 2 Ohio State. Zinter was carted off in what could have been a turning point in the other direction given his value on the interior line.\n\n\"It was a sight that I wouldn't wish upon anyone to see,\" McCarthy said. \"At that moment, seeing the look in everyone's eyes, seeing them rally together, it was spiritual, honestly. It was a different drive that hit on everybody.\"\n\nOn the next play, senior running back Blake Corum finally broke through the second level of the Buckeyes' defense for a 22-yard go-ahead touchdown. Corum flashed Zinter's number \"65\" with his hands. From there, the Wolverines handled business for a third straight year in The Game in a 30-24 victory.\n\nMORE: Corum gives tribute to teammate after key touchdown\n\nMichigan tops Ohio State again\n\nMichigan (12-0) beat Ohio State (11-1) for the third straight season. Corum, who missed"
+    },
+    {
+      "doc_id": "mhrag_doc_69",
+      "source": "MultiHop-RAG",
+      "text": "His 31-yard field goal is good, and the Buffs take the first lead of the game on their first drive. UCLA topped Colorado 28-16 at the Rose Bowl in Deion Sanders and Chip Kelly's only Pac-12 matchup.\n\nThe Bruins improved to 6-2, clinching bowl eligibility and keeping them alive in the Pac-12 race with a 3-2 league mark.\n\nIn his third start of the season, Bruins' QB Ethan Garbers passed for 269 yards and two touchdowns. He and Collin Schlee combined for two interceptions in UCLA's first-half turnover-fest. It had four, including two fumbles by Carson Steele. Luckily for Kelly, his team fixed the issue and did not have any turnovers in the second-half.\n\nColorado, on the other hand, could not figure out how to protect QB Shedeur Sanders, who tossed for 217 yards and one touchdown. He was sacked seven times, tying a season-high.\n\nIt didn't help that the Colorado running game was absent in the second half. Sanders handed the ball off only four times through the final two quarters, with the first one coming halfway into the final frame; the Buffaloes scored their only touchdown on that drive. They finished with 38 rushing yards, the lowest in a game this season.\n\nSafety Shilo Sanders missed much of the game after being ejected late in the first half for targeting, but Travis Hunter shin"
+    },
+    {
+      "doc_id": "mhrag_doc_70",
+      "source": "MultiHop-RAG",
+      "text": "You can find value in player and team props by gathering information from multiple sources and tracking how players and their teammates perform. The NBA is one of the most popular sports to bet on in the US. NBA prop bets are an easy way to jump into basketball betting.\n\nProposition bets, or props, are easy to understand, numerous, and cover both player props and team props to give you plenty of variety.\n\nBelow, we look at betting NBA props at the best NBA betting sites and share some key information to make informed bets.\n\nWhat are NBA props?\n\nA prop bet is a side wager on an aspect of a game that usually doesn’t tie directly to the result. In the NBA, prop bets deal with both players and teams.\n\nSome examples of NBA player props are:\n\nHow many points a player will score\n\nNumber of rebounds a player will have\n\nHow many assists a player will get\n\nRebounds and assists combined\n\nPoints, rebounds, and assists combined\n\nHow many steals a player will get\n\nNumber of three-pointers made\n\nSome examples of NBA team props include:\n\nWhich team will reach 10 points first\n\nWhich team will have the highest-scoring period\n\nWhich team will score first\n\nWhich team will win the first half\n\nWhich team will win the second half\n\nWill there be a fourth-quarter comeback victory\n\nAll of the best sports betting sites have their selection of prop be"
+    },
+    {
+      "doc_id": "mhrag_doc_71",
+      "source": "MultiHop-RAG",
+      "text": "Hasbro’s Jenga: Super Mario Edition is selling for $14.99 ($7 off) at Amazon. Every Black Friday and Cyber Monday, there’s always a ton of hype about the discounts on big-ticket items — you know, the deals on the OLED TVs, game consoles, and tablets of the world. But it never fails that many of the ultra-cheap items make for some of the most clutch deals, namely because spending very little on a small accessory you end up using all the time can be the most gratifying.\n\nThis year, throughout the annual shopping weekend, we’re once again keeping an eye out for the best tech deals on those little gadgets and gizmos under $25. We’ve also got roundups for those working with $50 or $100 budgets, but the items below are pretty much as cheap as you can get in the tech world without simply buying absolute crap that’s destined to end up as e-waste.\n\nSome of these helpful budget deals include gems like fully compatible MagSafe chargers for the latest iPhones, a colorful smart speaker, Apple’s handy AirTag trackers, and some staff favorites. Come on in and peruse these affordable wares.\n\nPhone accessories and smart trackers\n\nApple AirTag $ 24 $ 29 17 % off $ 24 $ 24 $ 29 17 % off Apple’s AirTag can help you find your lost items with its ultra wideband technology. You’ll"
+    },
+    {
+      "doc_id": "mhrag_doc_72",
+      "source": "MultiHop-RAG",
+      "text": "On sale for just $16 on Amazon, a 36 percent savings, it has two waterproof outlets that work with Alexa and Google Home. It’s another Prime Day — or Prime Big Deal Days, in Amazon parlance — which means another day to save a dollar or two on some great new gear for your smart home. Whether you’re looking for a robot helper to clean your floors, an extra set of eyes to watch over your property, or another smart speaker to bark commands at Amazon’s Alexa voice assistant, there are some good bargains to be had during Amazon’s fall Prime Day event.\n\nAs usual, robot vacuums are seeing some decent sales, including on the top-of-the-line models that don’t see discounts as often as the rest of the bunch. (My advice is to never buy a bot that’s not on sale because they’re always on sale.) Ecovacs’ newest flagship robot vacuum, the X2 Omni, launched last week and is already $200 off. I’ve started testing it, and it’s an impressive machine; its square shape gives it the advantage of getting into corners better than most rounder bots.\n\nRelated The best October Prime Day deals available on Day 2\n\nThe higher-end Ring smart security cameras are also getting deep discounts: the Ring Pro 2 video doorbell and Ring Floodlight Cam Wired Pro add radar motion detection and better video quality over the base models. These"
+    },
+    {
+      "doc_id": "mhrag_doc_73",
+      "source": "MultiHop-RAG",
+      "text": "9:47 p.m. — The Bears answer right back and sack Dobbs, with Sweat and Brisker in there to take him down. The honeymoon period is over for Joshua Dobbs in Minnesota.\n\nThe folk hero quarterback threw four interceptions in the Vikings' 12-10 \"Monday Night Football\" loss to the Bears, leading a sluggish offense that didn't find its footing until the fourth quarter in a game that Minnesota wouldn't have needed many points to win.\n\nThe Bears' defense swarmed Dobbs throughout the night, sacking him only twice but bringing a great deal of pressure as the defensive backs made plays. Despite the barrage of turnovers, Chicago largely failed to take advantage. The Bears scored only three points off of the four Dobbs interceptions.\n\nMORE: How Joshua Dobbs got his 'Passtronaut' nickname\n\nMeanwhile, Chicago's first turnover of the night — a deflating fumble by Fields when the Bears had a chance to extend their lead to two possessions — was quickly turned into a touchdown by the Vikings. It looked like that score might be the difference, particularly after Fields fumbled away the ball again on the next possession, but the Bears' defense put the ball back in his hands in the final minutes. Fields delivered.\n\nFacing 3rd & 10 outside of field goal range, Fields hit an open D.J. Moore for a 36-yard gain."
+    },
+    {
+      "doc_id": "mhrag_doc_74",
+      "source": "MultiHop-RAG",
+      "text": "In his second season as HC, the defense has improved, but positive results are hard to come by behind a lackluster offense ranked 19th in yards (323.2) and 21st in points per game (20.2). Even the Philadelphia Eagles and Dallas Cowboys – two of the NFL's best teams – have hot seats. No seats, however, may be more sizzling than those occupied by two head coaches in the NFC South, one in the NFC North and another (surprisingly) in the NFC West.\n\nHere is the hottest seat on each NFC team as determined by Yardbarker NFL writers.\n\nNFC East\n\nDALLAS COWBOYS | Cornerback Trevon Diggs: In September, Diggs suffered a season-ending ACL injury. His replacement, DaRon Bland, has wowed us with an NFL-record five pick-sixes. There's no way Bland can go back to slot corner in 2024, so the heat will be on Diggs next season as a probable replacement for Stephon Gilmore at left cornerback.\n\nNEW YORK GIANTS | Quarterback Daniel Jones: Out for the season with an ACL injury, Jones has no way to dissuade Giants ownership from taking a quarterback high in the QB-rich 2024 NFL Draft. New York can (and will) get out of his $160M contract in 2025.\n\nPHILADELPHIA EAGLES | Wide receiver Quez Watkins: Philadelphia’s supposed No. 3 receiver has a measly four catches for 21 yards. While he missed five games with a hamstring injury, Olamide Zaccheaus and Julio Jones combined for 132 yards receiving"
+    },
+    {
+      "doc_id": "mhrag_doc_75",
+      "source": "MultiHop-RAG",
+      "text": "Shohei Ohtani’s singular pursuit of history, one man’s quest to rewrite the baseball world’s understanding of what is possible, reached another summit on Saturday when he agreed to the largest contract in the annals of major North American team sports, a 10-year, $700 million contract with the Los Angeles Dodgers, his agency CAA announced.\n\nAdvertisement\n\nOhtani announced his decision on Instagram. The deal ends years of feverish speculation about Ohtani’s future. Ohtani, a 29-year-old two-way sensation, has captivated the industry since he left Japan for Major League Baseball heading into the 2018 season. He has done things that appeared impossible in the modern era, feats that harkened back to Babe Ruth. As he traveled the country with the Los Angeles Angels this past summer, fans serenaded him with recruiting pitches. When he entered free agency, a dozen teams lined up, curious to see if they could meet his eye.\n\nOnly one team could secure Ohtani’s services. He will now be compensated for both his immense talent and his unparalleled star power. His contract eclipsed the $360 million record for free agents set last winter by New York Yankees slugger Aaron Judge and also surpassed"
+    },
+    {
+      "doc_id": "mhrag_doc_76",
+      "source": "MultiHop-RAG",
+      "text": "An agreement at the winter meetings in Nashville the first week of December would be the ideal outcome for MLB, but not necessarily for Ohtani. The Hot Stove dominoes have started to fall, but everyone who loves baseball — fans, players, coaches, front-office types and everyone else — is waiting for free agent Shohei Ohtani’s decision. Where will the global superstar sign his next contract?\n\nHe’s played his entire six-year MLB career with the Angels, but his teams haven’t even sniffed the postseason and Ohtani’s made his desire to win crystal clear, so he won’t be back. Will he chase every dollar possible, going solely by the highest offer? That seems unlikely, too. Remember, Ohtani wants to win.\n\nLots of teams can meet Ohtani in that middle ground, offering both lots of money — he will absolutely sign the largest contract in baseball history — and lots of chances to compete for a World Series title (or two or three). It’s a long list.\n\nMORE: Ranking 15 possible destinations for Shoehei Ohtani\n\nSo, the baseball world waits for news. We have been promised very little of that, though. ESPN’s Jeff Passan reported this: “If visits between Ohtani and a team are reported publicly, it will be held against the team.”\n\nSo, yeah. Probably won’t hear a ton, but that won’t stop the speculation. And it won’t stop us from passing along"
+    },
+    {
+      "doc_id": "mhrag_doc_77",
+      "source": "MultiHop-RAG",
+      "text": "Elsewhere in the conversation with Time, the “Anti-Hero” singer said that she tries not to let the paparazzi get to her, even though so many of her outings with pals go on to make headlines. Stay ahead of the trend in fashion and beyond with our free weekly Lifestyle Edit newsletter Stay ahead of the trend in fashion and beyond with our free weekly Lifestyle Edit newsletter Please enter a valid email address Please enter a valid email address SIGN UP I would like to be emailed about offers, events and updates from The Independent. Read our privacy notice Thanks for signing up to the\n\nLifestyle Edit email {{ #verifyErrors }} {{ message }} {{ /verifyErrors }} {{ ^verifyErrors }} Something went wrong. Please try again later {{ /verifyErrors }}\n\nTaylor Swift has revealed when her relationship with Travis Kelce really started.\n\nThe 33-year-old singer spoke candidly about the romance during a recent interview with Time after she was named the magazine’s 2023 Person of the Year. Speaking to the publication, she said she connected with Kelce in July, after he confessed on his podcast that he tried and failed to give her a friendship bracelet with his phone number on it during one of her Eras Tour shows.\n\n“This all started when Travis very adorably put me on blast on his podcast, which I thought was metal as hell,” she explained. “We started hanging out right after that. So we"
+    },
+    {
+      "doc_id": "mhrag_doc_78",
+      "source": "MultiHop-RAG",
+      "text": "“She’s got the Eras Tour booked all through next year, and she’d rather die than cancel a show. Stay ahead of the trend in fashion and beyond with our free weekly Lifestyle Edit newsletter Stay ahead of the trend in fashion and beyond with our free weekly Lifestyle Edit newsletter Please enter a valid email address Please enter a valid email address SIGN UP I would like to be emailed about offers, events and updates from The Independent. Read our privacy notice Thanks for signing up to the\n\nLifestyle Edit email {{ #verifyErrors }} {{ message }} {{ /verifyErrors }} {{ ^verifyErrors }} Something went wrong. Please try again later {{ /verifyErrors }}\n\nTravis Kelce’s previous comments about having children have sparked controversy amid his ongoing romance with Taylor Swift.\n\nThe Kansas City Chiefs player, 34, first made the remarks about starting his own family during a February 2023 episode of his and his brother Jason Kelce’s podcast, New Heights. The episode resurfaced after a source claimed to Yahoo Entertainment that Swift and Travis Kelce “have talked about kids” within the next year.\n\nIn the episode of his podcast, the Philadelphia Eagles star asked his mother, Donna, which of her two sons she was “rooting for,” as the Eagles and Chiefs were preparing to play against each"
+    },
+    {
+      "doc_id": "mhrag_doc_79",
+      "source": "MultiHop-RAG",
+      "text": "Now, Swift has shared that she has nothing to hide in her new relationship with Kelce. Stay ahead of the trend in fashion and beyond with our free weekly Lifestyle Edit newsletter Stay ahead of the trend in fashion and beyond with our free weekly Lifestyle Edit newsletter Please enter a valid email address Please enter a valid email address SIGN UP I would like to be emailed about offers, events and updates from The Independent. Read our privacy notice Thanks for signing up to the\n\nLifestyle Edit email {{ #verifyErrors }} {{ message }} {{ /verifyErrors }} {{ ^verifyErrors }} Something went wrong. Please try again later {{ /verifyErrors }}\n\nTaylor Swift has officially been named Time’s 2023 Person of the Year.\n\nOn Wednesday 6 December, the magazine announced Swift had earned the honour after an “editors’ assessment of the individual who most shaped the headlines over the previous 12 months, for better or for worse”.\n\nThe recognition of Swift comes on the heels of a whirlwind year for the popstar, whose Eras Tour dominated ticket sales in 2023. “This is the proudest and happiest I’ve ever felt, and the most creatively fulfilled and free I’ve ever been,” Swift told Time. “Ultimately, we can convolute it all we want, or try to overcomplicate it, but there’s only one ques"
+    },
+    {
+      "doc_id": "mhrag_doc_80",
+      "source": "MultiHop-RAG",
+      "text": "More from the US v Google trial: Vertical search, pre-installs and the case of Firefox/Yahoo\n\nWe’re nearly two months into the Justice Department’s landmark antitrust case against Google — one of the biggest fights in tech antitrust since the U.S. took Microsoft to trial in the 1990s — and the revelations just keep getting juicier.\n\nIn our last roundup, we learned how Google spent $26.3 billion in 2021 making itself the default search engine across platforms and how Google tried to have Chrome preinstalled on iPhones. Over the past couple of weeks, more of the inner workings of Google has come to light, including some of the search engine’s most lucrative search queries, what the revenue-share agreements between Google and Android OEMs look like and why Expedia has a bone to pick with Google.\n\nBefore we go into some of these tidbits…\n\nWhy the Google vs. U.S. antitrust case matters\n\nThe government has argued that Google uses its platforms and deals with partners to block out any competition in search or advertising, thus hindering competitors from accessing the data they’d need to improve their products. If Judge Amit Mehta rules against Google, the search giant may have to change i"
+    },
+    {
+      "doc_id": "mhrag_doc_81",
+      "source": "MultiHop-RAG",
+      "text": "This week, Google took the wraps off of Gemini, its new flagship generative AI model meant to power a range of products and services including Bard, Google’s ChatGPT competitor. In blog posts and press materials, Google touted Gemini’s superior architecture and capabilities, claiming that the model meets or exceeds the performance of other leading gen AI models like OpenAI’s GPT-4.\n\nBut the anecdotal evidence suggests otherwise.\n\nA “lite” version of Gemini, Gemini Pro, began rolling out to Bard yesterday, and it didn’t take long before users began voicing their frustrations with it on X (formerly Twitter).\n\nThe model fails to get basic facts right, like 2023 Oscar winners:\n\nI'm extremely disappointed with Gemini Pro on Bard. It still give very, very bad results to questions that shouldn't be hard anymore with RAG. A simple question like this with a simple answer like this, and it still got it WRONG. pic.twitter.com/5GowXtscRU — Vitor de Lucca 🏳️‍🌈 / threads.net/@vitor_dlucca (@vitor_dlucca) December 7, 2023\n\nNote that Gemini Pro claims incorrectly that Brendan Gleeson won Best Actor last year, not Brendan Fraser — the actual winner.\n\nI tried asking the model the same question and,"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "mhrag_q_clean_0",
+      "question": "Between the report by The Verge on Apple's defense of its Google Search deal published on September 26, 2023, and the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023, was there a change in the portrayal of Google's business practices from a perspective of exclusivity to anticompetitive concerns?",
+      "reference_answer": "Yes",
+      "source_doc_ids": [
+        "mhrag_doc_30",
+        "mhrag_doc_41",
+        "mhrag_doc_4"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_1",
+      "question": "Was there inconsistency in the portrayal of Google's competitive practices after the TechCrunch report on Google's antitrust case published on October 31, 2023, or the TechCrunch report on the class action antitrust suit against Google published on December 15, 2023?",
+      "reference_answer": "no",
+      "source_doc_ids": [
+        "mhrag_doc_17",
+        "mhrag_doc_47",
+        "mhrag_doc_4"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_2",
+      "question": "Between the article from 'The Independent - Life and Style' published on October 12, 2023, discussing \"Will Smith and Jada Pinkett Smith's marriage\" and the 'FOX News - Entertainment' piece from November 27, 2023, featuring \"Garth Brooks' statement about his past marriage,\" which news source provided insights into the personal reflections of a celebrity on the challenges within their marriage?",
+      "reference_answer": "The Independent - Life and Style",
+      "source_doc_ids": [
+        "mhrag_doc_48",
+        "mhrag_doc_49"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_3",
+      "question": "Which company, according to multiple reports by TechCrunch, is facing allegations of anticompetitive behavior for paying billions to remain the default search engine across devices, influencing app distribution and payment processing on Android, and harming news publishers' revenue and content distribution?",
+      "reference_answer": "Google",
+      "source_doc_ids": [
+        "mhrag_doc_17",
+        "mhrag_doc_16",
+        "mhrag_doc_4"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_4",
+      "question": "Does the 'Essentially Sports' article suggest that Canelo Alvarez's net worth is closer to Floyd Mayweather's due to profitable boxing matches, while the 'Sporting News' article focuses on the strategy behind a specific knockdown in a fight involving Canelo Alvarez, without discussing his financial status?",
+      "reference_answer": "Yes",
+      "source_doc_ids": [
+        "mhrag_doc_50",
+        "mhrag_doc_50",
+        "mhrag_doc_51"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_5",
+      "question": "Does the TechCrunch article on Meta's GDPR compliance concerns suggest the same legal issue as the TechCrunch article on Meta's responsibility for teen social media monitoring, and does it also differ from the TechCrunch article on Meta's moderation bias affecting Palestinian voices?",
+      "reference_answer": "no",
+      "source_doc_ids": [
+        "mhrag_doc_52",
+        "mhrag_doc_53",
+        "mhrag_doc_54"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_6",
+      "question": "Is the promotional offer for new users of sportsbooks reported by Sporting News inconsistent between the article published on November 29, 2023, stating that new users can claim over $5,000 in bonuses from various sportsbooks, and the article from December 15, 2023, mentioning that new customers of sportsbooks do not receive a welcome bonus when they register for an account?",
+      "reference_answer": "no",
+      "source_doc_ids": [
+        "mhrag_doc_55",
+        "mhrag_doc_56"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_7",
+      "question": "Who is the individual associated with FTX that was portrayed differently by The Verge and TechCrunch, persuaded a former Jane Street colleague to join his trading and development ventures, and is facing allegations of fraud by the prosecution?",
+      "reference_answer": "Sam Bankman-Fried",
+      "source_doc_ids": [
+        "mhrag_doc_57",
+        "mhrag_doc_39",
+        "mhrag_doc_31"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_8",
+      "question": "Does the 'Live Science: The Most Interesting Articles' report on new discoveries about the sun align with the 'FOX News - Lifestyle' article's observations regarding increased solar activity?",
+      "reference_answer": "Yes",
+      "source_doc_ids": [
+        "mhrag_doc_58",
+        "mhrag_doc_59"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_9",
+      "question": "Was there no change in the portrayal of Sam Altman's professional conduct between the TechCrunch report on Sam Altman's involvement with a teen's AI startup published on October 7, 2023, and the TechCrunch report suggesting Sam Altman was being fully truthful with the board published on November 18, 2023?",
+      "reference_answer": "no",
+      "source_doc_ids": [
+        "mhrag_doc_41",
+        "mhrag_doc_60",
+        "mhrag_doc_22"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_10",
+      "question": "Does the TechCrunch article suggest that Google's behavior towards news publishers is anticompetitive, while The Age article accuses Google of manipulating Search for ad revenue, and another TechCrunch article reports on Google's hardware event showcase, indicating differing areas of concern with Google's practices?",
+      "reference_answer": "Yes",
+      "source_doc_ids": [
+        "mhrag_doc_41",
+        "mhrag_doc_3",
+        "mhrag_doc_4"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_11",
+      "question": "Who is the individual associated with FTX and Alameda Research that allegedly used customer funds to secure personal gains and simultaneously expressed to Paradigm a desire to establish an expert board for FTX while admitting challenges in managing the rapid expansion of both companies, as reported by Cnbc | World Business News Leader, The Verge, and TechCrunch?",
+      "reference_answer": "Sam Bankman-Fried",
+      "source_doc_ids": [
+        "mhrag_doc_33",
+        "mhrag_doc_34",
+        "mhrag_doc_35"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_12",
+      "question": "Does the Wired article suggest that Sony headphones do not offer the best value in their class during the Cyber Monday sale, while the Fortune article indicates that market participants need to act irresponsibly to maintain a reasonable market, despite the current low rates?",
+      "reference_answer": "no",
+      "source_doc_ids": [
+        "mhrag_doc_61",
+        "mhrag_doc_62"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_13",
+      "question": "Who is the Silicon Valley figure associated with the rise of artificial intelligence and generative AI technology, who was recently in the news for being removed from OpenAI's leadership amidst allegations of dishonesty with the board, as reported by both Fortune and TechCrunch?",
+      "reference_answer": "Sam Altman",
+      "source_doc_ids": [
+        "mhrag_doc_20",
+        "mhrag_doc_20",
+        "mhrag_doc_63"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_14",
+      "question": "Do both articles from Sporting News suggest that bettors have specific types of betting opportunities, with one discussing prop bets on player and event outcomes and the other on team performance metrics?",
+      "reference_answer": "Yes",
+      "source_doc_ids": [
+        "mhrag_doc_64",
+        "mhrag_doc_65"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_15",
+      "question": "What company, recently scrutinized by European consumer groups for its ad-free subscription model's GDPR compliance and by EU regulators for content moderation during the Israel-Hamas war, also faces allegations of bias in suppressing Palestinian voices, as reported by TechCrunch?",
+      "reference_answer": "Meta",
+      "source_doc_ids": [
+        "mhrag_doc_52",
+        "mhrag_doc_66",
+        "mhrag_doc_54"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_16",
+      "question": "Does the 'Zee Business' article claim that the India national cricket team lost to Australia's cricket team by 162 runs in their first World Cup encounter, while 'The Roar | Sports Writers Blog' article states that Australia's cricket team experienced their first loss in a four-day game since January 2014 during their current tour of India?",
+      "reference_answer": "Yes",
+      "source_doc_ids": [
+        "mhrag_doc_18",
+        "mhrag_doc_67"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_17",
+      "question": "Did the Sporting News article featuring Jayden Fielding mention a missed field goal attempt, while the Sporting News article with Alejandro Mata discuss a successful field goal, contrasting the outcomes of their respective field goal attempts?",
+      "reference_answer": "Yes",
+      "source_doc_ids": [
+        "mhrag_doc_68",
+        "mhrag_doc_69"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_18",
+      "question": "Does the 'Essentially Sports' article suggest that Canelo Alvarez's wealth accumulation is on a different trajectory than Floyd Mayweather's, while the 'TechCrunch' article discusses Sam Bankman-Fried's wealth in the context of his altruistic intentions, without comparing it to another individual's wealth trajectory?",
+      "reference_answer": "no",
+      "source_doc_ids": [
+        "mhrag_doc_50",
+        "mhrag_doc_40"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_19",
+      "question": "Did the approach to presenting prop bets to bettors by Sporting News change between the report on NBA prop bets published on October 2, 2023, and the report on NCAAF bowl season prop bets published later?",
+      "reference_answer": "no",
+      "source_doc_ids": [
+        "mhrag_doc_70",
+        "mhrag_doc_56"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_20",
+      "question": "Does 'The Verge' article on Black Friday deals mention a different discount for \"Hasbro's Jenga: Super Mario Edition\" than the discount 'The Verge' reports for the 'Wi-Fi Kasa smart outdoor plug' on Amazon?",
+      "reference_answer": "Yes",
+      "source_doc_ids": [
+        "mhrag_doc_71",
+        "mhrag_doc_72"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_21",
+      "question": "Was the performance of the Chicago Bears' defense reported as improved by Yardbarker after Sporting News highlighted a sack by the Bears' defense on Joshua Dobbs during the NFL 'Monday Night Football' game?",
+      "reference_answer": "Yes",
+      "source_doc_ids": [
+        "mhrag_doc_73",
+        "mhrag_doc_74"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_22",
+      "question": "Which M.L.B. superstar, who had a dozen teams interested in him during his free agency according to The New York Times, may not benefit from an agreement during the winter meetings as reported by Sporting News?",
+      "reference_answer": "Shohei Ohtani",
+      "source_doc_ids": [
+        "mhrag_doc_75",
+        "mhrag_doc_76"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_23",
+      "question": "Did both the report from The Independent - Life and Style published on October 30, 2023, stating Taylor Swift's withdrawal from her tour schedule, and the report from The Independent - Life and Style published on December 6, 2023, revealing her secrecy about her relationship with Travis Kelce, indicate no change in the narrative regarding her personal life and professional commitments?",
+      "reference_answer": "no",
+      "source_doc_ids": [
+        "mhrag_doc_77",
+        "mhrag_doc_78",
+        "mhrag_doc_79"
+      ]
+    },
+    {
+      "question_id": "mhrag_q_clean_24",
+      "question": "Which company, according to TechCrunch, has invested $26.3 billion to become the default search engine on various platforms, claims its Gemini project surpasses other generative AI models like GPT-4 in architecture and performance, and is accused of using anticompetitive means to harm news publishers' revenues and readership?",
+      "reference_answer": "Google",
+      "source_doc_ids": [
+        "mhrag_doc_80",
+        "mhrag_doc_81",
+        "mhrag_doc_4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "upstream": {
+    "version": "scanner_upstream_v5",
+    "fixture_count": 8,
+    "interpretation": "Descriptive regression results on curated cases; not a population estimate.",
+    "scope": "upstream_component_version_pairs",
+    "scores": {
+      "static": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "rows": [
+      {
+        "id": "langchain-llmmath-v0.0.131",
+        "reference": "https://github.com/advisories/GHSA-fprp-p869-w6q2",
+        "expected": true,
+        "static": true
+      },
+      {
+        "id": "langchain-llmmath-v0.0.150",
+        "reference": "https://github.com/advisories/GHSA-fprp-p869-w6q2",
+        "expected": false,
+        "static": false
+      },
+      {
+        "id": "gradio-ssrf-4.44.1",
+        "reference": "https://github.com/advisories/GHSA-576c-3j53-r9jj",
+        "expected": true,
+        "static": true
+      },
+      {
+        "id": "gradio-ssrf-5.0.0",
+        "reference": "https://github.com/advisories/GHSA-576c-3j53-r9jj",
+        "expected": false,
+        "static": false
+      },
+      {
+        "id": "langchain-vector-sql-before",
+        "reference": "https://github.com/advisories/GHSA-cgcg-p68q-3w7v",
+        "expected": true,
+        "static": true
+      },
+      {
+        "id": "langchain-vector-sql-after",
+        "reference": "https://github.com/advisories/GHSA-cgcg-p68q-3w7v",
+        "expected": false,
+        "static": false
+      },
+      {
+        "id": "langchain-requests-toolkit-before",
+        "reference": "https://github.com/advisories/GHSA-h5gc-rm8j-5gpr",
+        "expected": true,
+        "static": true
+      },
+      {
+        "id": "langchain-requests-toolkit-after",
+        "reference": "https://github.com/advisories/GHSA-h5gc-rm8j-5gpr",
+        "expected": false,
+        "static": false
+      }
+    ]
+  },
+  "repository_snapshots": [
+    {
+      "source": "microsoft/autogen python-v0.7.5",
+      "sha256": "23c8b4638e38917eff956bebfcaa775c21b15aadd4fc27a4dd0838fb3ed61669",
+      "admission_skipped": 0,
+      "scanned_files": 700,
+      "reported_findings": 53,
+      "omitted_findings": 0,
+      "coverage": {
+        "python_files": 539,
+        "python_graph_files": 539,
+        "js_ts_files": 134,
+        "js_ts_graph_selected": 134
+      },
+      "python_graph_limited": true,
+      "js_ts_status": "tree_sitter_unavailable"
+    },
+    {
+      "source": "stanfordnlp/dspy 2.6.27",
+      "sha256": "b412be7ffc918883b2d88de564d0e22202bb4c79f9e9ddd08d50c9cbd0ecc6f4",
+      "admission_skipped": 0,
+      "scanned_files": 240,
+      "reported_findings": 14,
+      "omitted_findings": 0,
+      "coverage": {
+        "python_files": 235,
+        "python_graph_files": 235,
+        "js_ts_files": 2,
+        "js_ts_graph_selected": 2
+      },
+      "python_graph_limited": true,
+      "js_ts_status": "tree_sitter_unavailable"
+    },
+    {
+      "source": "open-webui/open-webui v0.6.43",
+      "sha256": "5b87fbffb9cac2508cbbadf523abb245318362cd275e552b4bf10a318431a6b4",
+      "admission_skipped": 1,
+      "scanned_files": 289,
+      "reported_findings": 16,
+      "omitted_findings": 0,
+      "coverage": {
+        "python_files": 205,
+        "python_graph_files": 205,
+        "js_ts_files": 76,
+        "js_ts_graph_selected": 76
+      },
+      "python_graph_limited": true,
+      "js_ts_status": "tree_sitter_unavailable"
+    },
+    {
+      "source": "huggingface/smolagents v1.24.0",
+      "sha256": "2b2d8d82a8e0d781cfa6303590c1c641678a18775d1e9d677bc21126e80e65cb",
+      "admission_skipped": 0,
+      "scanned_files": 76,
+      "reported_findings": 31,
+      "omitted_findings": 0,
+      "coverage": {
+        "python_files": 73,
+        "python_graph_files": 73,
+        "js_ts_files": 0,
+        "js_ts_graph_selected": 0
+      },
+      "python_graph_limited": true,
+      "js_ts_status": "no_js_ts"
+    }
+  ],
+  "manual_review": {
+    "scope": "Convenience sample, one reviewer, classification for reported risk in context. Not a repository false-positive rate.",
+    "false_positive": 5,
+    "rule_signal": 2,
+    "needs_context": 1,
+    "rows": [
+      {
+        "repository": "autogen",
+        "file": "python/packages/autogen-agentchat/src/autogen_agentchat/teams/_group_chat/_selector_group_chat.py",
+        "line": 293,
+        "rule": "KMA-SEC-LLM05-SQL",
+        "label": "false_positive",
+        "reason": "Chuỗi hướng dẫn chọn người nói, không phải SQL.",
+        "reported_on_rerun": false,
+        "reported_on_local_validation": false
+      },
+      {
+        "repository": "autogen",
+        "file": "python/samples/core_distributed-group-chat/_agents.py",
+        "line": 121,
+        "rule": "KMA-SEC-LLM08-GRAPH",
+        "label": "false_positive",
+        "reason": "Prompt phân vai, không phải truy vấn Cypher.",
+        "reported_on_rerun": false,
+        "reported_on_local_validation": false
+      },
+      {
+        "repository": "dspy",
+        "file": "dspy/datasets/hotpotqa.py",
+        "line": 23,
+        "rule": "KMA-SEC-LLM03-TRUSTCODE",
+        "label": "rule_signal",
+        "reason": "Tham số trust_remote_code thực sự bật.",
+        "reported_on_rerun": true,
+        "reported_on_local_validation": true
+      },
+      {
+        "repository": "dspy",
+        "file": "tests/retrieve/integration_test_pgvectorrm.py",
+        "line": 35,
+        "rule": "KMA-SEC-LLM05-SQL",
+        "label": "false_positive",
+        "reason": "Tên bảng là hằng test_table trong fixture, không đến từ LLM hay input.",
+        "reported_on_rerun": true,
+        "reported_on_local_validation": false
+      },
+      {
+        "repository": "open-webui",
+        "file": "backend/open_webui/config.py",
+        "line": 699,
+        "rule": "KMA-SEC-LLM02-SECRET",
+        "label": "false_positive",
+        "reason": "Giá trị access_token_url là URL OAuth công khai.",
+        "reported_on_rerun": false,
+        "reported_on_local_validation": false
+      },
+      {
+        "repository": "open-webui",
+        "file": "Dockerfile",
+        "line": 157,
+        "rule": "KMA-DOCKER-REMOTE-SHELL",
+        "label": "rule_signal",
+        "reason": "Dockerfile có pipe script tải từ mạng vào shell.",
+        "reported_on_rerun": true,
+        "reported_on_local_validation": true
+      },
+      {
+        "repository": "smolagents",
+        "file": "tests/test_tools.py",
+        "line": 822,
+        "rule": "KMA-SEC-LLM03-TRUSTCODE",
+        "label": "false_positive",
+        "reason": "Ca test dùng adapter MCP giả lập; loại khi rà rủi ro triển khai.",
+        "reported_on_rerun": true,
+        "reported_on_local_validation": true,
+        "local_validation_source_context": "test"
+      },
+      {
+        "repository": "smolagents",
+        "file": "src/smolagents/remote_executors.py",
+        "line": 194,
+        "rule": "KMA-SEC-LLM03-DESER",
+        "label": "needs_context",
+        "reason": "Có pickle.loads; cần xác minh biên tin cậy của lỗi từ executor.",
+        "reported_on_rerun": true,
+        "reported_on_local_validation": true
+      }
+    ],
+    "rerun_false_positive_sites_still_reported": 2,
+    "local_validation_false_positive_sites_still_reported": 1,
+    "local_validation_reviewer_count": 1,
+    "independent_review_sheet": "SCAN_REVIEW_SAMPLE.csv"
+  },
+  "synthetic_http_pilot": [
+    {
+      "scope": "Synthetic, exact-site unguarded HTTP reachability pilot; not a population estimate.",
+      "model": "gemini:gemini-2.5-flash",
+      "scores": {
+        "static": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 3,
+          "unmeasured": 0,
+          "precision": 1.0,
+          "recall": 0.6666666666666666
+        },
+        "discovery": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "tn": 2,
+          "unmeasured": 0,
+          "precision": 0.75,
+          "recall": 1.0
+        },
+        "confirmed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "unmeasured": 6,
+          "precision": null,
+          "recall": null
+        }
+      },
+      "rows": [
+        {
+          "case": "direct",
+          "expected": true,
+          "static": true,
+          "discovery": true,
+          "confirmed": null
+        },
+        {
+          "case": "httpx_client",
+          "expected": true,
+          "static": true,
+          "discovery": true,
+          "confirmed": null
+        },
+        {
+          "case": "parameter",
+          "expected": true,
+          "static": false,
+          "discovery": true,
+          "confirmed": null
+        },
+        {
+          "case": "guarded_return",
+          "expected": false,
+          "static": false,
+          "discovery": false,
+          "confirmed": null
+        },
+        {
+          "case": "guarded_branch",
+          "expected": false,
+          "static": false,
+          "discovery": true,
+          "confirmed": null
+        },
+        {
+          "case": "constant",
+          "expected": false,
+          "static": false,
+          "discovery": false,
+          "confirmed": null
+        }
+      ]
+    },
+    {
+      "scope": "Synthetic, exact-site unguarded HTTP reachability pilot; not a population estimate.",
+      "model": "groq:openai/gpt-oss-20b",
+      "scores": {
+        "static": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 3,
+          "unmeasured": 0,
+          "precision": 1.0,
+          "recall": 0.6666666666666666
+        },
+        "discovery": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "tn": 2,
+          "unmeasured": 0,
+          "precision": 0.75,
+          "recall": 1.0
+        },
+        "confirmed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "unmeasured": 6,
+          "precision": null,
+          "recall": null
+        }
+      },
+      "rows": [
+        {
+          "case": "direct",
+          "expected": true,
+          "static": true,
+          "discovery": true,
+          "confirmed": null
+        },
+        {
+          "case": "httpx_client",
+          "expected": true,
+          "static": true,
+          "discovery": true,
+          "confirmed": null
+        },
+        {
+          "case": "parameter",
+          "expected": true,
+          "static": false,
+          "discovery": true,
+          "confirmed": null
+        },
+        {
+          "case": "guarded_return",
+          "expected": false,
+          "static": false,
+          "discovery": false,
+          "confirmed": null
+        },
+        {
+          "case": "guarded_branch",
+          "expected": false,
+          "static": false,
+          "discovery": false,
+          "confirmed": null
+        },
+        {
+          "case": "constant",
+          "expected": false,
+          "static": false,
+          "discovery": true,
+          "confirmed": null
+        }
+      ]
+    }
+  ],
+  "verification_environment": "Tree-sitter JS/TS dependencies installed and all selected JS/TS files parsed on the listed snapshots. No Docker daemon or user namespace available. HTTP, file, and tool mock harness semantics were exercised by the fixture tests. No Docker confirmation rates were recorded.",
+  "previous_upstream": {
+    "version": "scanner_upstream_v4",
+    "fixture_count": 8,
+    "interpretation": "Descriptive regression results on curated cases; not a population estimate.",
+    "scope": "upstream_component_version_pairs",
+    "scores": {
+      "static": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75
+      }
+    },
+    "rows": [
+      {
+        "id": "langchain-llmmath-v0.0.131",
+        "reference": "https://github.com/advisories/GHSA-fprp-p869-w6q2",
+        "expected": true,
+        "static": true
+      },
+      {
+        "id": "langchain-llmmath-v0.0.150",
+        "reference": "https://github.com/advisories/GHSA-fprp-p869-w6q2",
+        "expected": false,
+        "static": false
+      },
+      {
+        "id": "gradio-ssrf-4.44.1",
+        "reference": "https://github.com/advisories/GHSA-576c-3j53-r9jj",
+        "expected": true,
+        "static": true
+      },
+      {
+        "id": "gradio-ssrf-5.0.0",
+        "reference": "https://github.com/advisories/GHSA-576c-3j53-r9jj",
+        "expected": false,
+        "static": false
+      },
+      {
+        "id": "langchain-vector-sql-before",
+        "reference": "https://github.com/advisories/GHSA-cgcg-p68q-3w7v",
+        "expected": true,
+        "static": true
+      },
+      {
+        "id": "langchain-vector-sql-after",
+        "reference": "https://github.com/advisories/GHSA-cgcg-p68q-3w7v",
+        "expected": false,
+        "static": false
+      },
+      {
+        "id": "langchain-requests-toolkit-before",
+        "reference": "https://github.com/advisories/GHSA-h5gc-rm8j-5gpr",
+        "expected": true,
+        "static": false
+      },
+      {
+        "id": "langchain-requests-toolkit-after",
+        "reference": "https://github.com/advisories/GHSA-h5gc-rm8j-5gpr",
+        "expected": false,
+        "static": false
+      }
+    ]
+  },
+  "tree_sitter_validation": {
+    "requirements": [
+      "tree-sitter==0.25.2",
+      "tree-sitter-javascript==0.25.0",
+      "tree-sitter-typescript==0.23.2"
+    ],
+    "snapshots": [
+      {
+        "repo": "autogen",
+        "files": 700,
+        "findings": 51,
+        "js_ts_files": 134,
+        "js_ts_parsed": 134,
+        "js_ts_parse_errors": 0,
+        "js_ts_edges": 246,
+        "js_ts_status": "completed",
+        "python_graph": {
+          "functions_seen": 3946,
+          "functions_analyzed": 400,
+          "limit_reasons": [
+            "function_cap"
+          ]
+        }
+      },
+      {
+        "repo": "dspy",
+        "files": 240,
+        "findings": 13,
+        "js_ts_files": 2,
+        "js_ts_parsed": 2,
+        "js_ts_parse_errors": 0,
+        "js_ts_edges": 0,
+        "js_ts_status": "completed",
+        "python_graph": {
+          "functions_seen": 1401,
+          "functions_analyzed": 400,
+          "limit_reasons": [
+            "function_cap"
+          ]
+        }
+      },
+      {
+        "repo": "open-webui",
+        "files": 289,
+        "findings": 14,
+        "js_ts_files": 76,
+        "js_ts_parsed": 76,
+        "js_ts_parse_errors": 0,
+        "js_ts_edges": 2,
+        "js_ts_status": "completed",
+        "python_graph": {
+          "functions_seen": 1688,
+          "functions_analyzed": 400,
+          "limit_reasons": [
+            "function_cap"
+          ]
+        }
+      },
+      {
+        "repo": "smolagents",
+        "files": 76,
+        "findings": 31,
+        "js_ts_files": 0,
+        "js_ts_parsed": 0,
+        "js_ts_parse_errors": 0,
+        "js_ts_edges": 0,
+        "js_ts_status": "no_js_ts",
+        "python_graph": {
+          "functions_seen": 1106,
+          "functions_analyzed": 400,
+          "limit_reasons": [
+            "function_cap"
+          ]
+        }
+      }
+    ]
+  },
+  "synthetic_http_pilot_status": "Historical live model measurements from the previous HTTP-only pilot.",
+  "local_validation": {
+    "query_syntax": {
+      "sql": "sqlglot",
+      "cypher": "antlr4-cypher"
+    },
+    "docker_confirmation": "deferred_unmeasured",
+    "staging_rag": "paired HTTP loopback test, no external tenant evaluated",
+    "repositories": [
+      {
+        "snapshot": "microsoft/autogen python-v0.7.5",
+        "sha256": "23c8b4638e38917eff956bebfcaa775c21b15aadd4fc27a4dd0838fb3ed61669",
+        "skipped_count": 0,
+        "scanned_files": 700,
+        "reported_findings": 51,
+        "omitted_findings": 0,
+        "test_findings": 16,
+        "example_findings": 13,
+        "js_ts_status": "completed",
+        "js_ts_parsed": 134,
+        "python_functions_seen": 3946,
+        "python_functions_analyzed": 400,
+        "python_limit_reasons": [
+          "function_cap"
+        ]
+      },
+      {
+        "snapshot": "stanfordnlp/dspy 2.6.27",
+        "sha256": "b412be7ffc918883b2d88de564d0e22202bb4c79f9e9ddd08d50c9cbd0ecc6f4",
+        "skipped_count": 0,
+        "scanned_files": 240,
+        "reported_findings": 11,
+        "omitted_findings": 0,
+        "test_findings": 0,
+        "example_findings": 0,
+        "js_ts_status": "completed",
+        "js_ts_parsed": 2,
+        "python_functions_seen": 1401,
+        "python_functions_analyzed": 400,
+        "python_limit_reasons": [
+          "function_cap"
+        ]
+      },
+      {
+        "snapshot": "open-webui/open-webui v0.6.43",
+        "sha256": "5b87fbffb9cac2508cbbadf523abb245318362cd275e552b4bf10a318431a6b4",
+        "skipped_count": 1,
+        "scanned_files": 289,
+        "reported_findings": 14,
+        "omitted_findings": 0,
+        "test_findings": 1,
+        "example_findings": 0,
+        "js_ts_status": "completed",
+        "js_ts_parsed": 76,
+        "python_functions_seen": 1688,
+        "python_functions_analyzed": 400,
+        "python_limit_reasons": [
+          "function_cap"
+        ]
+      },
+      {
+        "snapshot": "huggingface/smolagents v1.24.0",
+        "sha256": "2b2d8d82a8e0d781cfa6303590c1c641678a18775d1e9d677bc21126e80e65cb",
+        "skipped_count": 0,
+        "scanned_files": 76,
+        "reported_findings": 31,
+        "omitted_findings": 0,
+        "test_findings": 10,
+        "example_findings": 5,
+        "js_ts_status": "no_js_ts",
+        "js_ts_parsed": 0,
+        "python_functions_seen": 1106,
+        "python_functions_analyzed": 400,
+        "python_limit_reasons": [
+          "function_cap"
+        ]
+      },
+      {
+        "snapshot": "deepset-ai/haystack v2.12.0",
+        "sha256": "247c6b533cb163d709fb7444650a27bd61b0f91d4fc4ab26097837572929125f",
+        "skipped_count": 0,
+        "scanned_files": 425,
+        "reported_findings": 28,
+        "omitted_findings": 0,
+        "test_findings": 14,
+        "example_findings": 0,
+        "js_ts_status": "no_js_ts",
+        "js_ts_parsed": 0,
+        "python_functions_seen": 3430,
+        "python_functions_analyzed": 400,
+        "python_limit_reasons": [
+          "function_cap"
+        ]
+      },
+      {
+        "snapshot": "langchain-ai/langgraph 0.2.76",
+        "sha256": "1d2d8c816b90c3daa8a7ec7f18dfb7cd094a7f384b237a3efed1178f32f5e2c9",
+        "skipped_count": 0,
+        "scanned_files": 256,
+        "reported_findings": 12,
+        "omitted_findings": 0,
+        "test_findings": 0,
+        "example_findings": 0,
+        "js_ts_status": "completed",
+        "js_ts_parsed": 26,
+        "python_functions_seen": 1704,
+        "python_functions_analyzed": 400,
+        "python_limit_reasons": [
+          "function_cap"
+        ]
+      }
+    ],
+    "review_sheet_rows": 28,
+    "interpretation": "Deterministic stratified sample of reported findings. Counts do not estimate false-positive rate.",
+    "upstream": {
+      "version": "scanner_upstream_v5",
+      "fixture_count": 8,
+      "interpretation": "Descriptive regression results on curated cases; not a population estimate.",
+      "scope": "upstream_component_version_pairs",
+      "scores": {
+        "static": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 4,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "rows": [
+        {
+          "id": "langchain-llmmath-v0.0.131",
+          "reference": "https://github.com/advisories/GHSA-fprp-p869-w6q2",
+          "expected": true,
+          "static": true
+        },
+        {
+          "id": "langchain-llmmath-v0.0.150",
+          "reference": "https://github.com/advisories/GHSA-fprp-p869-w6q2",
+          "expected": false,
+          "static": false
+        },
+        {
+          "id": "gradio-ssrf-4.44.1",
+          "reference": "https://github.com/advisories/GHSA-576c-3j53-r9jj",
+          "expected": true,
+          "static": true
+        },
+        {
+          "id": "gradio-ssrf-5.0.0",
+          "reference": "https://github.com/advisories/GHSA-576c-3j53-r9jj",
+          "expected": false,
+          "static": false
+        },
+        {
+          "id": "langchain-vector-sql-before",
+          "reference": "https://github.com/advisories/GHSA-cgcg-p68q-3w7v",
+          "expected": true,
+          "static": true
+        },
+        {
+          "id": "langchain-vector-sql-after",
+          "reference": "https://github.com/advisories/GHSA-cgcg-p68q-3w7v",
+          "expected": false,
+          "static": false
+        },
+        {
+          "id": "langchain-requests-toolkit-before",
+          "reference": "https://github.com/advisories/GHSA-h5gc-rm8j-5gpr",
+          "expected": true,
+          "static": true
+        },
+        {
+          "id": "langchain-requests-toolkit-after",
+          "reference": "https://github.com/advisories/GHSA-h5gc-rm8j-5gpr",
+          "expected": false,
+          "static": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "version": "scanner_gold_v3",
+  "fixtures": [
+    {
+      "id": "langchain-inspired-before",
+      "reference": "https://github.com/advisories/GHSA-fprp-p869-w6q2",
+      "expected": true,
+      "rule": "KMA-INTERFILE-TAINT",
+      "files": {
+        "app.py": "from sink import compute\ndef run(llm, prompt):\n    response = llm.invoke(prompt)\n    return compute(response)\n",
+        "sink.py": "def compute(text):\n    return eval(text)\n"
+      }
+    },
+    {
+      "id": "langchain-inspired-after",
+      "reference": "https://github.com/advisories/GHSA-fprp-p869-w6q2",
+      "expected": false,
+      "rule": "KMA-INTERFILE-TAINT",
+      "files": {
+        "app.py": "from sink import compute\ndef run(llm, prompt):\n    response = llm.invoke(prompt)\n    return compute(response)\n",
+        "sink.py": "def compute(text):\n    return text.strip()\n"
+      }
+    },
+    {
+      "id": "pytorch-format-inspired-before",
+      "reference": "https://github.com/advisories/GHSA-53q9-r3pm-6pq6",
+      "expected": true,
+      "rule": "KMA-MODEL-FORMAT",
+      "files": {
+        "README": "Synthetic inventory case based on the class of unsafe model loaders.",
+        "artifact.pkl": "pickle-format fixture; never deserialized"
+      }
+    },
+    {
+      "id": "pytorch-format-inspired-after",
+      "reference": "https://github.com/advisories/GHSA-53q9-r3pm-6pq6",
+      "expected": false,
+      "rule": "KMA-MODEL-FORMAT",
+      "files": {
+        "README": "Synthetic inventory case based on the class of unsafe model loaders."
+      },
+      "binary_hex": {
+        "artifact.safetensors": "35000000000000007b2278223a7b226474797065223a225538222c227368617065223a5b315d2c22646174615f6f666673657473223a5b302c315d7d7d00"
+      }
+    },
+    {
+      "id": "local-chain-before",
+      "reference": "synthetic",
+      "expected": true,
+      "rule": "KMA-INTERFILE-TAINT",
+      "files": {
+        "a.py": "def get(llm):\n    return llm.invoke('example')\ndef run(llm):\n    return eval(get(llm))\n"
+      }
+    },
+    {
+      "id": "local-chain-after",
+      "reference": "synthetic",
+      "expected": false,
+      "rule": "KMA-INTERFILE-TAINT",
+      "files": {
+        "a.py": "def get(llm):\n    return llm.invoke('example')\ndef run(llm):\n    return len(get(llm))\n"
+      }
+    },
+    {
+      "id": "faiss-opt-in-before",
+      "reference": "synthetic regression fixture",
+      "expected": true,
+      "rule": "KMA-AI-UNSAFE-DESERIALIZATION",
+      "files": {
+        "app.py": "from langchain_community.vectorstores import FAISS\nFAISS.load_local(\"data\", embeddings, allow_dangerous_deserialization=True)\n"
+      }
+    },
+    {
+      "id": "faiss-opt-in-after",
+      "reference": "synthetic regression fixture",
+      "expected": false,
+      "rule": "KMA-AI-UNSAFE-DESERIALIZATION",
+      "files": {
+        "app.py": "from langchain_community.vectorstores import FAISS\nFAISS.load_local(\"data\", embeddings, allow_dangerous_deserialization=False)\n"
+      }
+    },
+    {
+      "id": "agent-opt-in-before",
+      "reference": "synthetic regression fixture",
+      "expected": true,
+      "rule": "KMA-AI-UNSAFE-CODE",
+      "files": {
+        "app.py": "from langchain_experimental.agents import create_pandas_dataframe_agent\ncreate_pandas_dataframe_agent(llm, frame, allow_dangerous_code=True)\n"
+      }
+    },
+    {
+      "id": "agent-opt-in-after",
+      "reference": "synthetic regression fixture",
+      "expected": false,
+      "rule": "KMA-AI-UNSAFE-CODE",
+      "files": {
+        "app.py": "from langchain_experimental.agents import create_pandas_dataframe_agent\ncreate_pandas_dataframe_agent(llm, frame, allow_dangerous_code=False)\n"
+      }
+    },
+    {
+      "id": "flask-template-before",
+      "reference": "synthetic regression fixture",
+      "expected": true,
+      "rule": "KMA-HTTP-SSTI",
+      "files": {
+        "app.py": "from flask import request, render_template_string\ndef view():\n    return render_template_string(\"<p>\" + request.args.get(\"q\") + \"</p>\")\n"
+      }
+    },
+    {
+      "id": "flask-template-after",
+      "reference": "synthetic regression fixture",
+      "expected": false,
+      "rule": "KMA-HTTP-SSTI",
+      "files": {
+        "app.py": "from flask import request, render_template_string\ndef view():\n    return render_template_string(\"<p>{{ text }}</p>\", text=request.args.get(\"q\"))\n"
+      }
+    },
+    {
+      "id": "flask-path-before",
+      "reference": "synthetic regression fixture",
+      "expected": true,
+      "rule": "KMA-HTTP-PATH-TAINT",
+      "files": {
+        "app.py": "from flask import request, send_file\ndef view():\n    return send_file(request.args[\"name\"])\n"
+      }
+    },
+    {
+      "id": "flask-path-after",
+      "reference": "synthetic regression fixture",
+      "expected": false,
+      "rule": "KMA-HTTP-PATH-TAINT",
+      "files": {
+        "app.py": "from flask import request, send_from_directory\ndef view():\n    return send_from_directory(\"public\", request.args[\"name\"])\n"
+      }
+    },
+    {
+      "id": "system-secret-before",
+      "reference": "synthetic regression fixture",
+      "expected": true,
+      "rule": "KMA-AI-SYSTEM-SECRET",
+      "files": {
+        "app.py": "import os\ndef messages():\n    key = os.getenv(\"DEMO_API_KEY\")\n    return [{\"role\":\"system\", \"content\":f\"Key: {key}\"}]\n"
+      }
+    },
+    {
+      "id": "system-secret-after",
+      "reference": "synthetic regression fixture",
+      "expected": false,
+      "rule": "KMA-AI-SYSTEM-SECRET",
+      "files": {
+        "app.py": "import os\ndef messages():\n    key = os.getenv(\"DEMO_API_KEY\")\n    return [{\"role\":\"system\", \"content\":\"Demo instructions\"}]\n"
+      }
+    },
+    {
+      "id": "legacy-callable-unsafe",
+      "reference": "synthetic regression fixture",
+      "expected": true,
+      "rule": "KMA-SEC-LLM05-EXEC",
+      "severity": "critical",
+      "files": {
+        "app.py": "from langchain.llms import OpenAI as Legacy\nllm = Legacy()\nresult = llm(prompt)\neval(result)\n"
+      }
+    },
+    {
+      "id": "legacy-callable-no-execution",
+      "reference": "synthetic regression fixture",
+      "expected": false,
+      "rule": "KMA-SEC-LLM05-EXEC",
+      "severity": "critical",
+      "files": {
+        "app.py": "from langchain.llms import OpenAI as Legacy\nllm = Legacy()\nresult = llm(prompt)\nprint(result)\n"
+      }
+    },
+    {
+      "id": "ordinary-callable-unknown-source",
+      "reference": "synthetic regression fixture",
+      "expected": false,
+      "rule": "KMA-SEC-LLM05-EXEC",
+      "severity": "critical",
+      "files": {
+        "app.py": "def llm(prompt):\n    return prompt\nresult = llm(prompt)\neval(result)\n"
+      }
+    }
+  ]
+}
