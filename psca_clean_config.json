@@ -1,1 +1,7 @@
-{"pilot": "D:\\NCKH_AI_SYSTEM_ATTACK\\Paper\\KMAI-PSCA-S4-update\\pilot"}
+{
+  "pilot": "psca_clean",
+  "paper_datasets": {
+    "hotpotqa": "psca-ds-v2.2.0",
+    "multihop_rag": "psca-multihop-rag-150-v1"
+  }
+}

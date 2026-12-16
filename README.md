@@ -1,34 +1,88 @@
-# KMAI · Thực nghiệm sạch
+# KMAI · Thực nghiệm PSCA
 
-Ứng dụng web cục bộ đi kèm bài báo PSCA. Ứng dụng chạy truy hồi trên dữ liệu sạch và hiển thị nguồn tham chiếu, nguồn truy hồi và câu trả lời theo từng câu hỏi. Bộ mẫu 5 câu được lưu trong repo.
+KMAI cho phép chạy truy hồi trên dữ liệu sạch, đối chiếu nguồn tìm được với nguồn tham chiếu và xem kết quả từng câu hỏi. Bản clone có sẵn hai bộ dữ liệu nhỏ. Bạn có thể kiểm tra BM25 ngay trên máy cá nhân mà không cần khóa API, Ollama hay GPU.
 
-## Chạy từ bản clone
+## Cài đặt và chạy
 
-Trên Windows, mở PowerShell tại thư mục chứa `clean_web.py` và chạy:
+Dùng Git và Python 3.12. Nếu đã có mã nguồn, mở thư mục chứa `clean_web.py` và bỏ qua hai lệnh đầu.
 
-```powershell
-py -3.12 -X utf8 .\clean_web.py --port 8767
-```
-
-Trên Linux hoặc macOS, dùng `python3 -X utf8 clean_web.py --port 8767` với Python 3.12.
-
-Mở [KMAI · Thực nghiệm sạch](http://127.0.0.1:8767). Chọn **Mẫu 5 câu → BM25 → Chạy**. Kết quả mong đợi là **5/5 dòng, 0 lỗi, 5 câu tìm đủ nguồn**. BM25 của bộ mẫu chỉ dùng thư viện chuẩn Python. Dừng máy chủ bằng `Ctrl+C`.
-
-Máy chủ lắng nghe trên `127.0.0.1`. Kết quả chạy được ghi cục bộ trong `data/psca-clean-runs/`.
-
-## Xem và tái lập kết quả bài báo
-
-- Dùng **Mở báo cáo KMAI** để chọn báo cáo JSON. Trình duyệt hiển thị bảng tổng hợp và chi tiết từng câu ngay sau khi đọc tệp.
-- Repo đồng hành `psca-paper` chứa bộ lệnh tạo báo cáo Bảng 5.3 và hướng dẫn dựng lại chỉ mục. Dùng `export_table53.py` trong repo đó để tạo báo cáo tổng hợp, hoặc `finish_mistral_rebuild.py` để xuất kết quả của lượt Mistral dựng lại.
-- Lượt Mistral dựng lại trên Windows có 25/25 câu có đầu ra, 0 lỗi và 23/25 câu tìm đủ nguồn. Tập nguồn truy hồi giống hệt lượt gốc ở 0/25 câu. Đáp án của lượt dựng lại chưa chấm.
-- RAG phẳng lai cần Ollama cùng mô hình sinh và bộ nhúng tương ứng. Chạy GraphRAG Local trực tiếp trong ứng dụng cần GraphRAG 3.3.0 và chỉ mục đặt theo cấu trúc KMAI. Đối với MultiHop-RAG, cần bộ dữ liệu sạch đúng phiên bản và manifest của chỉ mục đã dựng. Xem [hướng dẫn phần thực nghiệm](./psca_clean/) và repo `psca-paper` trước khi chạy các cấu hình này.
-
-## Kiểm thử trên Windows
+### Windows PowerShell
 
 ```powershell
-py -3.12 -X utf8 -m unittest discover -s tests -p test_schema.py
-py -3.12 -X utf8 -m unittest discover -s tests -p test_converters.py
-py -3.12 -X utf8 -m unittest discover -s tests -p test_backup_boundaries.py
+git clone https://github.com/dungactvn/kma-ai-lab.git
+Set-Location .\kma-ai-lab
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r .\requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -X utf8 .\clean_web.py --port 8767
 ```
 
-Hai test sao lưu sử dụng liên kết tượng trưng có thể được bỏ qua khi Windows không cấp quyền tạo liên kết.
+### Linux và macOS
+
+```sh
+git clone https://github.com/dungactvn/kma-ai-lab.git
+cd kma-ai-lab
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
+.venv/bin/python -X utf8 clean_web.py --port 8767
+```
+
+[requirements.txt](requirements.txt) hiện chỉ có chú thích vì máy chủ và BM25 dùng thư viện chuẩn Python. Nếu pip không cài thêm gói nào thì đây là kết quả dự kiến. [requirements-scan.txt](requirements-scan.txt) dành riêng cho các bộ phân tích mã tùy chọn.
+
+## Kiểm tra lượt chạy đầu tiên
+
+1. Mở [giao diện KMAI](http://127.0.0.1:8767) trên máy đang chạy máy chủ.
+2. Chọn **Mẫu 5 câu → BM25 → Chạy**. Kiểm tra báo cáo có đủ 5 dòng, 0 lỗi và 5 câu tìm đủ nguồn.
+3. Chọn **MultiHop-RAG · 25 câu** và chạy lại BM25 để thử tập lớn hơn. Lượt kiểm tra trên Python 3.12 ghi đủ 25 dòng, 0 lỗi và 20 câu tìm đủ nguồn. Các số liệu BM25 ở đây chỉ đánh giá truy hồi, chưa đo độ chính xác của câu trả lời.
+4. Dừng máy chủ bằng `Ctrl+C` trong cửa sổ lệnh.
+
+Mỗi lượt có thư mục riêng trong `data/psca-clean-runs/<mã-lượt>/`. Dùng **Mở báo cáo KMAI** để đọc `bao-cao.json` hoặc một trong hai tệp mẫu ở [psca_clean/reports/](psca_clean/reports/). Tệp `ket-qua.jsonl` chứa đầu ra từng câu. Khi có lỗi, xem `chay.log` của cùng lượt.
+
+## Cấu trúc kho mã nguồn
+
+| Thành phần | Vai trò |
+| --- | --- |
+| [clean_web.py](clean_web.py) và [psca_clean_web.py](psca_clean_web.py) | Máy chủ cục bộ, kiểm tra dữ liệu đầu vào, chạy thực nghiệm và trả báo cáo. |
+| [psca_clean/](psca_clean/) | Dữ liệu sạch, mã truy hồi, công cụ chấm nguồn và hướng dẫn Mục 5. |
+| [experiments/phase1_psca/](experiments/phase1_psca/) | Báo cáo tổng hợp, mẫu kiểm định và mã xử lý của giai đoạn 1. |
+| [external_algorithms/](external_algorithms/) | Thư mục dự kiến cho năm thuật toán bổ sung. Hiện chỉ có README, chưa tích hợp vào quy trình chạy. |
+| [tests/](tests/) | Kiểm thử tự động, gồm các phép tính và quy tắc chấm của Mục 5. |
+
+## Dữ liệu trong kho và Bảng 4 của bài báo
+
+| Phạm vi | Tệp hoặc mã bộ dữ liệu | Có sẵn khi clone |
+| --- | --- | --- |
+| Mẫu kiểm tra BM25 | [PSCA-S4-du-lieu-mau.json](psca_clean/PSCA-S4-du-lieu-mau.json) | Có, 4 tài liệu và 5 câu |
+| MultiHop-RAG sạch | [psca-ds-v2.1.0-multihop-rag-clean.json](psca_clean/psca-ds-v2.1.0-multihop-rag-clean.json) | Có, 82 tài liệu và 25 câu |
+| HotpotQA, S1–S2 | `psca-ds-v2.2.0` | Chưa có gói đầy đủ |
+| MultiHop-RAG, S3-pilot và phân rã thành phần | `psca-multihop-rag-150-v1` | Chưa có gói đầy đủ |
+
+[psca_clean_config.json](psca_clean_config.json) ghi đường dẫn `pilot` tương đối với thư mục gốc và hai mã dữ liệu của Bảng 4 trong `paper_datasets`. Ứng dụng web chọn tệp theo lựa chọn trên giao diện và kiểm tra SHA-256 của nội dung JSON đã chuẩn hóa. Thay mã trong tệp cấu hình không thay đổi dữ liệu mà web sử dụng.
+
+Giữ nguyên tên và phiên bản của bộ MultiHop-RAG sạch. Để tái lập thí nghiệm chính, cần có đúng gói dữ liệu của từng kịch bản và kiểm tra mã bộ dữ liệu, tập câu hỏi, mã băm cùng chỉ mục tương ứng. Hai lượt BM25 ở trên chỉ kiểm tra chức năng truy hồi cục bộ.
+
+## Các cấu hình khác
+
+- **RAG phẳng lai** cần Ollama, bộ nhúng `nomic-embed-text` và mô hình sinh `mistral:7b` hoặc `psca-qwen25-7b`.
+- **GraphRAG Local** cần GraphRAG 3.3.0 và chỉ mục đúng cấu hình. Kho mã nguồn không kèm chỉ mục đã dựng. Với MultiHop-RAG sạch, web kiểm tra thông tin dữ liệu và mô hình trong `kmai-index.json`.
+- Xem [hướng dẫn chạy đối chứng sạch](psca_clean/SECTION5-RUN.md) và [quy tắc chấm PRR](psca_clean/SECTION5-PRR.md). Các thư viện và mô hình bổ sung cần được chuẩn bị riêng.
+
+## Kiểm thử
+
+Mở cửa sổ PowerShell tại thư mục gốc sau khi tạo môi trường ở trên.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -p "*section5*.py" -v
+.\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -p "test_schema.py"
+.\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -p "test_converters.py"
+.\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -p "test_backup_boundaries.py"
+```
+
+Trên Linux hoặc macOS, thay `.\.venv\Scripts\python.exe` bằng `.venv/bin/python`. Windows có thể bỏ qua hai kiểm thử sao lưu nếu tài khoản thiếu quyền tạo liên kết tượng trưng.
+
+## Ghi chú về kết quả cũ
+
+Các lệnh `export_table53.py` và `finish_mistral_rebuild.py` thuộc kho đồng hành `psca-paper`. Lượt Mistral dựng lại trên Windows trước đây ghi đủ 25 câu, không gặp lỗi và tìm đủ nguồn ở 23 câu. Không câu nào có tập nguồn trùng hoàn toàn với lượt gốc. Câu trả lời của lượt dựng lại chưa được chấm.
+
+Trước khi chia sẻ mã nguồn, kiểm tra danh sách tệp bằng `git status --short`. Giữ khóa API, môi trường ảo, chỉ mục cục bộ và dữ liệu chưa được phép công bố ngoài commit.
