@@ -43,3 +43,21 @@ select { display:block; width:100%; padding:9px; height:42px; border:1px solid #
 #run #build-label { align-self:center; }
 #comparison h3 { margin:0; font-size:16px; }
 #comparison p { font-size:13px; }
+
+#compare-warning { background:#fff5dc; color:#724511; padding:10px 14px; border-left:3px solid #bb771d; border-radius:5px; }
+#metrics h3 { font-size:16px; margin:16px 0 8px; }
+.metrics-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.metrics-grid div { background:#f6f7f9; border-radius:9px; padding:12px; }
+.metrics-grid div:first-child { background:#e9f6ef; color:#11573e; }
+.metrics-grid span, #metrics p, #metrics dl, .row-tools span { font-size:13px; }
+.metrics-grid strong { display:block; font-size:18px; margin-top:4px; font-variant-numeric:tabular-nums; }
+#metrics summary { cursor:pointer; font-weight:600; color:#71182f; font-size:14px; }
+#metrics dl { display:grid; grid-template-columns: minmax(100px, 22%) 1fr; gap:6px 12px; }
+#metrics dt { color:var(--muted); }
+#metrics dd { margin:0; overflow-wrap:anywhere; }
+.row-tools { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:18px 0 12px; }
+.row-tools input, .row-tools select { margin:0; width:auto; flex:1 1 215px; min-width:0; height:42px; padding:9px; background:white; border:1px solid #b8c2cd; border-radius:8px; }
+.row-tools input { flex-grow:2; }
+@media(max-width:860px) { .metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:480px) { .metrics-grid strong { font-size:15px; } .metrics-grid div { padding:9px; } }
+#metrics details { margin-top:10px; }

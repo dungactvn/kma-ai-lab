@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
-from . import check_clean_v7 as v7, report
+from . import check_clean_v7 as v7, report, v7_trace
 from .v7_audit import RULE, revision, decision
 from .v7_eval import Cloud, CloudStop, RUBRIC, SYSTEM
 
@@ -51,6 +51,7 @@ def validate(view, data):
 
 
 def resume(source, folder, *, confirm=False, retry=False, grade_only=False, root=ROOT):
+    started = v7_trace.now()
     raw = source.read_bytes()
     view = json.loads(raw.decode("utf-8-sig"))
     data = v7.clean_split(v7.read_release(folder, NAME))
@@ -130,6 +131,7 @@ def resume(source, folder, *, confirm=False, retry=False, grade_only=False, root
     with (work / f"{NAME}-ket-qua.jsonl").open("w", encoding="utf-8") as f:
         for row in results.values():
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    v7_trace.record(work, NAME, "resume", started)
     print(view["summary"], cloud.error or "")
     return output
 

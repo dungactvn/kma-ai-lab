@@ -1,0 +1,2 @@
+# Python 3.12. Required by the offline Section 5 preparation test.
+PyYAML>=6.0.3,<7

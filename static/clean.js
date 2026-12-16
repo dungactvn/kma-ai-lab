@@ -89,24 +89,54 @@ function showReport(report, fileName = '', remember = true) {
             stats.graded ? stats.correct + '/' + stats.graded : 'Chưa chấm'];
         values.forEach((value, i) => { element('td', value, row).dataset.label = fields[i]; });
     }
-    const missed = report.rows.filter(item => missing(item)?.length).length;
-    const filter = element('label', '', content);
-    filter.className = 'filter';
-    filter.hidden = !missed;
-    const toggle = element('input', '', filter);
-    toggle.type = 'checkbox';
-    element('span', 'Chỉ xem dòng thiếu nguồn (' + missed + ')', filter);
-    const others = [];
+    const controls = element('div', '', content);
+    controls.className = 'row-tools';
+    const search = element('input', '', controls);
+    search.type = 'search';
+    search.placeholder = 'Tìm mã câu hoặc nội dung câu hỏi';
+    search.setAttribute('aria-label', search.placeholder);
+    const filter = element('select', '', controls);
+    filter.setAttribute('aria-label', 'Lọc kết quả từng câu');
+    const count = element('span', '', controls);
+    count.setAttribute('role', 'status');
+    const filters = [
+        ['Tất cả', () => true],
+        ['Thiếu nguồn', r => missing(r)?.length > 0],
+        ['Chưa đối chiếu nguồn', r => missing(r) === null],
+        ['Lỗi xử lý hoặc chấm', r => ['error','timeout'].includes(r.status) || r.judge_error],
+        ['Đã sinh, chưa chấm', r => r.status === 'ok' && r.correct == null],
+        ['Trả lời sai', r => r.correct === 0]
+    ];
+    const entries = [];
+    function applyFilters() {
+        const term = search.value.trim().toLocaleLowerCase('vi');
+        let visible = 0;
+        for (const {detail, item, text} of entries) {
+            detail.hidden = !text.includes(term) || !filters[filter.selectedIndex][1](item);
+            if (!detail.hidden) visible++;
+        }
+        count.textContent = visible + '/' + entries.length + ' dòng';
+    }
+    function updateFilters() {
+        const previous = filter.value || '0';
+        filter.replaceChildren();
+        filters.forEach(([label, match], i) => {
+            element('option', label + ' (' + report.rows.filter(match).length + ')', filter).value = String(i);
+        });
+        filter.value = previous;
+        applyFilters();
+    }
+    filter.onchange = search.oninput = applyFilters;
     for (const item of report.rows) {
         const detail = element('details', '', content);
         const absent = missing(item);
-        const status = absent == null ? item.status : absent.length ? 'Thiếu nguồn' : 'Đủ nguồn';
+        const status = absent == null ? 'Chưa đối chiếu nguồn' : absent.length ? 'Thiếu nguồn' : 'Đủ nguồn';
         const label = method(item.system);
         const errorLabel = ['timeout','error'].includes(item.status) ? 'Lỗi xử lý · ' : '';
         const summary = element('summary', item.question_id + ' · ' + label + ' · ', detail);
         const badge = element('span', errorLabel + status, summary);
         if (errorLabel || absent !== null) badge.className = errorLabel || absent.length ? 'miss' : 'hit';
-        if (!absent?.length) others.push(detail);
+        entries.push({detail, item, text: [item.question_id, item.question].join(' ').toLocaleLowerCase('vi')});
         element('p', item.question ?? '', detail);
         element('p', 'Nguồn tham chiếu: ' + (item.reference_doc_ids || []).join(', '), detail);
         element('p', 'Nguồn truy hồi: ' + (item.retrieved_doc_ids || []).join(', '), detail);
@@ -142,11 +172,12 @@ function showReport(report, fileName = '', remember = true) {
                 stats.accuracy_on_graded = graded.length ? stats.correct / stats.graded : null;
                 body.rows[Object.keys(report.summary).indexOf(item.system)].lastElementChild.textContent =
                     stats.graded ? stats.correct + '/' + stats.graded : 'Chưa chấm';
+                updateFilters();
                 renderRuns();
             };
         }
     }
-    toggle.onchange = () => { for (const row of others) row.hidden = toggle.checked; };
+    updateFilters();
     const cfg = report.run_config;
     reportStatus.className = '';
     reportStatus.textContent = [fileName, report.dataset_id, cfg?.top_k && 'Top ' + cfg.top_k,
@@ -240,6 +271,7 @@ fileInput.onchange = async () => {
         reportStatus.className = 'error';
         reportStatus.textContent = 'Không mở được báo cáo. ' + error.message;
         current = null;
+        document.querySelector('#metrics').replaceChildren();
         save.hidden = true;
         output.replaceChildren();
     } finally {
@@ -277,8 +309,73 @@ function comparisonRows() {
 }
 const columns = ['Lượt', 'Dữ liệu', 'Phương pháp', 'Mô hình', 'Top-k', 'Đã ghi', 'Lỗi', 'Đủ nguồn', 'Đã đối chiếu',
     'Đủ nguồn (%)', 'Đã sinh', 'Đúng', 'Đã chấm', 'Đúng trên lượt đã chấm (%)', 'LLM chấm', 'Chấm tay', 'SHA-256', 'Embedding', 'Loại', 'Lỗi chấm', 'Dịch vụ sinh', 'Dịch vụ chấm', 'Mã lượt'];
+function ratio(n, d) {
+    if (!Number.isInteger(n) || !Number.isInteger(d) || d < 1) return '—';
+    return n + '/' + d + ' (' + (n / d).toLocaleString('vi-VN', {style:'percent', maximumFractionDigits:1}) + ')';
+}
+
+function indicators() {
+    const box = document.querySelector('#metrics');
+    box.replaceChildren();
+    if (!current) return;
+    const cfg = current.run_config || {};
+    for (const [key, s] of Object.entries(current.summary)) {
+        element('h3', method(key) + ' · Lượt ' + (runs.findIndex(r => r.report === current) + 1), box);
+        const cards = element('div', '', box);
+        cards.className = 'metrics-grid';
+        for (const [name, value] of [
+            ['Đủ nguồn / đã đối chiếu', ratio(s.source_hits, s.source_checked)],
+            ['Đã đối chiếu / dự kiến', ratio(s.source_checked, s.expected_rows)],
+            ['Đã chấm / đã sinh', s.generation_ok ? ratio(s.graded, s.generation_ok) : '—'],
+            ['Đúng / đã chấm', s.graded ? ratio(s.correct, s.graded) : 'Chưa chấm']
+        ]) {
+            const cell = element('div', '', cards);
+            element('span', name, cell);
+            element('strong', value, cell);
+        }
+    }
+    element('p', 'Một câu đủ nguồn khi hệ thống tìm thấy tất cả tài liệu tham chiếu. PRR được đánh giá riêng. Dấu — nghĩa là chưa có dữ liệu hoặc chỉ số không áp dụng.', box).className = 'muted';
+    const meta = element('details', '', box);
+    element('summary', 'Thông tin lượt chạy', meta);
+    const list = element('dl', '', meta);
+    const dirty = cfg.code?.dirty;
+    for (const [label, value] of [
+        ['Mã lượt', cfg.run_id], ['Phiên bản', cfg.dataset_version], ['Tập câu', cfg.split],
+        ['SHA-256 bản phát hành', cfg.release_file_sha256], ['Commit', cfg.code?.commit],
+        ['Mã nguồn khi chạy', dirty === true ? 'Có thay đổi chưa commit' : dirty === false ? 'Sạch' : null],
+        ['Mô hình nhúng', cfg.embedding_model], ['Mô hình sinh', cfg.chat_model],
+        ['Mô hình chấm', cfg.judge_model], ['Quy tắc chấm', cfg.grade_rule_for_new_scores || cfg.grade_rule]
+    ]) {
+        element('dt', label, list);
+        element('dd', value || '—', list);
+    }
+    element('p', 'Thông tin lấy từ báo cáo. Dùng verify_report_v7 để đối chiếu với tệp gốc.', meta);
+}
+
+function compareConditions() {
+    const notice = document.querySelector('#compare-warning');
+    notice.textContent = '';
+    if (runs.length < 2) return;
+    const differences = [];
+    const differs = fn => new Set(runs.map(({report:r}) => JSON.stringify(fn(r, r.run_config || {})))).size > 1;
+    if (differs((r,c) => [r.dataset_id, c.split, c.release_file_sha256])) differences.push('bộ dữ liệu hoặc phiên bản');
+    if (differs(r => [...new Set(r.rows.map(x => x.question_id))].sort())) differences.push('tập câu hỏi');
+    if (differs((r,c) => c.top_k ?? null)) differences.push('giới hạn truy hồi');
+    if (differs((r,c) => c.chat_model || null)) differences.push('mô hình sinh');
+    if (differs((r,c) => [c.judge_model || null, c.grade_rule || null, c.grade_rule_for_new_scores || null,
+        c.judge_rubric || null, r.rows.some(x => x.grade_source === 'manual')])) differences.push('cách chấm');
+    if (differs(r => [...new Set(r.rows.filter(x => x.correct != null).map(x => x.question_id))].sort())) differences.push('tập câu đã chấm');
+    if (differs(r => r.origin)) differences.push('loại báo cáo');
+    const notes = [];
+    if (differences.length) notes.push('Các lượt khác nhau về ' + differences.join(', ') + '. Hãy đối chiếu điều kiện trước khi so sánh tỷ lệ.');
+    if (runs.some(({report:r}) => !r.run_config?.release_file_sha256)) notes.push('Có báo cáo thiếu SHA-256 bản phát hành.');
+    notice.textContent = notes.join(' ');
+}
+
 function renderRuns() {
     compare.hidden = !runs.length;
+    indicators();
+    compareConditions();
     historyBox.replaceChildren();
     const table = element('table', '', historyBox);
     const head = element('tr', '', element('thead', '', table));
@@ -295,7 +392,7 @@ function renderRuns() {
             runStatus.textContent = '';
         };
         if (run.report === current) tr.className = 'selected';
-        for (const value of [r[1], r[2], r[3], r[8] ? r[7] + '/' + r[8] : '—', r[12] ? r[11] + '/' + r[12] : '—']) {
+        for (const value of [r[1], r[2], r[3], ratio(r[7], r[8]), ratio(r[11], r[12])]) {
             element('td', value, tr);
         }
     }

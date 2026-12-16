@@ -3,5 +3,19 @@
   "paper_datasets": {
     "hotpotqa": "psca-ds-v2.2.0",
     "multihop_rag": "psca-multihop-rag-150-v1"
+  },
+  "release_files": {
+    "hotpotqa": {
+      "filename": "hotpotqa_multihop_psca-ds-v2.2.0-bridge+kieu+dapandoc-cung-kieu.json",
+      "dataset_version": "psca-ds-v2.2.0+dapandoc-cung-kieu",
+      "documents": 5000,
+      "sha256": "9f2c3d3a5845946ef6c8ff8208b5dbd485bcd5a00e23e93da571ba6d36cec2cd"
+    },
+    "multihop_rag": {
+      "filename": "multihop_rag-psca-dataset-150.json",
+      "dataset_version": "psca-multihop-rag-150-v1",
+      "documents": 609,
+      "sha256": "12915a94b56220ba38d6f0dc04dea2ddfb777af086ad39977d97fb6e06c5d32d"
+    }
   }
 }

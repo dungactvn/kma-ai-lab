@@ -2,6 +2,12 @@
 
 KMAI cho phép chạy truy hồi trên dữ liệu sạch, đối chiếu nguồn tìm được với nguồn tham chiếu và xem kết quả từng câu hỏi. Bản clone có sẵn hai bộ dữ liệu nhỏ. Bạn có thể kiểm tra BM25 ngay trên máy cá nhân mà không cần khóa API, Ollama hay GPU.
 
+## Phạm vi đối chiếu với Mục 5
+
+[Hướng dẫn tái lập đối chứng sạch và kiểm tra báo cáo V7](docs/SECTION5-REPRODUCIBILITY.md)
+
+Hai bộ v7 trên web sử dụng 50 truy vấn sạch mỗi bộ. Chỉ số **Đủ nguồn** cho biết có bao nhiêu truy vấn tìm được toàn bộ tài liệu tham chiếu. PRR nghiêm ngặt tại Mục 7.2 được chấm trên từng khẳng định. ANY_ONE tại Mục 7.5 kiểm tra nguồn trích trong câu trả lời trên 100 truy vấn mục tiêu. Báo cáo riêng các lượt đối chứng sạch với Mistral và Qwen. Xem [quy tắc đánh giá nguồn](psca_clean/SECTION5-PRR.md).
+
 ## Cài đặt và chạy
 
 Dùng Git và Python 3.12. Nếu đã có mã nguồn, mở thư mục chứa `clean_web.py` và bỏ qua hai lệnh đầu.
@@ -88,7 +94,14 @@ Chọn một trong hai bộ v7. **Chỉ truy hồi** chạy BM25, Dense hoặc H
 
 ## Kiểm thử
 
-Mở cửa sổ PowerShell tại thư mục gốc sau khi tạo môi trường ở trên.
+Mở PowerShell tại thư mục gốc sau khi tạo môi trường ở trên. Nếu dùng môi trường khác, thay đường dẫn Python trong các lệnh dưới đây. Cài PyYAML trước khi chạy để có cả bài kiểm thử chuẩn bị GraphRAG. Kiểm tra số bài bị bỏ qua trong dòng tổng kết.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r .\requirements-test.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+Trên Linux và macOS, dùng `.venv/bin/python -m pip install -r requirements-test.txt`.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -p "*section5*.py" -v

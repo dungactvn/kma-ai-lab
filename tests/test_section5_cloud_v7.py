@@ -114,6 +114,7 @@ class CloudV7(unittest.TestCase):
             self.request.assert_not_called()
             self.request.side_effect = [("second", False), ('{"yes":true}', False)]
             target = resume(src, self.root, confirm=True, root=self.root)
+            self.assertEqual(ev.v7_trace.verify(target.parent / "multihop_rag-trace.json"), 3)
             out = json.loads(target.read_text(encoding="utf-8"))
             self.assertEqual(out["rows"][0]["answer_or_cli_output"], "first")
             self.assertEqual([r["correct"] for r in out["rows"]], [0, 1])

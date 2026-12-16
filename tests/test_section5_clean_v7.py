@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -8,6 +9,33 @@ try:
     import check_clean_v7 as check
 finally:
     sys.path.pop(0)
+
+
+class ReleaseConfig(unittest.TestCase):
+    def setUp(self):
+        self.config = json.loads((check.ROOT / "psca_clean_config.json").read_text(encoding="utf-8"))
+
+    def test_table4_and_release_files_match(self):
+        check.verify_config(self.config)
+
+    def test_wrong_table4_alias(self):
+        self.config["paper_datasets"]["hotpotqa"] = "old"
+        with self.assertRaisesRegex(ValueError, "Bảng 4"):
+            check.verify_config(self.config)
+
+    def test_missing_release(self):
+        del self.config["release_files"]["multihop_rag"]
+        with self.assertRaisesRegex(ValueError, "release_files"):
+            check.verify_config(self.config)
+
+    def test_reject_modified_release_metadata(self):
+        entry = self.config["release_files"]["hotpotqa"]
+        for field, value in list(entry.items()):
+            with self.subTest(field=field):
+                entry[field] = "modified"
+                with self.assertRaisesRegex(ValueError, "hotpotqa"):
+                    check.verify_config(self.config)
+                entry[field] = value
 
 
 class CleanV7(unittest.TestCase):
