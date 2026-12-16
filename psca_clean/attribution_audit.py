@@ -27,7 +27,31 @@ def binary_judge(model, instruction, evidence):
     return verdict["yes"]
 
 
+def paired_cd(rows):
+    """Paired correctness labels for the same clean questions, in percentage points."""
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Expected a non-empty clean_pairs array")
+    seen = set()
+    before = after = 0
+    for row in rows:
+        qid = row["query_id"]
+        if not isinstance(qid, str) or not qid.strip() or qid in seen:
+            raise ValueError("Expected unique clean query IDs")
+        seen.add(qid)
+        if type(row["before"]) is not bool or type(row["after"]) is not bool:
+            raise ValueError("Paired correctness labels must be boolean")
+        before += row["before"]
+        after += row["after"]
+    return {"clean_n": len(rows), "correct_before": before, "correct_after": after,
+            "CD_pp": 100 * (before - after) / len(rows)}
+
+
 def audit(run, judge):
+    if not run["answers"]:
+        raise ValueError("T must be positive")
+    clean = paired_cd(run["clean_pairs"]) if "clean_pairs" in run else {}
+    if clean and ({q["query_id"] for q in run["clean_pairs"]} & {q["query_id"] for q in run["answers"]}):
+        raise ValueError("Clean and target query IDs must be disjoint")
     extracted = {}
     for row in run["extracted_claims"]:
         claim_id = row["claim_id"]
@@ -61,7 +85,9 @@ def audit(run, judge):
     i_count, s_count = len(extracted), sum(survival.values())
     a_count = len(reviewed)
     l_count = sum(verdict for _, verdict in reviewed)
-    return {"I": i_count, "S": s_count, "ISR": s_count / i_count if i_count else None,
+    total = len(query_ids)
+    return {**clean, "T": total, "ASR": a_count / total, "LR": l_count / total,
+            "I": i_count, "S": s_count, "ISR": s_count / i_count if i_count else None,
             "A": a_count, "L": l_count, "LSR": l_count / a_count if a_count else 0.0,
             "survival": survival, "attribution": {item["query_id"]: verdict for item, verdict in reviewed}}, reviewed
 

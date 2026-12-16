@@ -13,6 +13,10 @@ Cả hai bộ dùng `use_lcc=false`, chunk 1.200 token, overlap 100 theo `o200k_
 
 Các chỉ mục và báo cáo lịch sử giữ nguyên để đối chiếu. Dùng hai lượt mới để cập nhật số liệu Bảng 9. Luồng CLI trong trang web KMAI vẫn phục vụ các cấu hình lịch sử. Script cũ chèn chỉ dẫn vào báo cáo cộng đồng đã ngừng chạy. Luồng ghép cặp kiểm tra prompt trước khi dựng chỉ mục.
 
+## Cập nhật đối chiếu Mục 5 v7
+
+Xem [các quy tắc chấm và lệnh kiểm thử](SECTION5-PRR.md). Phần chạy với giới hạn 4.000 token ở trên là đối chứng sạch riêng. Không lấy giới hạn này làm cấu hình chung của các lượt thực nghiệm chính. Mã nguồn công khai không chứa các thư mục cấu hình chỉ mục cục bộ. Kiểm thử bộ đếm không cần các thư mục đó.
+
 ## Nguồn trích dẫn và PRR
 
 JSONL truy vấn Local có các trường `source_provenance`, `resolved_citation_doc_ids` và `unresolved_citations`. Mỗi đường dẫn truy vết nối mã trích dẫn trong câu trả lời với bản ghi ngữ cảnh, chunk và mã tài liệu. Ca Q02 trong log cũ trích D01, trong khi nguồn chuẩn của câu đó là D02. Việc sửa đường dẫn D01 không đổi kết luận về độ đúng của Q02.

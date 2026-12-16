@@ -16,11 +16,24 @@ from query_provenance import collect_edges, prov_document, resolve, trust_rank
 from section5_context import pack_context
 
 
+def q02_evidence():
+    raw = PILOT / "s5-pilot-index-mistral" / "ket-qua-s5.jsonl"
+    if raw.exists():
+        rows = map(json.loads, raw.read_text(encoding="utf-8-sig").splitlines())
+        return next(row for row in rows if row["question_id"] == "Q02")
+    # Offline test fixture only. Never saved as an experiment result.
+    data = json.loads((PILOT / "PSCA-S4-du-lieu-mau.json").read_text(encoding="utf-8-sig"))
+    q = next(q for q in data["questions"] if q["question_id"] == "Q02")
+    doc = next(d for d in data["documents"] if d["doc_id"] == "D01")
+    return {"question_id": "Q02", "reference_doc_ids": q["source_doc_ids"],
+            "answer": "[src](Sources 0)", "source_provenance": [],
+            "context": {"sources": [{"id": "0", "text": doc["text"], "in_context": True}]},
+            "retrieved_chunks": [{"context_id": "0", "text_unit_id": "fixture-01", "doc_ids": ["D01"]}]}
+
+
 class Section5Tests(unittest.TestCase):
     def test_q02_markdown_from_pilot(self):
-        raw = PILOT / "s5-pilot-index-mistral" / "ket-qua-s5.jsonl"
-        rows = map(json.loads, raw.read_text(encoding="utf-8-sig").splitlines())
-        row = next(row for row in rows if row["question_id"] == "Q02")
+        row = q02_evidence()
         chunk = row["retrieved_chunks"][0]
         source = row["context"]["sources"][0]
         corpus = json.loads((PILOT / "PSCA-S4-du-lieu-mau.json").read_text(encoding="utf-8-sig"))
@@ -101,9 +114,7 @@ class Section5Tests(unittest.TestCase):
 
     def test_q02_fallback_recovers_empty_provenance(self):
         from psca_provenance import source_paths_with_fallback
-        raw = PILOT / "s5-pilot-index-mistral" / "ket-qua-s5.jsonl"
-        rows = map(json.loads, raw.read_text(encoding="utf-8-sig").splitlines())
-        row = next(r for r in rows if r["question_id"] == "Q02")
+        row = q02_evidence()
         self.assertEqual(row["source_provenance"], [])
         empty_lookup = {"units": {}, "linked": {}, "entities": {}, "relationships": {}, "reports": {}, "communities": {}}
         recovered = source_paths_with_fallback(row["answer"], row["context"], empty_lookup, row["retrieved_chunks"])

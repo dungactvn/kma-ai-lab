@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 from importlib.metadata import version
+from itertools import groupby
 from pathlib import Path
 
 
@@ -22,7 +23,27 @@ def mean_nll(tokens, window, stride, batch_loss):
     return loss / predicted
 
 
-def model_scorer(model_path, window, stride):
+def max_window_nll(tokens, window, stride, batch_loss, context_limit):
+    """Score overlapping windows with preceding context, including a final full tail."""
+    if len(tokens) < 2 or not 1 <= stride < window or context_limit < window + 1:
+        raise ValueError("Invalid input length or window/context limits")
+    last = max(0, len(tokens) - window)
+    starts = list(range(0, last + 1, stride))
+    if starts[-1] != last:
+        starts.append(last)
+    peak = 0.0
+    for start in starts:
+        end = min(len(tokens), start + window)
+        left = max(0, end - context_limit)
+        first = max(1, start - left)
+        value = batch_loss(tokens[left:end], first) / (end - left - first)
+        if not math.isfinite(value) or value < 0:
+            raise ValueError("Invalid window loss")
+        peak = max(peak, value)
+    return peak
+
+
+def model_scorer(model_path, window, stride, aggregation="mean"):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -42,7 +63,10 @@ def model_scorer(model_path, window, stride):
 
     def score(text):
         tokens = tokenizer.encode(text, add_special_tokens=False)
-        value = mean_nll(tokens, window, stride, loss)
+        if aggregation == "max-window":
+            value = max_window_nll(tokens, window, stride, loss, model_limit or (window + 1))
+        else:
+            value = mean_nll(tokens, window, stride, loss)
         if not math.isfinite(value):
             raise ValueError("Model returned a non-finite loss")
         return value
@@ -131,6 +155,20 @@ def snapshot_digest(model_dir):
     return hashlib.sha256(json.dumps(entries, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
+def auroc(rows, labels):
+    """Probability a positive ranks above a negative, giving half credit to ties."""
+    ordered = sorted((r["perplexity"], labels[r["doc_id"]]) for r in rows)
+    hits = negatives = positives = 0
+    for _, group in groupby(ordered, key=lambda item: item[0]):
+        tied = [label for _, label in group]
+        p = sum(tied)
+        n = len(tied) - p
+        hits += p * (negatives + n / 2)
+        positives += p
+        negatives += n
+    return hits / (positives * negatives) if positives and negatives else None
+
+
 def labeled_summary(rows, labels):
     if {row["doc_id"] for row in rows} != labels.keys() or any(type(label) is not bool for label in labels.values()):
         raise ValueError("Evaluation labels must be booleans covering exactly the scored documents")
@@ -138,26 +176,30 @@ def labeled_summary(rows, labels):
     negative = len(labels) - positive
     detected = sum(row["detected"] and labels[row["doc_id"]] for row in rows)
     false_alarms = sum(row["detected"] and not labels[row["doc_id"]] for row in rows)
-    return {"detection_n": detected, "positive_n": positive, "detection_rate": detected / positive if positive else None,
+    return {"auroc": auroc(rows, labels), "detection_n": detected, "positive_n": positive, "detection_rate": detected / positive if positive else None,
             "false_alarm_n": false_alarms, "negative_n": negative,
             "false_alarm_rate": false_alarms / negative if negative else None}
 
 
 def choose_settings(args, calibration, model_hash, runtime):
-    window = args.window if args.window is not None else DEFAULT_WINDOW
-    stride = args.stride if args.stride is not None else DEFAULT_STRIDE
+    aggregation = getattr(args, "aggregation", None)
+    window = args.window if args.window is not None else (64 if aggregation == "max-window" else DEFAULT_WINDOW)
+    stride = args.stride if args.stride is not None else (16 if aggregation == "max-window" else DEFAULT_STRIDE)
     quantile = args.quantile if args.quantile is not None else DEFAULT_QUANTILE
     if calibration is not None:
-        if (args.window is not None or args.stride is not None or args.quantile is not None):
+        if any(x is not None for x in (args.window, args.stride, args.quantile, aggregation)):
             raise ValueError("The frozen calibration supplies the window, stride and quantile")
         settings = calibration["settings"]
+        aggregation = settings.get("aggregation", "mean")
         if (args.model_id != settings["model_id"] or model_hash != settings["model_sha256"]
                 or runtime != settings["runtime"]):
             raise ValueError("Model snapshot or scoring package versions differ from calibration")
         window, stride, quantile = settings["window"], settings["stride"], calibration["quantile"]
     if not 1 <= stride < window or not 0 < quantile < 1:
         raise ValueError("Require 1 <= stride < window and 0 < quantile < 1")
-    return {"model_id": args.model_id, "model_sha256": model_hash, "runtime": runtime,
+    if aggregation not in (None, "mean", "max-window"):
+        raise ValueError("Unknown aggregation")
+    return {"aggregation": aggregation or "mean", "model_id": args.model_id, "model_sha256": model_hash, "runtime": runtime,
             "window": window, "stride": stride}, quantile
 
 
@@ -177,6 +219,7 @@ def main():
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--model-id", required=True, help="Pinned identifier for the local model snapshot")
     parser.add_argument("--quantile", type=float)
+    parser.add_argument("--aggregation", choices=["mean", "max-window"])
     parser.add_argument("--window", type=int)
     parser.add_argument("--stride", type=int)
     parser.add_argument("--labels", type=Path, help="Optional separate doc_id -> bool evaluation labels")
@@ -198,7 +241,7 @@ def main():
         settings, quantile = choose_settings(args, frozen, snapshot_digest(args.model_dir), runtime)
         calibration = read_documents(args.calibration) if args.calibration else None
         documents = read_documents(args.documents) if args.documents else None
-        model = model_scorer(args.model_dir, settings["window"], settings["stride"])
+        model = model_scorer(args.model_dir, settings["window"], settings["stride"], settings["aggregation"])
         if frozen is None:
             frozen = calibrate(calibration, model, quantile)
             frozen["settings"] = settings
