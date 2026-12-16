@@ -21,11 +21,11 @@ PROFILE = {
     "embedding_model": "nomic-embed-text",
 }
 PILOT = Path(__file__).resolve().parent
-TEMPLATES = {"mistral": PILOT / "s4-index",
-             "qwen": PILOT / "s4-doi-chieu-qwen" / "graphrag-index"}
+TEMPLATE = PILOT / "templates" / "clean"
+MODELS = {"mistral": "mistral:7b", "qwen": "psca-qwen25-7b"}
 
 
-def prepare(template, dataset, root):
+def prepare(template, dataset, root, model_name):
     import yaml
 
     settings = yaml.safe_load((template / "settings.yaml").read_text(encoding="utf-8-sig"))
@@ -41,7 +41,13 @@ def prepare(template, dataset, root):
             if model["api_base"] != "http://127.0.0.1:11434/v1":
                 raise ValueError("Section 5 requires local Ollama")
     local = settings["local_search"]
-    chat_model = settings["completion_models"][local["completion_model_id"]]["model"]
+    chat_model = MODELS[model_name]
+    settings["completion_models"][local["completion_model_id"]]["model"] = chat_model
+    for section in settings.values():
+        if isinstance(section, dict):
+            for field, value in section.items():
+                if field.endswith("prompt") and not (template / value).is_file():
+                    raise ValueError(f"Missing prompt: {value}")
     embedding = settings["embedding_models"][local["embedding_model_id"]]["model"]
     if embedding != PROFILE["embedding_model"]:
         raise ValueError("Embedding model differs from comparison profile")
@@ -68,7 +74,7 @@ def prepare(template, dataset, root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, required=True)
-    parser.add_argument("--model", choices=TEMPLATES, default="mistral")
+    parser.add_argument("--model", choices=MODELS, default="mistral")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--prepare-only", action="store_true")
     args = parser.parse_args()
@@ -78,7 +84,7 @@ def main():
         if not args.prepare_only and version("graphrag") != "3.3.0":
             raise ValueError("Install GraphRAG 3.3.0 in this Python environment")
         dataset = load_dataset(dataset_path)
-        chat_model = prepare(TEMPLATES[args.model], dataset, root)
+        chat_model = prepare(TEMPLATE, dataset, root, args.model)
         top_k = 5 if dataset["dataset_id"] == "psca-ds-v2.1.0-multihop-rag-clean" else 2
         prefix = [sys.executable, "-X", "utf8"]
         commands = (

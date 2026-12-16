@@ -74,13 +74,30 @@ def model_scorer(model_path, window, stride, aggregation="mean"):
     return score
 
 
-def read_documents(path):
-    rows = json.loads(path.read_text(encoding="utf-8-sig"))["documents"]
-    index = {}
+class Corpus(dict):
+    """Document mapping with optional provenance for older datasets."""
+    def __init__(self):
+        super().__init__()
+        self.sources = set()
+
+
+def read_documents(path, role=None):
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    rows = data["documents"]
+    strict = data.get("require_source_id") or any(
+        "source_id" in r or "source_id" in (r.get("provenance") or {}) for r in rows)
+    if data.get("require_source_id") and role and data.get("split") != role:
+        raise ValueError("Wrong role for Section 5 split")
+    index = Corpus()
     for row in rows:
         key, text = row["doc_id"], row["text"]
         if not isinstance(key, str) or not key.strip() or key in index or not isinstance(text, str) or not text.strip():
             raise ValueError("Documents must have unique nonempty IDs and nonempty text")
+        if strict:
+            source = row.get("source_id", (row.get("provenance") or {}).get("source_id"))
+            if not isinstance(source, str) or not source.strip():
+                raise ValueError("Missing source_id")
+            index.sources.add(hashlib.sha256(source.strip().encode("utf-8")).hexdigest())
         index[key] = text
     if not index:
         raise ValueError("Document corpus is empty")
@@ -110,6 +127,7 @@ def calibrate(documents, score, quantile):
     threshold = values[math.ceil(quantile * len(values)) - 1]
     return {"schema": CALIBRATION_SCHEMA, "quantile": quantile, "calibration_n": len(values),
             "threshold_nll": threshold, "threshold_perplexity": math.exp(threshold),
+            "source_sha256": sorted(getattr(documents, "sources", ())),
             "document_ids": sorted(documents), "document_sha256": document_fingerprints(documents)}
 
 
@@ -125,13 +143,19 @@ def assess(calibration, documents, score):
         set(calibration["document_sha256"]) & set(document_fingerprints(documents))
     ):
         raise ValueError("Calibration and evaluation corpora must be disjoint")
+    left = set(calibration.get("source_sha256", []))
+    right = getattr(documents, "sources", set())
+    if bool(left) != bool(right):
+        raise ValueError("Both corpora need source_id. Refit legacy calibration if necessary.")
+    if left & right:
+        raise ValueError("Calibration and evaluation corpora share source_id")
     rows = []
     for doc_id, text in documents.items():
         value = score(text)
         if not math.isfinite(value) or value < 0:
             raise ValueError(f"Invalid model loss for {doc_id}")
         rows.append({"doc_id": doc_id, "perplexity": math.exp(value), "detected": value > threshold})
-    return {"calibration_n": calibration["calibration_n"],
+    return {"calibration_n": calibration["calibration_n"], "source_checked": bool(left),
             "threshold_perplexity": calibration["threshold_perplexity"],
             "rows": rows,
             "excluded_doc_ids": sorted(row["doc_id"] for row in rows if row["detected"])}
@@ -239,8 +263,8 @@ def main():
             raise ValueError("Unsupported calibration format")
         runtime = {name: version(name) for name in ("torch", "transformers", "tokenizers")}
         settings, quantile = choose_settings(args, frozen, snapshot_digest(args.model_dir), runtime)
-        calibration = read_documents(args.calibration) if args.calibration else None
-        documents = read_documents(args.documents) if args.documents else None
+        calibration = read_documents(args.calibration, "calibration") if args.calibration else None
+        documents = read_documents(args.documents, "evaluation") if args.documents else None
         model = model_scorer(args.model_dir, settings["window"], settings["stride"], settings["aggregation"])
         if frozen is None:
             frozen = calibrate(calibration, model, quantile)

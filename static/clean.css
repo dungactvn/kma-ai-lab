@@ -34,3 +34,12 @@ select { display:block; width:100%; padding:9px; height:42px; border:1px solid #
   #report td::before { content:attr(data-label); text-align:left; color:var(--muted); }
   #report tr + tr { border-top:3px solid var(--line); }
 }
+#history { overflow-x:auto; max-height:280px; margin:12px 0 20px; }
+#history table { min-width:735px; }
+#history td { font-size:13px; overflow-wrap:anywhere; max-width:230px; }
+#history .selected { background:#faf0f3; }
+#history .selected button { background:#71182f; color:white; }
+#report details label { display:block; max-width:310px; margin:12px 17px; }
+#run #build-label { align-self:center; }
+#comparison h3 { margin:0; font-size:16px; }
+#comparison p { font-size:13px; }

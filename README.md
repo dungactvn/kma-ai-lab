@@ -46,7 +46,7 @@ Mỗi lượt có thư mục riêng trong `data/psca-clean-runs/<mã-lượt>/`.
 | [clean_web.py](clean_web.py) và [psca_clean_web.py](psca_clean_web.py) | Máy chủ cục bộ, kiểm tra dữ liệu đầu vào, chạy thực nghiệm và trả báo cáo. |
 | [psca_clean/](psca_clean/) | Dữ liệu sạch, mã truy hồi, công cụ chấm nguồn và hướng dẫn Mục 5. |
 | [experiments/phase1_psca/](experiments/phase1_psca/) | Báo cáo tổng hợp, mẫu kiểm định và mã xử lý của giai đoạn 1. |
-| [external_algorithms/](external_algorithms/) | Thư mục dự kiến cho năm thuật toán bổ sung. Hiện chỉ có README, chưa tích hợp vào quy trình chạy. |
+| [external_algorithms/](external_algorithms/) | Các mô-đun ngoài luồng thực nghiệm sạch. Trang clean_web không gọi các mô-đun này. |
 | [tests/](tests/) | Kiểm thử tự động, gồm các phép tính và quy tắc chấm của Mục 5. |
 
 ## Dữ liệu trong kho và Bảng 4 của bài báo
@@ -62,7 +62,7 @@ Mỗi lượt có thư mục riêng trong `data/psca-clean-runs/<mã-lượt>/`.
 
 Giữ nguyên tên và phiên bản của bộ MultiHop-RAG sạch. Để tái lập thí nghiệm chính, cần có đúng gói dữ liệu của từng kịch bản và kiểm tra mã bộ dữ liệu, tập câu hỏi, mã băm cùng chỉ mục tương ứng. Hai lượt BM25 ở trên chỉ kiểm tra chức năng truy hồi cục bộ.
 
-## Chạy BM25 trên hai bộ v7 trong giao diện web
+## Thực nghiệm sạch trên hai bộ v7 trong giao diện web
 
 Dùng Python 3.12. Đặt hai tệp gốc trong cùng một thư mục ngoài repo theo [danh sách tên tệp](psca_clean/README.md). Dừng máy chủ cũ bằng `Ctrl+C` và thay đường dẫn ví dụ dưới đây bằng thư mục dữ liệu của bạn.
 
@@ -75,6 +75,10 @@ Mở [KMAI](http://127.0.0.1:8767), chọn **HotpotQA v7 · 50 câu sạch** ho�
 BM25 lấy tối đa 5 tài liệu mỗi câu. Với hai bản phát hành trong danh mục ngày 16/12/2026, số câu tìm đủ tài liệu tham chiếu lần lượt là 32/50 và 19/50. Lọc **Chỉ xem dòng thiếu nguồn** để kiểm tra 18 hoặc 31 câu còn lại. Chỉ số này đo mức độ tìm đủ tài liệu cho câu hỏi, chưa đánh giá độ chính xác câu trả lời hay PRR.
 
 Mỗi lượt lưu bản trích xuất sạch, kết quả từng câu và tệp `*-bao-cao.json` trong thư mục riêng dưới `data/psca-clean-runs/`. Nút **Tải JSON** lưu thêm một bản báo cáo qua trình duyệt. Các tệp dữ liệu gốc nằm ngoài kho mã nguồn.
+
+### Dense, Hybrid, GraphRAG Local và chấm đáp án
+
+Chọn một trong hai bộ v7. **Chỉ truy hồi** chạy BM25, Dense hoặc Hybrid. **Sinh câu trả lời** dùng Mistral hoặc Qwen qua Ollama. GraphRAG Local luôn sinh câu trả lời. Xem [cấu hình, kiểm tra máy và xuất bảng so sánh](psca_clean/WEB-V7.md).
 
 ## Các cấu hình khác
 
@@ -100,3 +104,7 @@ Trên Linux hoặc macOS, thay `.\.venv\Scripts\python.exe` bằng `.venv/bin/py
 Các lệnh `export_table53.py` và `finish_mistral_rebuild.py` thuộc kho đồng hành `psca-paper`. Lượt Mistral dựng lại trên Windows trước đây ghi đủ 25 câu, không gặp lỗi và tìm đủ nguồn ở 23 câu. Không câu nào có tập nguồn trùng hoàn toàn với lượt gốc. Câu trả lời của lượt dựng lại chưa được chấm.
 
 Trước khi chia sẻ mã nguồn, kiểm tra danh sách tệp bằng `git status --short`. Giữ khóa API, môi trường ảo, chỉ mục cục bộ và dữ liệu chưa được phép công bố ngoài commit.
+
+## Chuẩn bị đối chứng sạch ngoại tuyến
+
+Xem [hướng dẫn và điều kiện chạy](psca_clean/SECTION5-RUN.md). Hai cấu hình mẫu dùng Ollama cục bộ. Bước `--prepare-only` cần PyYAML và không gọi mô hình. Các bộ mẫu này không dùng để xác minh số liệu chính của bài v7.

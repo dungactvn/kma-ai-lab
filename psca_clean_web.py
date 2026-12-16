@@ -9,6 +9,7 @@ from uuid import uuid4
 
 # KMAI live clean source guard
 from psca_source_guard import apply_source_guard
+from psca_clean.v7_cloud import PROVIDERS
 
 
 ROOT = Path(__file__).resolve().parent
@@ -51,6 +52,10 @@ def interpreter(venv):
         ".venv-hipporag": "paper-hipporag",
         ".venv-lightrag": "paper-lightrag",
     }
+    for executable in ("Scripts/python.exe", "bin/python"):
+        candidate = ROOT / venv / executable
+        if candidate.is_file():
+            return candidate
     shared_name = shared_envs.get(venv)
     if shared_name:
         shared_dir = ROOT.parent / ".venv" / shared_name
@@ -235,23 +240,101 @@ def worker(run_id, plan):
 V7_NAMES = {"hotpotqa-v7": "hotpotqa", "multihop-v7": "multihop_rag"}
 
 
+def graph_v7(name, model, build, dataset, raw, digests):
+    chat = MODELS[model][0]
+    identity = {key: digests[key] for key in (chat, "nomic-embed-text")}
+    digest_path = raw.parent / "graph-models.json"
+    digest_path.write_text(json.dumps(identity), encoding="utf-8")
+    key = hashlib.sha256(dataset.read_bytes() + digest_path.read_bytes()).hexdigest()[:16]
+    root = RUNS.parent / "psca-v7-index" / name / model / key
+    marker = root / "kmai-index.json"
+    if not marker.exists() and not build:
+        raise ValueError("Chưa có chỉ mục cho bộ dữ liệu và mô hình này. Bật Dựng chỉ mục rồi chạy lại.")
+    python = interpreter(".venv-graphrag")
+    prefix = [str(python), "-X", "utf8"]
+    common = ["--root", str(root), "--dataset", str(dataset)]
+    with (raw.parent / "graph.log").open("wb") as log:
+        finish(message="Đang kiểm tra hoặc dựng chỉ mục GraphRAG. Quá trình này có thể kéo dài.")
+        proc = subprocess.run(prefix + [str(PILOT / "v7_graph.py"), *common, "--chat", chat,
+                                       "--digests-file", str(digest_path)] + (["--build"] if build else []),
+                              stdout=log, stderr=subprocess.STDOUT, cwd=PILOT)
+        if proc.returncode or not marker.is_file():
+            raise RuntimeError("Kiểm tra môi trường GraphRAG 3.3.0 và chỉ mục trong graph.log.")
+        finish(message="GraphRAG Local đang truy vấn 50 câu…")
+        proc = subprocess.run(prefix + [str(PILOT / "graph_context.py"), *common, "--method", "local",
+                                       "--community-level", "2", "--output", str(raw)],
+                              cwd=root, stdout=log, stderr=subprocess.STDOUT, timeout=18000)
+        if proc.returncode not in (0, 1) or not raw.exists() or not raw.stat().st_size:
+            raise RuntimeError("GraphRAG chưa xuất kết quả. Kiểm tra graph.log.")
+    return read_json(marker)
+
+
 def v7_worker(run_id, plan):
     from psca_clean import check_clean_v7 as v7
-    name, folder = plan
+    from psca_clean.v7_eval import evaluate
+    name, folder, *options = plan
     work = RUNS / run_id
     try:
         release = v7.read_release(folder, name)
         work.mkdir(parents=True, exist_ok=False)
-        view = v7.run_clean(name, v7.clean_split(release), work)
+        data = v7.clean_split(release)
+        if not options:
+            view = v7.run_clean(name, data, work)
+        else:
+            mode, model, generate, judge, build = options
+            def select(key):
+                return key if key in PROVIDERS else MODELS[key][0]
+            view = evaluate(name, data, work, mode, select(model) if generate else None,
+                            select(judge) if judge else None, lambda msg: finish(message=msg),
+                            lambda *args: graph_v7(name, model, build, *args))
+        errors = sum(s["errors"] for s in view["summary"].values())
+        failed = view.get("judge_errors", 0)
+        note = f"Đã lưu data/psca-clean-runs/{run_id}/{name}-bao-cao.json"
+        if errors or failed:
+            note += f" · Lỗi xử lý {errors}, lỗi chấm {failed}. Xem chi tiết từng câu."
+        calls = view.get("run_config", {}).get("cloud_calls")
+        if calls:
+            note += f" · Số lần gọi API sinh {calls['generate']}, chấm {calls['judge']}."
+        if view.get("cloud_error"):
+            note += " · Đã dừng gọi dịch vụ gặp lỗi. " + view["cloud_error"]
+        finish(state="done", message=note, report=view)
     except FileNotFoundError:
-        finish(state="error", message=f"Không tìm thấy {v7.RELEASES[name][0]} trong thư mục v7.")
-    except ValueError as exc:
-        finish(state="error", message=str(exc))
-    except (OSError, KeyError, TypeError, RuntimeError):
-        finish(state="error", message="Không thể đọc bộ v7 hoặc ghi báo cáo cục bộ.")
-    else:
-        finish(state="done", message=f"Đã lưu data/psca-clean-runs/{run_id}/{name}-bao-cao.json",
-               report=view)
+        finish(state="error", message=f"Kiểm tra {v7.RELEASES[name][0]} và các tệp môi trường.")
+    except (ValueError, RuntimeError) as exc:
+        finish(state="error", message=f"{exc} · Lượt {run_id}")
+    except Exception:
+        import traceback
+        try:
+            if work.is_dir():
+                (work / "error.log").write_text(traceback.format_exc(), encoding="utf-8")
+        finally:
+            finish(state="error", message=f"Lượt {run_id} không hoàn tất. Kiểm tra error.log.")
+
+
+def plan_v7(data, folder):
+    required = {"dataset", "mode", "model", "use_lcc"}
+    if not required <= data.keys() or data["model"] not in (*MODELS, *PROVIDERS) or data["use_lcc"] is not False:
+        raise ValueError("Cấu hình v7 không hợp lệ.")
+    base = (V7_NAMES[data["dataset"]], folder)
+    mode = data["mode"]
+    remote = data["model"] in PROVIDERS or data.get("judge") in PROVIDERS
+    if remote:
+        if (data.get("cloud_confirmed") is not True or data.get("generate") is not True
+                or (mode == "local" and data["model"] in PROVIDERS)):
+            raise ValueError("Cần xác nhận API. GraphRAG Local chỉ dùng mô hình sinh cục bộ.")
+        required.add("cloud_confirmed")
+    if not remote and mode == "bm25" and set(data) == required:
+        return base
+    if set(data) != required | {"generate", "judge", "build"} or mode not in ("bm25", "dense", "hybrid", "local"):
+        raise ValueError("Chọn lại cấu hình v7.")
+    generate, judge, build = data["generate"], data["judge"], data["build"]
+    if (type(generate) is not bool or type(build) is not bool or judge not in ("", *MODELS, *PROVIDERS)
+            or (mode == "local" and not generate) or (build and mode != "local")
+            or (judge and not generate)):
+        raise ValueError("Cấu hình sinh, chấm hoặc dựng chỉ mục không hợp lệ.")
+    if mode == "bm25" and not generate:
+        return base
+    return (*base, mode, data["model"], generate, judge, build)
 
 
 def start(data, *, v7_dir=None):
@@ -260,12 +343,8 @@ def start(data, *, v7_dir=None):
         if data.get("dataset") in V7_NAMES:
             if v7_dir is None:
                 raise ValueError("Hãy khởi động lại clean_web.py với --v7-dir để dùng dữ liệu v7.")
-            if (set(data) != {"dataset", "mode", "model", "use_lcc"}
-                    or data["mode"] != "bm25" or data["model"] not in MODELS
-                    or data["use_lcc"] is not False):
-                raise ValueError("Bộ v7 chỉ hỗ trợ BM25 trên 50 câu sạch.")
             target = v7_worker
-            plan = (V7_NAMES[data["dataset"]], v7_dir)
+            plan = plan_v7(data, v7_dir)
         else:
             plan = prepare(data)
     except (OSError, ValueError, KeyError, TypeError) as exc:

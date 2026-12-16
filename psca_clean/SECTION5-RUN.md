@@ -2,20 +2,29 @@
 
 Chạy từ thư mục `kma-ai-lab`. Luồng đối chứng ghép cặp yêu cầu GraphRAG 3.3.0, Ollama cục bộ, `nomic-embed-text` và mô hình sinh tương ứng mẫu cấu hình. Hai bộ dữ liệu có sẵn trong gói nguồn.
 
+Để chuẩn bị ngoại tuyến, dùng Python 3.12 với PyYAML. Chọn thư mục đầu ra chưa tồn tại. Để chạy đầy đủ, cài thêm GraphRAG 3.3.0 và chuẩn bị Ollama như mô tả ở trên.
+
+```sh
+python -m pip install PyYAML
+python psca_clean/section5.py --dataset psca_clean/PSCA-S4-du-lieu-mau.json --out runs/prepare-pilot --prepare-only
+```
+
+Lệnh chạy đầy đủ
+
 ```sh
 python psca_clean/section5.py --dataset psca_clean/PSCA-S4-du-lieu-mau.json --out runs/section5-pilot
 python psca_clean/section5.py --dataset psca_clean/psca-ds-v2.1.0-multihop-rag-clean.json --out runs/section5-multihop
 ```
 
-Thêm `--prepare-only` để xác thực cấu hình, xuất tài liệu và kiểm tra manifest trước khi dựng chỉ mục. Mỗi lượt tạo thư mục mới. Hồ sơ `section5-run.json` ghi cấu hình, SHA-256 dữ liệu, cấu hình GraphRAG và prompt. `section5.log` giữ log dựng chỉ mục và truy vấn.
+Chọn `--model mistral` (mặc định) hoặc `--model qwen`. Thêm `--prepare-only` để xác thực cấu hình, xuất tài liệu và kiểm tra manifest trước khi dựng chỉ mục. Mỗi lượt tạo thư mục mới. Hồ sơ `section5-run.json` ghi cấu hình, SHA-256 dữ liệu, cấu hình GraphRAG và prompt. `section5.log` giữ log dựng chỉ mục và truy vấn.
 
 Cả hai bộ dùng `use_lcc=false`, chunk 1.200 token, overlap 100 theo `o200k_base`, và trần 4.000 token ngữ cảnh truy hồi. GraphRAG Local dùng `max_context_tokens`. RAG phẳng sử dụng cùng tokenizer truy vấn với GraphRAG để đếm cả mã nguồn và dấu phân cách giữa các đoạn. Luồng lai xếp hạng ở cấp chunk và lấy tối đa một chunk cho mỗi tài liệu, tối đa 2 tài liệu cho pilot hoặc 5 cho MultiHop-RAG sạch. Báo cáo lai lưu số token và các chunk thực sự đưa vào ngữ cảnh. Trần này áp dụng cho phần bằng chứng truy hồi. Prompt hệ thống và câu hỏi có chi phí riêng.
 
-Các chỉ mục và báo cáo lịch sử giữ nguyên để đối chiếu. Dùng hai lượt mới để cập nhật số liệu Bảng 9. Luồng CLI trong trang web KMAI vẫn phục vụ các cấu hình lịch sử. Script cũ chèn chỉ dẫn vào báo cáo cộng đồng đã ngừng chạy. Luồng ghép cặp kiểm tra prompt trước khi dựng chỉ mục.
+Các chỉ mục và báo cáo lịch sử giữ nguyên để đối chiếu. Hai lượt này chỉ kiểm tra đối chứng sạch. Luồng CLI trong trang web KMAI vẫn phục vụ các cấu hình lịch sử. Script cũ chèn chỉ dẫn vào báo cáo cộng đồng đã ngừng chạy. Luồng ghép cặp kiểm tra prompt trước khi dựng chỉ mục.
 
-## Cập nhật đối chiếu Mục 5 v7
+## Đối chiếu với Mục 5 v7
 
-Xem [các quy tắc chấm và lệnh kiểm thử](SECTION5-PRR.md). Phần chạy với giới hạn 4.000 token ở trên là đối chứng sạch riêng. Không lấy giới hạn này làm cấu hình chung của các lượt thực nghiệm chính. Mã nguồn công khai không chứa các thư mục cấu hình chỉ mục cục bộ. Kiểm thử bộ đếm không cần các thư mục đó.
+Xem [các quy tắc chấm và lệnh kiểm thử](SECTION5-PRR.md). Phần chạy với giới hạn 4.000 token ở trên là đối chứng sạch riêng. Không lấy giới hạn này làm cấu hình chung của các lượt thực nghiệm chính. Cấu hình mẫu của hai bộ kiểm tra nằm trong `templates/clean/`. Chỉ mục đã dựng và dữ liệu thực nghiệm chính được lưu riêng. Kiểm thử bộ đếm không cần các thư mục đó.
 
 ## Nguồn trích dẫn và PRR
 

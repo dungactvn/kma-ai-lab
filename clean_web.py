@@ -87,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_payload(200, local_provider_keys.apply_action(payload))
             except ValueError as exc:
                 return self.send_payload(400, {"error": str(exc)})
-        if payload.get("mode") not in ("bm25", "hybrid", "local"):
+        if payload.get("mode") not in ("bm25", "dense", "hybrid", "local"):
             return self.send_payload(400, {"error": "Cấu hình truy hồi không hợp lệ."})
         return self.send_payload(*psca_clean_web.start(payload, v7_dir=getattr(self.server, "v7_dir", None)))
 

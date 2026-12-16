@@ -6,7 +6,10 @@ import json
 from pathlib import Path
 from random import Random
 
-from pilot import ollama_request
+if __package__:
+    from .pilot import ollama_request
+else:
+    from pilot import ollama_request
 
 
 def binary_judge(model, instruction, evidence):

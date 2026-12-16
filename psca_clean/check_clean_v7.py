@@ -79,7 +79,12 @@ def run_clean(name, dataset, run):
     save(path, dataset)
     validated = pilot.load_dataset(path)
     view = measure(validated, run / f"{name}-ket-qua.jsonl")
+    if __package__:
+        from .v7_audit import revision
+    else:
+        from v7_audit import revision
     view["run_config"] = {
+        "code": revision(), "run_id": run.name,
         "dataset_version": RELEASES[name][1], "split": "Q_clean",
         "release_file_sha256": RELEASES[name][3], "top_k": TOP_K,
         "documents": len(validated["documents"]),

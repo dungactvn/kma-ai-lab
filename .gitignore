@@ -50,3 +50,11 @@ __pycache__/
 # Experimental graph/vector index artifacts
 psca_clean/s4-*/
 psca_clean/s5-pilot-index-*/
+
+# Local GraphRAG environment and raw v7 releases
+.venv-graphrag/
+hotpotqa_multihop_psca-ds-v2.2.0-bridge+kieu+dapandoc-cung-kieu.json
+multihop_rag-psca-dataset-150.json
+
+# Local Section 5 runs
+/runs/

@@ -10,13 +10,13 @@
 <body>
 <header><div class="wrap bar">
   <strong>KMAI <span>/</span> PSCA</strong>
-  <a href="/settings/keys">Khóa API</a>
+  <a href="/settings/keys" target="_blank" rel="noopener">Khóa API</a>
 </div></header>
 <main class="wrap">
   <h1>Thực nghiệm sạch</h1>
-  <p class="muted">Kiểm tra xem hệ thống tìm được những tài liệu nào cho từng câu hỏi.</p>
+  <p class="muted">Đối chiếu tài liệu truy hồi và chấm câu trả lời trên dữ liệu sạch.</p>
   <section class="card">
-    <h2>Chạy truy hồi</h2>
+    <h2>Cấu hình lượt chạy</h2>
     <form id="run">
       <label>Bộ dữ liệu
         <select name="dataset">
@@ -29,16 +29,35 @@
       <label>Phương pháp
         <select name="mode">
           <option value="bm25">BM25</option>
-          <option value="hybrid">RAG phẳng lai</option>
+          <option value="dense">Dense RAG</option>
+          <option value="hybrid">Hybrid RAG · BM25 + Dense</option>
           <option value="local">GraphRAG Local</option>
         </select>
       </label>
-      <label id="model-label">Mô hình
+      <label id="generate-label">Đầu ra
+        <select id="generate">
+          <option value="no">Chỉ truy hồi</option>
+          <option value="yes">Sinh câu trả lời</option>
+        </select>
+      </label>
+      <label id="model-label">Mô hình sinh
         <select name="model">
           <option value="mistral">Mistral 7B</option>
           <option value="qwen">Qwen2.5 7B</option>
+          <option value="gemini">Gemini · API</option>
+          <option value="groq">Groq · API</option>
         </select>
       </label>
+      <label id="judge-label">Chấm đáp án
+        <select id="judge">
+          <option value="">Thủ công</option>
+          <option value="mistral">Mistral 7B</option>
+          <option value="qwen">Qwen2.5 7B</option>
+          <option value="gemini">Gemini · API</option>
+          <option value="groq">Groq · API</option>
+        </select>
+      </label>
+      <label id="build-label"><input id="build" type="checkbox"> Dựng chỉ mục nếu thiếu</label>
       <button class="btn primary" type="submit">Chạy</button>
     </form>
     <p id="method" class="muted"></p>
@@ -49,11 +68,18 @@
       <h2>Kết quả</h2>
       <div class="bar">
         <button class="btn" id="open" type="button">Mở báo cáo KMAI</button>
-        <input id="report-file" type="file" accept=".json,application/json" hidden>
+        <input id="report-file" type="file" multiple accept=".json,application/json" hidden>
         <button class="btn" id="save" type="button" hidden>Tải JSON</button>
       </div>
     </div>
-    <p id="report-status" role="status">Chạy truy hồi hoặc mở tệp báo cáo JSON đã lưu.</p>
+    <p id="report-status" role="status">Cấu hình lượt chạy hoặc mở tệp báo cáo JSON đã lưu.</p>
+    <div id="comparison" hidden>
+      <div class="bar"><h3>So sánh các lượt</h3>
+        <button class="btn" id="csv" type="button">Tải bảng CSV</button>
+      </div>
+      <p class="muted">Chọn một lượt để xem chi tiết. Mở nhiều tệp JSON để so sánh. Điểm sửa tay chỉ lưu trong phiên này cho đến khi tải JSON.</p>
+      <div id="history" class="scroll"></div>
+    </div>
     <div id="report"></div>
   </section>
 </main>
