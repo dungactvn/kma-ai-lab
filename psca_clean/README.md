@@ -20,3 +20,20 @@ Trường `paper_datasets` trong [psca_clean_config.json](../psca_clean_config.j
 BM25 chỉ cần Python. RAG phẳng lai dùng Ollama và `nomic-embed-text`. Các cấu hình đồ thị đã dùng GraphRAG 3.3.0, LightRAG 1.5.8 và HippoRAG 2.0.0a5 (commit `1438aba`). Tên mô hình Qwen trong Ollama là `psca-qwen25-7b`. Riêng HippoRAG với Mistral dùng `psca-mistral-7b`.
 
 Xem hàm `interpreter()` trong [psca_clean_web.py](../psca_clean_web.py) để xác định môi trường Python cho từng cấu hình trước khi chạy. Các môi trường đồ thị độc lập với môi trường tối thiểu dùng để thử BM25.
+
+## Kiểm tra 50 câu sạch của mỗi bộ dữ liệu v7
+
+Đặt hai tệp JSON gốc ở cùng một thư mục bên ngoài kho. Giữ nguyên tên tệp.
+
+- `hotpotqa_multihop_psca-ds-v2.2.0-bridge+kieu+dapandoc-cung-kieu.json`
+- `multihop_rag-psca-dataset-150.json`
+
+Chạy từ gốc kho bằng Python 3.12. Thay đường dẫn ví dụ bằng thư mục vừa chọn.
+
+```powershell
+py -3.12 -X utf8 -B .\psca_clean\check_clean_v7.py 'D:\DuLieu\PSCA-v7'
+```
+
+Công cụ kiểm tra SHA-256 của hai bản phát hành đã đối chiếu với danh mục hội đồng ngày 16/12/2026. Mã HotpotQA đầy đủ là `psca-ds-v2.2.0+dapandoc-cung-kieu`. Một số tài liệu giữ nhãn phiên bản cũ. Mã của từng tài liệu và danh sách tài liệu tham chiếu được giữ nguyên. Chỉ các câu trong `clean_queries` được đưa vào bộ đọc. Các tệp gốc và hai mẫu trên web giữ nguyên.
+
+Mỗi lượt tạo một thư mục mới dưới `data/psca-clean-runs/`. Chọn **Mở báo cáo KMAI** để xem từng tệp `*-bao-cao.json`. Với BM25 top-5, một câu được tính là đủ nguồn khi cả tập tài liệu tham chiếu nằm trong năm kết quả đầu tiên. Đây là bước kiểm tra dữ liệu và truy hồi. Không có mô hình sinh câu trả lời, chấm PRR hoặc đo độ chính xác đáp án trong lượt này. Các công cụ rà soát PRR cho hai mẫu cũ vẫn giữ giới hạn đầu vào hiện tại.
