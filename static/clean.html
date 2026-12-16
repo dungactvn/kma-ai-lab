@@ -5,31 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KMAI · Thực nghiệm sạch</title>
   <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/clean.css">
 </head>
 <body>
-<main class="content">
+<header><div class="wrap bar">
+  <strong>KMAI <span>/</span> PSCA</strong>
+  <a href="/settings/keys">Khóa API</a>
+</div></header>
+<main class="wrap">
   <h1>Thực nghiệm sạch</h1>
-  <p><a class="btn" href="/settings/keys">Khóa API</a></p>
-  <section class="card pad">
+  <p class="muted">Kiểm tra xem hệ thống tìm được những tài liệu nào cho từng câu hỏi.</p>
+  <section class="card">
     <h2>Chạy truy hồi</h2>
     <form id="run">
       <label>Bộ dữ liệu
-        <select name="dataset"><option value="smoke">Mẫu 5 câu</option><option value="multihop-clean">MultiHop-RAG · 25 câu</option></select>
+        <select name="dataset">
+          <option value="smoke">Mẫu 5 câu</option>
+          <option value="multihop-clean">MultiHop-RAG · 25 câu</option>
+          <option value="hotpotqa-v7">HotpotQA v7 · 50 câu sạch</option>
+          <option value="multihop-v7">MultiHop-RAG v7 · 50 câu sạch</option>
+        </select>
       </label>
       <label>Phương pháp
-        <select name="mode"><option value="bm25">BM25</option><option value="hybrid">RAG phẳng lai</option><option value="local">GraphRAG Local</option></select>
+        <select name="mode">
+          <option value="bm25">BM25</option>
+          <option value="hybrid">RAG phẳng lai</option>
+          <option value="local">GraphRAG Local</option>
+        </select>
       </label>
-      <label>Mô hình
-        <select name="model"><option value="mistral">Mistral 7B</option><option value="qwen">Qwen2.5 7B</option></select>
+      <label id="model-label">Mô hình
+        <select name="model">
+          <option value="mistral">Mistral 7B</option>
+          <option value="qwen">Qwen2.5 7B</option>
+        </select>
       </label>
-      <button class="btn" type="submit">Chạy</button>
+      <button class="btn primary" type="submit">Chạy</button>
     </form>
+    <p id="method" class="muted"></p>
     <p id="run-status" role="status"></p>
   </section>
-  <section class="card pad">
-    <h2>Mở báo cáo KMAI</h2>
-    <label>Tệp JSON <input id="report-file" type="file" accept=".json,application/json"></label>
-    <p id="report-status" role="status"></p>
+  <section class="card">
+    <div class="bar">
+      <h2>Kết quả</h2>
+      <div class="bar">
+        <button class="btn" id="open" type="button">Mở báo cáo KMAI</button>
+        <input id="report-file" type="file" accept=".json,application/json" hidden>
+        <button class="btn" id="save" type="button" hidden>Tải JSON</button>
+      </div>
+    </div>
+    <p id="report-status" role="status">Chạy truy hồi hoặc mở tệp báo cáo JSON đã lưu.</p>
     <div id="report"></div>
   </section>
 </main>

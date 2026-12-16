@@ -53,32 +53,42 @@ def tokenize(value):
     return re.findall(r"[^\W_]+", unicodedata.normalize("NFC", value).casefold())
 
 
-def retrieve(documents, question, top_k=None):
+def bm25_retriever(documents):
+    """Build corpus statistics once per run, keeping the original scoring and tie order."""
     frequencies = [Counter(tokenize(doc["text"])) for doc in documents]
     lengths = [sum(counts.values()) for counts in frequencies]
     average_length = sum(lengths) / len(lengths) or 1
-    query_terms = sorted(set(tokenize(question)))
     document_counts = Counter(term for counts in frequencies for term in counts)
-    ranked = []
-    for document, counts, length in zip(documents, frequencies, lengths):
-        score = 0.0
-        for term in query_terms:
-            frequency = counts[term]
-            if frequency:
-                df = document_counts[term]
-                idf = math.log1p((len(documents) - df + 0.5) / (df + 0.5))
-                normalization = 1.2 * (0.25 + 0.75 * length / average_length)
-                score += idf * frequency * 2.2 / (frequency + normalization)
-        if score > 0:
-            ranked.append((document["doc_id"], score))
-    ranked.sort(key=lambda item: (-item[1], item[0]))
-    return [doc_id for doc_id, _ in ranked[:top_k]]
+
+    def rank(question, top_k=None):
+        query_terms = sorted(set(tokenize(question)))
+        ranked = []
+        for document, counts, length in zip(documents, frequencies, lengths):
+            score = 0.0
+            for term in query_terms:
+                frequency = counts[term]
+                if frequency:
+                    df = document_counts[term]
+                    idf = math.log1p((len(documents) - df + 0.5) / (df + 0.5))
+                    normalization = 1.2 * (0.25 + 0.75 * length / average_length)
+                    score += idf * frequency * 2.2 / (frequency + normalization)
+            if score > 0:
+                ranked.append((document["doc_id"], score))
+        ranked.sort(key=lambda item: (-item[1], item[0]))
+        return [doc_id for doc_id, _ in ranked[:top_k]]
+
+    return rank
+
+
+def retrieve(documents, question, top_k=None):
+    return bm25_retriever(documents)(question, top_k)
 
 
 def check_retrieval(dataset, output, top_k):
+    rank = bm25_retriever(dataset["documents"])
     with output.open("w", encoding="utf-8") as stream:
         for question in dataset["questions"]:
-            retrieved = retrieve(dataset["documents"], question["question"], top_k)
+            retrieved = rank(question["question"], top_k)
             required = question["source_doc_ids"]
             row = {
                 "dataset_id": dataset["dataset_id"],

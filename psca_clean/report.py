@@ -4,7 +4,10 @@ import csv
 import json
 from pathlib import Path
 
-from pilot import DATASET, load_dataset
+if __package__:
+    from .pilot import DATASET, load_dataset
+else:
+    from pilot import DATASET, load_dataset
 
 
 def load_results(paths, questions, dataset_id):

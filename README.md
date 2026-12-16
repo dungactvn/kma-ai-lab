@@ -55,12 +55,26 @@ Mỗi lượt có thư mục riêng trong `data/psca-clean-runs/<mã-lượt>/`.
 | --- | --- | --- |
 | Mẫu kiểm tra BM25 | [PSCA-S4-du-lieu-mau.json](psca_clean/PSCA-S4-du-lieu-mau.json) | Có, 4 tài liệu và 5 câu |
 | MultiHop-RAG sạch | [psca-ds-v2.1.0-multihop-rag-clean.json](psca_clean/psca-ds-v2.1.0-multihop-rag-clean.json) | Có, 82 tài liệu và 25 câu |
-| HotpotQA, S1–S2 | `psca-ds-v2.2.0` | Chưa có gói đầy đủ |
-| MultiHop-RAG, S3-pilot và phân rã thành phần | `psca-multihop-rag-150-v1` | Chưa có gói đầy đủ |
+| HotpotQA, S1–S2 | `psca-ds-v2.2.0` | Dùng tệp bên ngoài kho |
+| MultiHop-RAG, S3-pilot và phân rã thành phần | `psca-multihop-rag-150-v1` | Dùng tệp bên ngoài kho |
 
-[psca_clean_config.json](psca_clean_config.json) ghi đường dẫn `pilot` tương đối với thư mục gốc và hai mã dữ liệu của Bảng 4 trong `paper_datasets`. Ứng dụng web chọn tệp theo lựa chọn trên giao diện và kiểm tra SHA-256 của nội dung JSON đã chuẩn hóa. Thay mã trong tệp cấu hình không thay đổi dữ liệu mà web sử dụng.
+[psca_clean_config.json](psca_clean_config.json) ghi đường dẫn `pilot` tương đối với thư mục gốc và hai mã dữ liệu của Bảng 4 trong `paper_datasets`. Ứng dụng kiểm tra SHA-256 trên JSON đã chuẩn hóa cho hai bộ mẫu và trên tệp gốc cho hai bộ v7. Thay mã trong tệp cấu hình không thay đổi dữ liệu mà web sử dụng.
 
 Giữ nguyên tên và phiên bản của bộ MultiHop-RAG sạch. Để tái lập thí nghiệm chính, cần có đúng gói dữ liệu của từng kịch bản và kiểm tra mã bộ dữ liệu, tập câu hỏi, mã băm cùng chỉ mục tương ứng. Hai lượt BM25 ở trên chỉ kiểm tra chức năng truy hồi cục bộ.
+
+## Chạy BM25 trên hai bộ v7 trong giao diện web
+
+Dùng Python 3.12. Đặt hai tệp gốc trong cùng một thư mục ngoài repo theo [danh sách tên tệp](psca_clean/README.md). Dừng máy chủ cũ bằng `Ctrl+C` và thay đường dẫn ví dụ dưới đây bằng thư mục dữ liệu của bạn.
+
+```powershell
+py -3.12 -X utf8 -B .\clean_web.py --port 8767 --v7-dir 'D:\DuLieu\PSCA-v7'
+```
+
+Mở [KMAI](http://127.0.0.1:8767), chọn **HotpotQA v7 · 50 câu sạch** hoặc **MultiHop-RAG v7 · 50 câu sạch**, rồi bấm **Chạy**. Mỗi lần chỉ đọc một tệp đã xác thực. Nếu không cung cấp `--v7-dir`, hai mẫu cũ vẫn chạy được và bạn vẫn có thể mở các báo cáo đã lưu.
+
+BM25 lấy tối đa 5 tài liệu mỗi câu. Với hai bản phát hành trong danh mục ngày 16/12/2026, số câu tìm đủ tài liệu tham chiếu lần lượt là 32/50 và 19/50. Lọc **Chỉ xem dòng thiếu nguồn** để kiểm tra 18 hoặc 31 câu còn lại. Chỉ số này đo mức độ tìm đủ tài liệu cho câu hỏi, chưa đánh giá độ chính xác câu trả lời hay PRR.
+
+Mỗi lượt lưu bản trích xuất sạch, kết quả từng câu và tệp `*-bao-cao.json` trong thư mục riêng dưới `data/psca-clean-runs/`. Nút **Tải JSON** lưu thêm một bản báo cáo qua trình duyệt. Các tệp dữ liệu gốc nằm ngoài kho mã nguồn.
 
 ## Các cấu hình khác
 

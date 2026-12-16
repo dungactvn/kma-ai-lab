@@ -232,9 +232,42 @@ def worker(run_id, plan):
         finish(state="error", message=f"{reason} Xem thư mục data/psca-clean-runs/{run_id}.")
 
 
-def start(data):
+V7_NAMES = {"hotpotqa-v7": "hotpotqa", "multihop-v7": "multihop_rag"}
+
+
+def v7_worker(run_id, plan):
+    from psca_clean import check_clean_v7 as v7
+    name, folder = plan
+    work = RUNS / run_id
     try:
-        plan = prepare(data)
+        release = v7.read_release(folder, name)
+        work.mkdir(parents=True, exist_ok=False)
+        view = v7.run_clean(name, v7.clean_split(release), work)
+    except FileNotFoundError:
+        finish(state="error", message=f"Không tìm thấy {v7.RELEASES[name][0]} trong thư mục v7.")
+    except ValueError as exc:
+        finish(state="error", message=str(exc))
+    except (OSError, KeyError, TypeError, RuntimeError):
+        finish(state="error", message="Không thể đọc bộ v7 hoặc ghi báo cáo cục bộ.")
+    else:
+        finish(state="done", message=f"Đã lưu data/psca-clean-runs/{run_id}/{name}-bao-cao.json",
+               report=view)
+
+
+def start(data, *, v7_dir=None):
+    try:
+        target = worker
+        if data.get("dataset") in V7_NAMES:
+            if v7_dir is None:
+                raise ValueError("Hãy khởi động lại clean_web.py với --v7-dir để dùng dữ liệu v7.")
+            if (set(data) != {"dataset", "mode", "model", "use_lcc"}
+                    or data["mode"] != "bm25" or data["model"] not in MODELS
+                    or data["use_lcc"] is not False):
+                raise ValueError("Bộ v7 chỉ hỗ trợ BM25 trên 50 câu sạch.")
+            target = v7_worker
+            plan = (V7_NAMES[data["dataset"]], v7_dir)
+        else:
+            plan = prepare(data)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return 400, {"error": str(exc)}
     with LOCK:
@@ -243,7 +276,7 @@ def start(data):
         run_id = uuid4().hex
         CURRENT.clear()
         CURRENT.update(state="running", id=run_id, message="Đang chạy trên máy chủ KMAI…")
-        Thread(target=worker, args=(run_id, plan), daemon=True).start()
+        Thread(target=target, args=(run_id, plan), daemon=True).start()
     return 202, {"id": run_id}
 
 

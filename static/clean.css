@@ -1,0 +1,36 @@
+.wrap { width:min(1060px, 92%); margin:auto; }
+.bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+header { background:#55192b; color:white; padding:16px 0; }
+header strong { font-size:17px; letter-spacing:.07em; }
+header span { color:#ebc38f; margin:0 9px; }
+header a { color:white; text-underline-offset:4px; }
+main.wrap { padding:32px 0 56px; }
+main .card { margin-top:20px; padding:clamp(14px,3vw,24px); }
+main p { margin-top:8px; overflow-wrap:anywhere; }
+main p:empty { display:none; }
+#run { display:flex; align-items:end; gap:14px; flex-wrap:wrap; margin:16px 0; }
+#run label { flex:1 1 180px; font-size:13px; font-weight:600; min-width:0; }
+#run label:first-child { flex-grow:2; flex-basis:260px; }
+select { display:block; width:100%; padding:9px; height:42px; border:1px solid #b8c2cd;
+         border-radius:8px; background:white; color:var(--ink); margin-top:5px; font-weight:400; }
+#run button { height:42px; min-width:120px; }
+#run-status, #report-status, #method { font-size:13px; color:var(--muted); }
+#run-status.error, #report-status.error { color:#982839; }
+#report { overflow-wrap:anywhere; }
+#report .scroll { overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:10px; }
+#report th { border:none; }
+#report td { font-size:14px; font-variant-numeric:tabular-nums; }
+#report .filter { display:flex; align-items:center; gap:6px; margin:14px 0; cursor:pointer; }
+#report details { border-top:1px solid var(--line); padding:11px 0; }
+#report summary { cursor:pointer; font-weight:600; }
+#report details p { margin:6px 0 0 17px; }
+#report .miss { color:#934009; }
+#report .hit { color:#14674d; }
+@media(max-width:600px) {
+  #run label, #run button { flex-basis:100%; }
+  #report table, #report tbody, #report tr { display:block; }
+  #report thead { display:none; }
+  #report td { display:flex; justify-content:space-between; gap:10px; white-space:normal; text-align:right; }
+  #report td::before { content:attr(data-label); text-align:left; color:var(--muted); }
+  #report tr + tr { border-top:3px solid var(--line); }
+}

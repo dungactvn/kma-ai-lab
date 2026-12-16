@@ -12,6 +12,7 @@ import psca_clean_web
 STATIC = Path(__file__).resolve().parent / "static"
 ASSETS = {
     "/": ("clean.html", "text/html; charset=utf-8"),
+    "/static/clean.css": ("clean.css", "text/css; charset=utf-8"),
     "/static/clean.js": ("clean.js", "text/javascript; charset=utf-8"),
     "/settings/keys": ("keys.html", "text/html; charset=utf-8"),
     "/static/keys.js": ("keys.js", "text/javascript; charset=utf-8"),
@@ -88,19 +89,23 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_payload(400, {"error": str(exc)})
         if payload.get("mode") not in ("bm25", "hybrid", "local"):
             return self.send_payload(400, {"error": "Cấu hình truy hồi không hợp lệ."})
-        return self.send_payload(*psca_clean_web.start(payload))
+        return self.send_payload(*psca_clean_web.start(payload, v7_dir=getattr(self.server, "v7_dir", None)))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8767)
+    parser.add_argument("--v7-dir", type=Path, help="Thư mục chứa hai tệp dữ liệu gốc v7")
     args = parser.parse_args()
+    if args.v7_dir is not None and not args.v7_dir.is_dir():
+        parser.error("Không tìm thấy thư mục dữ liệu v7.")
     if not 1 <= args.port <= 65535:
         parser.error("Cổng phải nằm từ 1 đến 65535.")
     try:
         server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     except OSError as exc:
         parser.exit(1, f"Không mở được máy chủ cục bộ: {exc}\n")
+    server.v7_dir = args.v7_dir
     with server:
         print(f"KMAI · Thực nghiệm sạch: http://127.0.0.1:{args.port}", flush=True)
         try:

@@ -5,8 +5,11 @@ import json
 from pathlib import Path
 import tempfile
 
-import pilot
-import report
+if __package__:
+    from . import pilot, report
+else:
+    import pilot
+    import report
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASES = {
@@ -71,6 +74,21 @@ def measure(dataset, output):
     return report.build_view_report(dataset, questions, results, {}, stats, "measured")
 
 
+def run_clean(name, dataset, run):
+    path = run / f"{name}-clean.json"
+    save(path, dataset)
+    validated = pilot.load_dataset(path)
+    view = measure(validated, run / f"{name}-ket-qua.jsonl")
+    view["run_config"] = {
+        "dataset_version": RELEASES[name][1], "split": "Q_clean",
+        "release_file_sha256": RELEASES[name][3], "top_k": TOP_K,
+        "documents": len(validated["documents"]),
+        "clean_file_sha256": sha256(path.read_bytes()).hexdigest(),
+    }
+    save(run / f"{name}-bao-cao.json", view)
+    return view
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, help="Thư mục chứa hai JSON gốc")
@@ -82,18 +100,8 @@ def main():
         run = Path(tempfile.mkdtemp(dir=base, prefix="v7-"))
         print(f"Thư mục kết quả: {run}", flush=True)
         for name, dataset in datasets.items():
-            path = run / f"{name}-clean.json"
-            save(path, dataset)
-            validated = pilot.load_dataset(path)
             print(f"{name}: chạy BM25 top-{TOP_K} trên 50 câu sạch...", flush=True)
-            view = measure(validated, run / f"{name}-ket-qua.jsonl")
-            view["run_config"] = {
-                "dataset_version": RELEASES[name][1], "split": "Q_clean",
-                "release_file_sha256": RELEASES[name][3], "top_k": TOP_K,
-                "documents": len(validated["documents"]),
-                "clean_file_sha256": sha256(path.read_bytes()).hexdigest(),
-            }
-            save(run / f"{name}-bao-cao.json", view)
+            view = run_clean(name, dataset, run)
             s = view["summary"]["flat_bm25_retrieval"]
             print(f"{name}: {s['recorded_rows']} dòng, {s['errors']} lỗi, "
                   f"{s['source_hits']}/{s['source_checked']} câu tìm đủ tài liệu.", flush=True)
