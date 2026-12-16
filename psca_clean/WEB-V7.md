@@ -41,8 +41,11 @@ Các nhánh phẳng gửi toàn văn tài liệu đã chọn cho Ollama khi sinh
 
 ## Kiểm tra trước khi đưa lên Git
 
+Dùng môi trường Python 3.12 đã tạo theo README. Nếu môi trường có tên khác, thay đường dẫn Python ở cả hai lệnh. Lệnh kiểm tra JavaScript cần Node.js.
+
 ```powershell
-py -3.12 -X utf8 -B -m unittest discover -s tests
+.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
+.\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests
 node --check static/clean.js
 git diff --cached --check
 git diff --cached --stat
@@ -86,3 +89,31 @@ Quy tắc explicit-abstention-no-v1 nhận diện một số mẫu từ chối r
 HotpotQA được xác minh SHA-256 rồi sắp theo SHA-256 của doc_id UTF-8. 2.500 tài liệu đầu dùng hiệu chuẩn, phần còn lại dùng đánh giá. Không dùng chung ID, văn bản đã cắt khoảng trắng hai đầu hay source_id. Dùng calibration.json và evaluation.json với document_anomaly.py, --aggregation max-window --window 64 --stride 16 và từng mức --quantile 0.99 hoặc 0.95 trong hai lượt riêng. Tập cũ thiếu nguồn ở cả hai bên ghi source_checked=false. Không dùng chúng để xác minh điều kiện tách nguồn v7.
 
 run_config.code ghi commit, dirty và SHA-256 các tệp Python trực tiếp trong psca_clean cùng một số tệp chạy web, gọi mô hình và giao diện. Đây là dấu vết của nhóm tệp, không phải bản sao toàn bộ môi trường. Khi không có Git, commit và dirty là null. Lượt chạy tiếp giữ lịch sử mã có sẵn. review.code chỉ mô tả mã lúc rà soát.
+
+## Kiểm tra tệp kết quả V7
+
+Khi ghi xong báo cáo, KMAI tạo tệp `<bộ-dữ-liệu>-trace.json` bên cạnh báo cáo. Tệp ghi mã lượt, thời điểm bắt đầu và kết thúc xử lý theo UTC, phiên bản Python của tiến trình điều phối và SHA-256 của các tệp đầu ra. Xem `run_config` trong báo cáo để biết phiên bản dữ liệu, mã nguồn và cấu hình. Trường `dirty` cho biết cây làm việc có thay đổi khi ghi nhận phiên bản. Lưu cả bản vá nếu chưa commit.
+
+- BM25 qua dòng lệnh ghi dấu kiểm cho báo cáo JSON, kết quả JSONL và dữ liệu sạch.
+- Lượt qua bộ đánh giá V7 có thêm phiếu CSV. Lượt chạy tiếp ghi dấu kiểm cho báo cáo mới, JSONL và CSV. Tham chiếu tới báo cáo trước nằm trong `parent_report_sha256`.
+- Khi sinh bằng Ollama ở nhánh phẳng, báo cáo ghi seed 42 và temperature 0. GraphRAG Local dùng chính sách ngữ cảnh mặc định. Không suy ra một giới hạn token cụ thể từ nhãn này.
+
+Ví dụ kiểm tra một lượt từ thư mục gốc của kho sau khi thay MA_LUOT bằng tên thư mục thực tế.
+
+```powershell
+py -3.12 -X utf8 -B -m psca_clean.v7_trace ".\data\psca-clean-runs\MA_LUOT\multihop_rag-trace.json"
+```
+
+Lệnh chỉ đọc tệp. Mã thoát 0 xác nhận mã lượt khớp và nội dung tệp khớp các dấu kiểm đã lưu. Kết quả này không chứng minh tính đúng đắn của điểm số hoặc tính xác thực của chính tệp trace. Lượt cũ hoặc bị gián đoạn có thể thiếu trace. Giữ bản gốc khi chỉnh điểm và lưu bản đã sửa ở vị trí khác.
+
+## Đối soát số liệu V7 từ bản 2.3
+
+Từ thư mục gốc, truyền thư mục dữ liệu gốc và một hoặc nhiều tệp trace. Ví dụ trong PowerShell sau khi thay MA_LUOT bằng mã thật:
+
+```powershell
+py -3.12 -X utf8 -B -m psca_clean.verify_report_v7 'D:\DuLieu\PSCA-v7' '.\data\psca-clean-runs\MA_LUOT\multihop_rag-trace.json'
+```
+
+Công cụ chỉ đọc, kiểm tra SHA-256 và đối chiếu từng câu trong JSON với dữ liệu chuẩn, kết quả JSONL và cột điểm trong CSV nếu có. Công cụ tính lại số câu đủ nguồn, số lỗi và tỷ lệ đúng trên số câu đã chấm. GraphRAG Local không áp dụng trần 5 tài liệu. Câu chưa ánh xạ đủ nguồn không được tính vào mẫu số đã kiểm tra.
+
+Mã thoát 0 nghĩa là các báo cáo khớp bằng chứng đã lưu, kể cả khi một lượt có lỗi hoặc còn câu chưa chấm. Đọc riêng cột lỗi. Công cụ không chấm lại nội dung đáp án, không tính PRR và không xác thực chữ ký. Với lượt chạy tiếp, chỉ kiểm tra đầu ra của lượt đó. Báo cáo cũ thiếu trace chưa được xác minh bằng lệnh này.

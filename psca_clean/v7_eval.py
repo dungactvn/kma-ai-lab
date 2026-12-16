@@ -7,7 +7,7 @@ import sqlite3
 from urllib.request import urlopen
 from urllib.error import URLError
 
-from . import check_clean_v7 as v7, pilot, report
+from . import check_clean_v7 as v7, pilot, report, v7_trace
 from .attribution_audit import binary_judge
 from .v7_audit import RULE, revision, decision
 from .v7_cloud import Cloud, CloudStop, PROVIDERS
@@ -138,6 +138,7 @@ def flat(dataset, mode, chat, digests, work, raw, progress, cloud=None):
 
 
 def evaluate(name, dataset, work, mode, chat, judge, progress, graph):
+    started = v7_trace.now()
     path = work / f"{name}-clean.json"
     v7.save(path, dataset)
     data = pilot.load_dataset(path)
@@ -161,8 +162,13 @@ def evaluate(name, dataset, work, mode, chat, judge, progress, graph):
                embedding_model=EMBED if mode != "bm25" else None,
                top_k=None if mode == "local" else v7.TOP_K)
     if mode == "local":
+        cfg["context_policy"] = "graphrag_local_default"
         cfg["graph_index"] = graph(path, raw, digests)
     else:
+        if chat_provider == "ollama":
+            cfg.update(generation_seed=42, generation_temperature=0)
+        if chat:
+            cfg["context_policy"] = "retrieved_documents"
         if mode != "bm25":
             cfg.update(embedding_window_chars=WINDOW, pooling="mean_normalized", similarity="cosine")
         if mode == "hybrid":
@@ -206,4 +212,5 @@ def evaluate(name, dataset, work, mode, chat, judge, progress, graph):
             item["error"] = rows[key]["error"] if mode != "local" else "Xem JSONL trong thư mục lượt chạy."
     report.save_review(work / "phieu-cham.csv", rows, questions, grades)
     v7.save(work / f"{name}-bao-cao.json", view)
+    v7_trace.record(work, name, "evaluate", started)
     return view

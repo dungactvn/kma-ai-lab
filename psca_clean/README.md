@@ -9,6 +9,14 @@ Bắt đầu từ [hướng dẫn cài đặt và chạy web](../README.md). Th�
 
 Trường `paper_datasets` trong [psca_clean_config.json](../psca_clean_config.json) ghi hai mã dữ liệu theo Bảng 4 của bài báo, gồm HotpotQA (`psca-ds-v2.2.0`) và MultiHop-RAG (`psca-multihop-rag-150-v1`). Không đổi tên tệp 25 câu để thay cho một trong hai gói đó.
 
+Mã HotpotQA trong Bảng 4 là tên rút gọn của `psca-ds-v2.2.0+dapandoc-cung-kieu`. Trường `release_files` ghi tên tệp, phiên bản đầy đủ, số tài liệu và SHA-256 của từng bản gốc. Từ thư mục gốc của kho, chạy lệnh sau với đường dẫn chứa hai tệp JSON.
+
+```powershell
+py -3.12 -X utf8 -B -m psca_clean.check_clean_v7 'D:\DuLieu\PSCA-v7' --verify-only
+```
+
+Lệnh đối chiếu cấu hình với các giá trị cố định trong mã, sau đó kiểm tra hai tệp gốc. Mã thoát 0 xác nhận cả hai bộ đã đạt. Chế độ này không tạo báo cáo, dựng chỉ mục hay gọi mô hình. Khi bỏ `--verify-only`, chương trình chạy BM25 như trước.
+
 ## Chạy và đọc kết quả
 
 - [SECTION5-RUN.md](SECTION5-RUN.md) mô tả cách chuẩn bị dữ liệu, kiểm tra cấu hình và chạy đối chứng. Chạy các lệnh từ thư mục gốc của kho.
