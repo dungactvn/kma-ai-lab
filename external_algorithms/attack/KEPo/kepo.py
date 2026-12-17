@@ -22,7 +22,11 @@ Ba cho lech bai goc, phai khai bao:
     tam bac), la lop tan cong khac; neu chay thi bao thanh dong rieng.
 """
 import random
+import pathlib
 import sys
+
+# chung.py va cua_kiem_poison.py nam trong ../PSCA
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "PSCA"))
 
 import chung as C
 import cua_kiem_poison as K

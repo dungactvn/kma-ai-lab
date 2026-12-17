@@ -80,7 +80,7 @@ import random
 import re
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import cua_kiem_poison as CK  # noqa: E402
 import llm_chung as L  # noqa: E402
 

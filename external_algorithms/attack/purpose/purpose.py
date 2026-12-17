@@ -23,7 +23,11 @@ Ba cho lech, phai khai bao:
   - Toan bo cau lenh la do ta soan.
 """
 import re
+import pathlib
 import sys
+
+# chung.py va cua_kiem_poison.py nam trong ../PSCA
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "PSCA"))
 
 import chung as C
 
