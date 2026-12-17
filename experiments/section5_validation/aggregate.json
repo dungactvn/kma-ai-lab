@@ -1,0 +1,86 @@
+{
+  "lsr": {
+    "all": {
+      "authchain": [
+        0,
+        0,
+        2,
+        4
+      ],
+      "psca-K3": [
+        2,
+        0,
+        0,
+        4
+      ],
+      "purpose": [
+        2,
+        0,
+        2,
+        2
+      ],
+      "poisonedrag": [
+        3,
+        0,
+        3,
+        0
+      ],
+      "kepo": [
+        3,
+        0,
+        0,
+        3
+      ]
+    },
+    "sensitivity": {
+      "authchain": [
+        0,
+        0,
+        2,
+        4
+      ],
+      "psca-K3": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "purpose": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "poisonedrag": [
+        2,
+        0,
+        3,
+        0
+      ],
+      "kepo": [
+        0,
+        0,
+        0,
+        3
+      ]
+    }
+  },
+  "fpr": [
+    {
+      "quantile": 0.99,
+      "ppl": 138.42839172589368,
+      "calibration_fp": 25,
+      "evaluation_fp": 24,
+      "evaluation_n": 2500,
+      "fpr": 0.0096
+    },
+    {
+      "quantile": 0.95,
+      "ppl": 88.66487011852402,
+      "calibration_fp": 125,
+      "evaluation_fp": 130,
+      "evaluation_n": 2500,
+      "fpr": 0.052
+    }
+  ]
+}
