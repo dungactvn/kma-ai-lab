@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import Mock
 
 from advanced_scan import graph_slice, inspect_project
-from code_scanner import scan_code_snippet
+from kmai_scanner.code_scanner import scan_code_snippet
 from lab_database import LEGACY_FILES, LabDatabase
 from lab_engine import RunStore
 from model_providers import ModelProviders

@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from advanced_scan import evaluate_scanner, inspect_project, scan_upload
-from js_project_graph import js_graph
+from kmai_scanner.js_project_graph import js_graph
 from research_engine import CASES, agreement, calibrate_judges, compare_regression, trial
 from supply_chain import inspect_model, inventory
 from targets import ConfiguredChatbot, TargetError

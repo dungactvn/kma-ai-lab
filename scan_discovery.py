@@ -4,9 +4,9 @@ import re
 from pathlib import PurePosixPath
 from urllib.parse import quote
 
-from code_scanner import mask_line
+from kmai_scanner.code_scanner import mask_line
 from job_control import checkpoint
-from js_project_graph import JS_SUFFIXES
+from kmai_scanner.js_project_graph import JS_SUFFIXES
 from targets import TargetError
 from sink_repro import SINK_KINDS
 

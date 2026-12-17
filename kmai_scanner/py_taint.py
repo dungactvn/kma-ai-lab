@@ -2,11 +2,11 @@
 import ast
 import hashlib
 
-from agent_sinks import file_arguments, tool_selector, url_argument
-from code_scanner import dotted, is_llm_call, is_retrieval_call
+from .agent_sinks import file_arguments, tool_selector, url_argument
+from .code_scanner import dotted, is_llm_call, is_retrieval_call
 from job_control import checkpoint
-from url_guards import guarded_argument
-from project_graph import body_nodes, load_functions, qualified, resolve_call
+from .url_guards import guarded_argument
+from .project_graph import body_nodes, load_functions, qualified, resolve_call
 
 MAX_SUMMARY_PASSES = 20
 EXEC = {"exec", "eval", "builtins.exec", "builtins.eval", "os.system", "os.popen"}

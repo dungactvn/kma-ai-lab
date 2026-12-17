@@ -11,8 +11,8 @@ from zipfile import ZipFile
 
 from advanced_scan import inspect_project
 from backup_data import export_data
-from code_scanner import scan_code_snippet
-from query_syntax import parser_status
+from kmai_scanner.code_scanner import scan_code_snippet
+from kmai_scanner.query_syntax import parser_status
 from targets import ConfiguredChatbot
 import test_web_server
 

@@ -8,10 +8,10 @@ from datetime import datetime, timezone
 from pathlib import PurePosixPath
 
 from advanced_scan import agent_review
-from code_scanner import llm_second_opinion, scan_code_snippet
-from project_graph import python_project_graph
-from query_syntax import parser_status
-from scanner_findings import annotate_source_context, remove_agent_sink_duplicates, remove_unknown_execution_duplicates
+from kmai_scanner.code_scanner import llm_second_opinion, scan_code_snippet
+from kmai_scanner.project_graph import python_project_graph
+from kmai_scanner.query_syntax import parser_status
+from kmai_scanner.scanner_findings import annotate_source_context, remove_agent_sink_duplicates, remove_unknown_execution_duplicates
 
 MAX_ZIP = 262144
 MAX_FILES = 12

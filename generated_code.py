@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 
 from advanced_scan import imports_from_python
-from code_scanner import scan_code_snippet
+from kmai_scanner.code_scanner import scan_code_snippet
 from supply_chain import inventory
 from job_control import checkpoint
 from sandbox_smoke import run_file
