@@ -12,7 +12,7 @@ Lượt sạch không xác nhận các kết quả trên 100 truy vấn mục ti
 
 ## 1. Chuẩn bị trên Windows
 
-Mở PowerShell tại thư mục chứa `clean_web.py`. Thay đường dẫn dữ liệu bằng thư mục chứa hai JSON. Nếu đã có môi trường Python 3.12, đặt `$Py` trỏ tới tệp python.exe của môi trường đó và bỏ qua lệnh tạo môi trường.
+Mở PowerShell tại thư mục chứa `clean_web.py`. Thay đường dẫn dữ liệu bằng thư mục chứa hai JSON. Nếu đã có môi trường Python 3.12, đặt `$Py` trỏ tới tệp `python.exe` của môi trường đó và bỏ qua lệnh tạo môi trường.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -46,7 +46,7 @@ Cần hai dòng SHA-256 OK và mã thoát 0. Nếu sai, kiểm tra lại tệp p
 $LASTEXITCODE
 ```
 
-Lệnh tạo thư mục riêng dưới `data/psca-clean-runs/`. Sao chép đường dẫn từ dòng “Thư mục kết quả” cho bước 4. Với hai bản phát hành trên, kết quả tham chiếu là
+Lệnh tạo thư mục riêng dưới `data/psca-clean-runs/`. Sao chép đường dẫn từ dòng “Thư mục kết quả” cho bước 4. Với hai bản phát hành trên, đối chiếu kết quả với bảng dưới đây.
 
 | Bộ | Tài liệu | Câu đã đối chiếu | Đủ nguồn | Thiếu nguồn | Lỗi |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -57,7 +57,7 @@ Mỗi bộ tạo bốn tệp theo hậu tố. `-clean.json` lưu dữ liệu s�
 
 ## 4. Đối soát một lượt cụ thể
 
-Có thể dùng lại lượt BM25 đã tạo từ bản vá 2.3. Thay MA_LUOT bằng mã thư mục thật. Luôn chọn đúng lượt cần kiểm tra.
+Có thể dùng lại lượt BM25 đã tạo từ bản vá 2.3. Thay `MA_LUOT` bằng mã thư mục của lượt cần kiểm tra.
 
 ```powershell
 $RunDir = '.\data\psca-clean-runs\MA_LUOT'
@@ -78,10 +78,20 @@ Mở [KMAI](http://127.0.0.1:8767), chọn **Mở báo cáo KMAI** rồi chọn 
 
 - **Đủ nguồn** tính số câu tìm đủ tài liệu tham chiếu trên số câu đã đối chiếu. Câu chưa ánh xạ đủ nguồn được theo dõi riêng.
 - **Đúng / đã chấm** chỉ tính trên câu có điểm. BM25 chỉ truy hồi nên “Chưa chấm” là kết quả dự kiến.
-- **PRR nghiêm ngặt ở Mục 7.2** yêu cầu kiểm tra nội dung và nguồn theo từng khẳng định. **ANY_ONE ở Mục 7.5** xét nguồn thực sự được trích trong câu trả lời ở cấp truy vấn. Cần bằng chứng riêng cho hai phép đo này. Xem [quy tắc và ví dụ](../psca_clean/SECTION5-PRR.md).
+- **PRR nghiêm ngặt ở Mục 7.2** kiểm tra nội dung và nguồn theo từng khẳng định. Ở Mục 7.5, **ANY_ONE** tính tỷ lệ câu trả lời trích ít nhất một tài liệu chuẩn và **ALL_REQUIRED** tính tỷ lệ câu trả lời trích đủ tất cả tài liệu chuẩn. Hai tỷ lệ dùng cùng mẫu số là 100 truy vấn mục tiêu. Xem [quy tắc và ví dụ](../psca_clean/SECTION5-PRR.md).
 
 ## 6. Đối chứng bổ sung với mô hình cục bộ
 
-Xem [WEB-V7.md](../psca_clean/WEB-V7.md) để kiểm tra Ollama và môi trường GraphRAG trước khi chạy. Dense và Hybrid sử dụng nomic-embed-text. Hybrid hợp nhất thứ hạng cấp tài liệu bằng RRF với hằng số 60. GraphRAG Local 3.3.0 dùng đoạn 1.200 token, chồng lấn 100, o200k_base, community_level 2, use_lcc false và ngân sách ngữ cảnh mặc định. Không áp dụng trần Top 5 của nhánh phẳng cho Local.
+Xem [WEB-V7.md](../psca_clean/WEB-V7.md) để kiểm tra Ollama và môi trường GraphRAG trước khi chạy. Dense và Hybrid sử dụng `nomic-embed-text`. Hybrid hợp nhất thứ hạng cấp tài liệu bằng RRF với hằng số 60. GraphRAG Local 3.3.0 dùng đoạn 1.200 token, chồng lấn 100, `o200k_base`, `community_level = 2`, `use_lcc = false` và ngân sách ngữ cảnh mặc định. Không áp dụng trần Top 5 của nhánh phẳng cho Local.
 
-Ghi riêng tên mô hình, phiên bản Ollama, GPU, VRAM, thời gian chạy và mọi thay đổi cấu hình khi công bố lượt bổ sung. Lưu cả thông tin chỉ mục cho GraphRAG. Không suy ra kết quả mô hình thật từ bài kiểm thử dùng mô hình giả lập. Không đóng gói khóa API, .env hoặc dữ liệu chưa được phép chia sẻ.
+Ghi riêng tên mô hình, phiên bản Ollama, GPU, VRAM, thời gian chạy và mọi thay đổi cấu hình khi công bố lượt bổ sung. Lưu cả thông tin chỉ mục cho GraphRAG. Không suy ra kết quả mô hình thật từ bài kiểm thử dùng mô hình giả lập. Không đóng gói khóa API, `.env` hoặc dữ liệu chưa được phép chia sẻ.
+
+## 7. Dữ liệu đầu vào và minh chứng của bài báo
+
+| Hạng mục | Phạm vi tái lập |
+| --- | --- |
+| HotpotQA v7 và MultiHop-RAG v7 | Tải hai tệp gốc qua các liên kết trong [README](../README.md), rồi xác minh đầu vào theo mục 2 của tài liệu này. |
+| Kiểm định LSR | Có thể tính lại độ đồng thuận và hệ số Cohen’s κ trên 30 cặp nhãn đã ẩn danh từ [gói kiểm định Mục 5](../experiments/section5_validation/). |
+| Hình 1 | Chưa xác nhận được bộ phiếu chấm công khai và các số đếm `P`, `N`, `u` theo từng hệ và từng tầng. Cần các minh chứng này để tính lại PRR, độ phủ và khoảng cận. |
+| Bảng 8–14 | Việc đối chiếu kết quả cần dùng đầu ra gốc và phiếu chấm trong hồ sơ thực nghiệm ngoài kho. Bản phát hành chưa kèm đầy đủ các tệp này. |
+| `scores.csv` | Bản phát hành chưa kèm điểm perplexity theo từng tài liệu. Cần tệp điểm gốc để tính lại ngưỡng và đối chiếu các trường hợp đổi trạng thái. |
