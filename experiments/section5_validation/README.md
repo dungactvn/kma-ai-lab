@@ -1,6 +1,6 @@
 # Mục 5 · Kiểm tra bổ sung trên HotpotQA v7
 
-Chạy `python -B summary.py` trong thư mục này để tính lại tỷ lệ từ aggregate.json bằng thư viện chuẩn. Gói công khai chỉ chứa số tổng hợp. Việc đối chiếu từng nhãn và tính lại ngưỡng cần hồ sơ nội bộ.
+Chạy `python -B experiments/section5_validation/summary.py` từ thư mục gốc. Script tính lại độ đồng thuận và Cohen’s κ từ [30 cặp nhãn LSR đã ẩn danh](lsr_items_anonymized.csv), đối chiếu bảng đếm theo từng phương pháp với [aggregate.json](aggregate.json), rồi báo cáo FPR từ các số đếm đã công bố. Việc chấm lại câu trả lời hoặc tính lại ngưỡng perplexity từ điểm từng tài liệu cần hồ sơ gốc.
 
 ## Báo động giả
 
@@ -26,4 +26,4 @@ Dòng thứ hai chỉ giữ các ca được AI rà soát xác định là khẳ
 
 ## Phạm vi kiểm thử mã nguồn
 
-Bản lưu Git tại 4752dda2bfe319ba54053aee43c05741199f76c6 đã qua 74 kiểm thử bằng Python 3.12 với mẫu tên tệp *section5*.py và kiểm tra cú pháp static/clean.js bằng Node. Kết quả này không xác nhận đã tái chạy toàn bộ thực nghiệm của bài báo.
+[Workflow CI](../../.github/workflows/section5-ci.yml) chạy kiểm thử ngoại tuyến Mục 5, toàn bộ bộ kiểm thử Python và kiểm tra cú pháp `static/clean.js`. Xem [hướng dẫn kiểm thử](../../README.md#kiểm-thử) để chạy tại máy cá nhân.
