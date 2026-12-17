@@ -8,7 +8,7 @@ KMAI cho phép chạy truy hồi trên dữ liệu sạch, đối chiếu nguồ
 
 Để trích dẫn mã nguồn và công cụ kiểm định Mục 5, xem [CITATION.cff](CITATION.cff) và phiên bản [v7.1.0](https://github.com/dungactvn/kma-ai-lab/tree/v7.1.0). Bản kiểm tra trước đó được lưu tại [v7-audit](https://github.com/dungactvn/kma-ai-lab/tree/v7-audit).
 
-Hai bộ v7 trên web sử dụng 50 truy vấn sạch mỗi bộ. Chỉ số **Đủ nguồn** cho biết có bao nhiêu truy vấn tìm được toàn bộ tài liệu tham chiếu. PRR nghiêm ngặt tại Mục 7.2 được chấm trên từng khẳng định. ANY_ONE tại Mục 7.5 kiểm tra nguồn trích trong câu trả lời trên 100 truy vấn mục tiêu. Báo cáo riêng các lượt đối chứng sạch với Mistral và Qwen. Xem [quy tắc đánh giá nguồn](psca_clean/SECTION5-PRR.md).
+Hai bộ v7 trên web sử dụng 50 truy vấn sạch mỗi bộ. Chỉ số **Đủ nguồn** cho biết có bao nhiêu truy vấn tìm được toàn bộ tài liệu tham chiếu. PRR nghiêm ngặt tại Mục 7.2 được chấm trên từng khẳng định. ANY_ONE tại Mục 7.5 kiểm tra nguồn trích trong câu trả lời trên 100 truy vấn mục tiêu. KMAI hỗ trợ chạy đối chứng sạch với Mistral 7B và Qwen2.5 7B qua Ollama. Các lượt này phục vụ kiểm tra quy trình và không được dùng để tính kết quả chính ở Mục 7. Xem [quy tắc đánh giá nguồn](psca_clean/SECTION5-PRR.md).
 
 ## Cài đặt và chạy
 
