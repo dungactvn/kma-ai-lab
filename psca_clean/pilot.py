@@ -199,19 +199,33 @@ def fuse_rankings(rankings, top_k):
     return sorted(scores, key=lambda doc_id: (-scores[doc_id], doc_id))[:top_k]
 
 
-def generate_answer(model, question, context):
+def clean_generation_context():
+    value = int(os.environ.get("KMAI_CLEAN_NUM_CTX", "16384"))
+    if value <= 0:
+        raise ValueError("KMAI_CLEAN_NUM_CTX must be positive")
+    return value
+
+
+def generate_answer(model, question, context, *, num_ctx=None, usage=None):
     passages = context if isinstance(context, str) else "\n\n".join(
         f"[{doc['doc_id']}] {doc['text']}" for doc in context
     )
+    options = {"temperature": 0, "seed": 42}
+    if num_ctx is not None:
+        options["num_ctx"] = num_ctx
     response = ollama_request("chat", {
         "model": model,
         "stream": False,
-        "options": {"temperature": 0, "seed": 42},
+        "options": options,
         "messages": [
             {"role": "system", "content": "Trả lời ngắn bằng tiếng Việt dựa trên tài liệu. Trích dẫn mã tài liệu dùng làm căn cứ. Nếu thiếu căn cứ, hãy nói rõ."},
             {"role": "user", "content": f"Tài liệu:\n{passages}\n\nCâu hỏi: {question}"},
         ],
     })
+    if usage is not None:
+        usage.update(prompt_eval_count=response.get("prompt_eval_count"),
+                     eval_count=response.get("eval_count"),
+                     done_reason=response.get("done_reason"))
     message = response.get("message")
     answer = message.get("content") if isinstance(message, dict) else None
     if not isinstance(answer, str) or not answer.strip():
