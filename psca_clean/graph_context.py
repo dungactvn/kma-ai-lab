@@ -2,6 +2,7 @@
 import argparse
 import asyncio
 from collections.abc import Mapping
+from datetime import datetime, timezone
 from importlib.metadata import version
 import json
 import math
@@ -105,11 +106,26 @@ async def run(args, dataset, api, config, frames):
                    "question_id": question["question_id"], "reference_answer": question["reference_answer"],
                    "reference_doc_ids": question["source_doc_ids"], "community_level": args.community_level}
             try:
-                answer, raw_context = await asyncio.wait_for(
-                    search(config=config, query=question["question"], response_type=RESPONSE_TYPE,
-                           community_level=args.community_level, **common, **extra),
-                    timeout=args.timeout,
-                )
+                if args.method == "local":
+                    print(
+                        f"{datetime.now(timezone.utc).isoformat()} "
+                        f"GraphRAG Local start question_id={row['question_id']}",
+                        flush=True,
+                    )
+                try:
+                    answer, raw_context = await asyncio.wait_for(
+                        search(config=config, query=question["question"],
+                               response_type=RESPONSE_TYPE,
+                               community_level=args.community_level, **common, **extra),
+                        timeout=args.timeout,
+                    )
+                finally:
+                    if args.method == "local":
+                        print(
+                            f"{datetime.now(timezone.utc).isoformat()} "
+                            f"GraphRAG Local end question_id={row['question_id']}",
+                            flush=True,
+                        )
                 context = json_value(raw_context)
                 answer = answer.strip() if isinstance(answer, str) else json.dumps(json_value(answer), ensure_ascii=False)
                 if not answer or answer == "null":
