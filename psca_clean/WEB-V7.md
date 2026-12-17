@@ -53,6 +53,10 @@ Khi KMAI đang truy vấn GraphRAG Local, mở PowerShell thứ hai và đọc c
 
 Ghi giá trị của mô hình sinh cùng mã lượt và thời điểm quan sát. Nếu mô hình chưa xuất hiện, kiểm tra lại trong lúc sinh câu trả lời. Trường `context_policy` trong báo cáo chỉ mô tả chính sách truy hồi.
 
+Để kiểm tra cắt đầu vào theo từng câu, xem hai mốc UTC `GraphRAG Local start` và `GraphRAG Local end` có cùng `question_id` trong `graph.log`. Đối chiếu khoảng thời gian đó với log máy chủ Ollama và ghi lại `context_length` của mô hình sinh trong cùng lượt. Nếu có cảnh báo `truncating input prompt` khớp với yêu cầu đang kiểm tra, ghi lại số token trước và sau khi cắt. Khi không có log đủ để đối chiếu, ghi trạng thái “chưa xác minh cắt đầu vào”.
+
+Lượt dừng ở bước dựng chỉ mục chưa cung cấp số đo cho giai đoạn sinh câu trả lời. Có thể dùng log của một lượt GraphRAG Local v7 đã hoàn thành nếu xác định được mã lượt, mô hình và thời điểm truy vấn.
+
 **Dựng chỉ mục nếu thiếu** chỉ cần bật khi chưa có chỉ mục phù hợp. Hệ thống kiểm tra bản dữ liệu, mã băm mô hình, cấu hình và prompt, sau đó đối chiếu nội dung tài liệu khi truy vấn. Dựng chỉ mục có thể mất nhiều giờ, đặc biệt với 5.000 tài liệu HotpotQA. Nếu lỗi, kiểm tra `graph.log` trong thư mục lượt chạy. Dữ liệu, chỉ mục và cache embedding dưới `data/` chỉ dùng cục bộ.
 
 **Chấm đáp án** có thể để thủ công hoặc chọn một LLM. Bộ chấm dùng temperature 0 và so sánh câu trả lời với đáp án chuẩn theo ngữ nghĩa. Chọn mô hình khác mô hình sinh nếu cần chấm độc lập. Chỉ chấm câu đã sinh thành công. Lỗi của bộ chấm để trống điểm. Nhãn ban đầu ở `judge_correct`, điểm hiện dùng ở `correct`. Đổi điểm trong chi tiết từng câu rồi **Tải JSON** để lưu bản đã sửa. Điểm sửa tay không ghi đè kết quả gốc trên máy chủ.
