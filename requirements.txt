@@ -1,2 +1,4 @@
 # KMAI Web Lab uses the Python 3.11+ standard library.
 # For optional JavaScript/TypeScript and SQL/Cypher parsing, install requirements-scan.txt.
+# For Section 5 validation scripts (summary.py, stats_tests.py), only the Python standard library is required.
+# For local perplexity / NLL evaluation (FPR check), install torch and transformers matching your hardware.

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this repository or its validation scripts, please cite it as below."
+title: "kma-ai-lab: AI Security & RAG/GraphRAG Adversarial Evaluation Suite"
+version: "v7-audit"
+date-released: "2026-12-17"
+authors:
+  - family-names: "Nguyen"
+    given-names: "Dung"
+repository-code: "https://github.com/dungactvn/kma-ai-lab"
