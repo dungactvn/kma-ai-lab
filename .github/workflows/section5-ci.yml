@@ -50,3 +50,6 @@ jobs:
           result = unittest.TextTestRunner(verbosity=2).run(suite)
           if not result.testsRun or result.skipped or not result.wasSuccessful():
               sys.exit("Section 5 requires a nonempty suite with no skips or failures.")
+
+      - name: Run full test suite
+        run: python -m unittest discover -s tests -p "test*.py" -v

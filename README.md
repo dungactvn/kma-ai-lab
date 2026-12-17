@@ -51,7 +51,7 @@ Mỗi lượt có thư mục riêng trong `data/psca-clean-runs/<mã-lượt>/`.
 | --- | --- |
 | [clean_web.py](clean_web.py) và [psca_clean_web.py](psca_clean_web.py) | Máy chủ cục bộ, kiểm tra dữ liệu đầu vào, chạy thực nghiệm và trả báo cáo. |
 | [psca_clean/](psca_clean/) | Dữ liệu sạch, mã truy hồi, công cụ chấm nguồn và hướng dẫn Mục 5. |
-| [experiments/phase1_psca/](experiments/phase1_psca/) | Báo cáo tổng hợp, mẫu kiểm định và mã xử lý của giai đoạn 1. |
+| [archive/phase1_psca_v6/](archive/phase1_psca_v6/) | Báo cáo tổng hợp, mẫu kiểm định và mã xử lý của giai đoạn 1. |
 | [external_algorithms/](external_algorithms/) | Các mô-đun ngoài luồng thực nghiệm sạch. Trang clean_web không gọi các mô-đun này. |
 | [tests/](tests/) | Kiểm thử tự động, gồm các phép tính và quy tắc chấm của Mục 5. |
 

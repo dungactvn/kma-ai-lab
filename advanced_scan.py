@@ -180,6 +180,7 @@ def local_repo(root, relative):
         raise ValueError("Khởi động web_server.py với --scan-root để quét thư mục cục bộ.")
     if not isinstance(relative, str) or (relative != "." and not safe_path(relative)):
         raise ValueError("Nhập đường dẫn tương đối bên dưới --scan-root hoặc dấu chấm.")
+    root = root.resolve()
     project = (root / relative).resolve()
     if not project.is_relative_to(root) or not project.is_dir():
         raise ValueError("Thư mục dự án phải nằm bên dưới --scan-root.")

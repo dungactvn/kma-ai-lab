@@ -67,7 +67,7 @@ def example(cursor, model, frame):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "root"
             root.mkdir()
-            self.assertEqual(local_repo(root, "."), root)
+            self.assertEqual(local_repo(root, "."), root.resolve())
             with self.assertRaises(ValueError):
                 local_repo(root, "../")
             outside = Path(directory) / "outside"
