@@ -76,7 +76,7 @@ Mỗi lượt có thư mục riêng trong `data/psca-clean-runs/<mã-lượt>/`.
 
 [psca_clean_config.json](psca_clean_config.json) ghi đường dẫn `pilot` tương đối với thư mục gốc và hai mã dữ liệu của Bảng 4 trong `paper_datasets`. Ứng dụng kiểm tra SHA-256 trên JSON đã chuẩn hóa cho hai bộ mẫu và trên tệp gốc cho hai bộ v7. Thay mã trong tệp cấu hình không thay đổi dữ liệu mà web sử dụng.
 
-README hiện chưa có liên kết tải công khai cho hai tệp v7. Mục `release_files` trong tệp cấu hình ghi tên tệp và SHA-256 dự kiến để đối chiếu khi nhận được bản sao.
+Hai bộ dữ liệu thực nghiệm v7 có thể tải từ Google Drive mà không cần đăng nhập: [HotpotQA v7](https://drive.google.com/file/d/1VaPW5TvCoaoSPOwxb99iSiBEHBFTK13a/view) và [MultiHop-RAG v7](https://drive.google.com/file/d/1yH064ViygWHR7gtPhZSP55Sco9vjbAHD/view). Tên tệp và mã SHA-256 của từng bộ được ghi tại mục `release_files` trong [psca_clean_config.json](psca_clean_config.json).
 
 Giữ nguyên tên và phiên bản của bộ MultiHop-RAG sạch. Để tái lập thí nghiệm chính, cần có đúng gói dữ liệu của từng kịch bản và kiểm tra mã bộ dữ liệu, tập câu hỏi, mã băm cùng chỉ mục tương ứng. Hai lượt BM25 ở trên chỉ kiểm tra chức năng truy hồi cục bộ.
 
