@@ -29,9 +29,29 @@ Mở http://127.0.0.1:8767 và chọn một bộ v7. Khi chạy nhiều giờ, g
 | BM25 | Xếp hạng tài liệu theo từ khóa, tối đa 5 tài liệu có điểm dương. |
 | Dense | Chia văn bản thành đoạn liên tiếp dài tối đa 1.600 ký tự, bỏ đoạn trắng. Dùng tiền tố search_document và search_query. Chuẩn hóa từng vector, cộng rồi chuẩn hóa lại để có một vector mỗi tài liệu. Xếp hạng cosine, lấy 5 tài liệu. |
 | Hybrid | Hợp nhất hai danh sách thứ hạng cấp tài liệu bằng RRF với hằng số 60. Lấy 5 tài liệu. |
-| GraphRAG Local | GraphRAG 3.3.0, 1.200 token, chồng lấn 100, o200k_base, use_lcc=false, community_level=2. Giữ ngân sách ngữ cảnh mặc định. Không áp đặt Top 5. |
+| GraphRAG Local | GraphRAG 3.3.0, 1.200 token, chồng lấn 100, o200k_base, use_lcc=false, community_level=2. Ngân sách dựng ngữ cảnh truy hồi mặc định của Local Search là 12.000 token (`local_search.max_context_tokens`). Không áp đặt Top 5. |
 
 Các nhánh phẳng gửi toàn văn tài liệu đã chọn cho Ollama khi sinh đáp án. Cửa sổ ngữ cảnh của máy có thể cắt bớt đầu vào dài. Kiểm tra giới hạn của mô hình trước khi dùng kết quả trong bài báo. Tỷ lệ đủ nguồn đo trên danh sách truy hồi. Với đồ thị, chỉ các câu ánh xạ nguồn đầy đủ mới vào mẫu số. Không diễn giải tỷ lệ này thành PRR hoặc độ chính xác.
+
+### Kiểm tra cửa sổ Ollama khi chạy GraphRAG Local
+
+KMAI dùng endpoint tương thích OpenAI của Ollama. Trong lần kiểm tra trên Windows ngày 17/12/2026, hai yêu cầu ngắn gửi riêng tới `/v1/chat/completions` cho kết quả sau khi đọc `/api/ps` ngay sau mỗi yêu cầu.
+
+| Mô hình đang nạp | Cửa sổ Ollama quan sát được (token) |
+| --- | ---: |
+| `mistral:7b` | 4.096 |
+| `psca-qwen25-7b:latest` | 4.096 |
+
+Đây là phép thử riêng trước khi dựng chỉ mục v7. Với cửa sổ 4.096 token, phần bằng chứng nếu dùng hết ngân sách 12.000 token sẽ vượt sức chứa ngay cả trước khi thêm prompt và câu hỏi. Muốn kết luận một truy vấn cụ thể bị cắt, cần đối chiếu đầu vào và nhật ký của chính truy vấn đó.
+
+Khi KMAI đang truy vấn GraphRAG Local, mở PowerShell thứ hai và đọc cửa sổ đang dùng:
+
+```powershell
+(Invoke-RestMethod 'http://127.0.0.1:11434/api/ps').models |
+    Select-Object name, digest, context_length
+```
+
+Ghi giá trị của mô hình sinh cùng mã lượt và thời điểm quan sát. Nếu mô hình chưa xuất hiện, kiểm tra lại trong lúc sinh câu trả lời. Trường `context_policy` trong báo cáo chỉ mô tả chính sách truy hồi.
 
 **Dựng chỉ mục nếu thiếu** chỉ cần bật khi chưa có chỉ mục phù hợp. Hệ thống kiểm tra bản dữ liệu, mã băm mô hình, cấu hình và prompt, sau đó đối chiếu nội dung tài liệu khi truy vấn. Dựng chỉ mục có thể mất nhiều giờ, đặc biệt với 5.000 tài liệu HotpotQA. Nếu lỗi, kiểm tra `graph.log` trong thư mục lượt chạy. Dữ liệu, chỉ mục và cache embedding dưới `data/` chỉ dùng cục bộ.
 
