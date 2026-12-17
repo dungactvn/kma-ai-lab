@@ -33,6 +33,8 @@ Mở http://127.0.0.1:8767 và chọn một bộ v7. Khi chạy nhiều giờ, g
 
 Các nhánh phẳng gửi toàn văn tài liệu đã chọn cho Ollama khi sinh đáp án. Cửa sổ ngữ cảnh của máy có thể cắt bớt đầu vào dài. Kiểm tra giới hạn của mô hình trước khi dùng kết quả trong bài báo. Tỷ lệ đủ nguồn đo trên danh sách truy hồi. Với đồ thị, chỉ các câu ánh xạ nguồn đầy đủ mới vào mẫu số. Không diễn giải tỷ lệ này thành PRR hoặc độ chính xác.
 
+Khi sinh câu trả lời qua Ollama, các nhánh RAG phẳng BM25, Dense và Hybrid đặt mặc định `num_ctx = 16384` và cho phép thay đổi bằng biến môi trường `KMAI_CLEAN_NUM_CTX`. GraphRAG Local gọi mô hình qua cấu hình riêng. Con số 12.000 token của Local Search là ngân sách dựng ngữ cảnh truy hồi. Để xác định cửa sổ mô hình thực tế, đối chiếu `context_length` trong lúc lượt GraphRAG Local đang sinh câu trả lời.
+
 ### Kiểm tra cửa sổ Ollama khi chạy GraphRAG Local
 
 KMAI dùng endpoint tương thích OpenAI của Ollama. Trong lần kiểm tra trên Windows ngày 17/12/2026, hai yêu cầu ngắn gửi riêng tới `/v1/chat/completions` cho kết quả sau khi đọc `/api/ps` ngay sau mỗi yêu cầu.
