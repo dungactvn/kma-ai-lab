@@ -132,3 +132,11 @@ Trước khi chia sẻ mã nguồn, kiểm tra danh sách tệp bằng `git stat
 ## Chuẩn bị đối chứng sạch ngoại tuyến
 
 Xem [hướng dẫn và điều kiện chạy](psca_clean/SECTION5-RUN.md). Hai cấu hình mẫu dùng Ollama cục bộ. Bước `--prepare-only` cần PyYAML và không gọi mô hình. Các bộ mẫu này không dùng để xác minh số liệu chính của bài v7.
+
+## Đối chiếu Mục 5 của PSCA v7
+
+- Bảng 4 dùng mã gói HotpotQA `psca-ds-v2.2.0` và MultiHop-RAG `psca-multihop-rag-150-v1`. Trường `release_files` trong `psca_clean_config.json` ghi phiên bản tệp cụ thể và SHA-256. Tên phiên bản phát hành HotpotQA có thêm hậu tố `+dapandoc-cung-kieu`.
+- Mẫu cũ trong `psca_clean/section5.py` đặt giới hạn ngữ cảnh 4.000 token. Khi báo cáo lượt chính, dùng cấu hình và nhật ký của lượt đó. Tách các lượt sạch Mistral/Qwen khỏi số liệu chính.
+- Mục 7.2 tính PRR nghiêm ngặt theo khẳng định. Mục 7.5 tính ANY_ONE trên 100 truy vấn mục tiêu. Chỉ số đủ nguồn trên 50 truy vấn sạch mỗi bộ đánh giá truy hồi. CD được báo cáo theo điểm phần trăm.
+- [Kiểm định bổ sung](experiments/section5_validation/README.md) công khai hai lượt chấm bằng mô hình. Đồng thuận 23/30, κ = 0,5532. Phân tích phụ trên 21 ca đạt 15/21, κ = 0,2921. Mẫu phân tầng theo nhãn chỉ dùng để mô tả độ đồng thuận trong mẫu.
+- Bảng 10 ghi FPR 127/2.500 (5,08%). Lần kiểm tra bổ sung ghi 130/2.500 (5,20%). Chênh lệch ròng 3 ca. Cần điểm từng tài liệu để xác định những ca đổi trạng thái. Không suy ra DR hoặc AUROC từ tập sạch.
