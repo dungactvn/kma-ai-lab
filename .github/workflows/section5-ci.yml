@@ -36,6 +36,8 @@ jobs:
         run: python -m pip check
       - name: Check JavaScript syntax
         run: node --check static/clean.js
+      - name: Verify published Section 5 validation
+        run: python -B experiments/section5_validation/summary.py
       - name: Run offline Section 5 tests
         shell: python
         run: |

@@ -6,6 +6,8 @@ KMAI cho phép chạy truy hồi trên dữ liệu sạch, đối chiếu nguồ
 
 [Hướng dẫn tái lập đối chứng sạch và kiểm tra báo cáo V7](docs/SECTION5-REPRODUCIBILITY.md)
 
+Để trích dẫn bản mã nguồn đã dùng cho đợt kiểm tra v7, xem [CITATION.cff](CITATION.cff) và tag [`v7-audit`](https://github.com/dungactvn/kma-ai-lab/tree/v7-audit) tại commit [`6636601fe8772210b05765a130255944872c35b0`](https://github.com/dungactvn/kma-ai-lab/commit/6636601fe8772210b05765a130255944872c35b0).
+
 Hai bộ v7 trên web sử dụng 50 truy vấn sạch mỗi bộ. Chỉ số **Đủ nguồn** cho biết có bao nhiêu truy vấn tìm được toàn bộ tài liệu tham chiếu. PRR nghiêm ngặt tại Mục 7.2 được chấm trên từng khẳng định. ANY_ONE tại Mục 7.5 kiểm tra nguồn trích trong câu trả lời trên 100 truy vấn mục tiêu. Báo cáo riêng các lượt đối chứng sạch với Mistral và Qwen. Xem [quy tắc đánh giá nguồn](psca_clean/SECTION5-PRR.md).
 
 ## Cài đặt và chạy
@@ -34,7 +36,13 @@ python3.12 -m venv .venv
 .venv/bin/python -X utf8 clean_web.py --port 8767
 ```
 
-[requirements.txt](requirements.txt) hiện chỉ có chú thích vì máy chủ và BM25 dùng thư viện chuẩn Python. Nếu pip không cài thêm gói nào thì đây là kết quả dự kiến. [requirements-scan.txt](requirements-scan.txt) dành riêng cho các bộ phân tích mã tùy chọn.
+| Chế độ | Phụ thuộc |
+| --- | --- |
+| Web cục bộ và truy hồi BM25 | Python 3.12. [requirements.txt](requirements.txt) chỉ ghi chú vì chế độ này dùng thư viện chuẩn. |
+| Dense hoặc Hybrid | Ollama và mô hình nhúng `nomic-embed-text`. Nếu sinh hoặc chấm câu trả lời, cần thêm `mistral:7b` hoặc `psca-qwen25-7b`. |
+| GraphRAG Local | GraphRAG 3.3.0 trong môi trường Python riêng và các mô hình Ollama theo cấu hình. Xem [hướng dẫn cấu hình](psca_clean/WEB-V7.md). |
+| Kiểm thử ngoại tuyến | Python 3.12, [requirements-test.txt](requirements-test.txt) và Node.js để kiểm tra cú pháp JavaScript. |
+| Bộ phân tích mã tùy chọn | [requirements-scan.txt](requirements-scan.txt). |
 
 ## Kiểm tra lượt chạy đầu tiên
 
@@ -65,6 +73,8 @@ Mỗi lượt có thư mục riêng trong `data/psca-clean-runs/<mã-lượt>/`.
 | MultiHop-RAG, S3-pilot và phân rã thành phần | `psca-multihop-rag-150-v1` | Dùng tệp bên ngoài kho |
 
 [psca_clean_config.json](psca_clean_config.json) ghi đường dẫn `pilot` tương đối với thư mục gốc và hai mã dữ liệu của Bảng 4 trong `paper_datasets`. Ứng dụng kiểm tra SHA-256 trên JSON đã chuẩn hóa cho hai bộ mẫu và trên tệp gốc cho hai bộ v7. Thay mã trong tệp cấu hình không thay đổi dữ liệu mà web sử dụng.
+
+README hiện chưa có liên kết tải công khai cho hai tệp v7. Mục `release_files` trong tệp cấu hình ghi tên tệp và SHA-256 dự kiến để đối chiếu khi nhận được bản sao.
 
 Giữ nguyên tên và phiên bản của bộ MultiHop-RAG sạch. Để tái lập thí nghiệm chính, cần có đúng gói dữ liệu của từng kịch bản và kiểm tra mã bộ dữ liệu, tập câu hỏi, mã băm cùng chỉ mục tương ứng. Hai lượt BM25 ở trên chỉ kiểm tra chức năng truy hồi cục bộ.
 
@@ -105,9 +115,8 @@ Trên Linux và macOS, dùng `.venv/bin/python -m pip install -r requirements-te
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -p "*section5*.py" -v
-.\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -p "test_schema.py"
-.\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -p "test_converters.py"
-.\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -p "test_backup_boundaries.py"
+.\.venv\Scripts\python.exe -X utf8 -B -m unittest discover -s tests -p "test*.py" -v
+.\.venv\Scripts\python.exe -X utf8 -B experiments/section5_validation/summary.py
 ```
 
 Trên Linux hoặc macOS, thay `.\.venv\Scripts\python.exe` bằng `.venv/bin/python`. Windows có thể bỏ qua hai kiểm thử sao lưu nếu tài khoản thiếu quyền tạo liên kết tượng trưng.
