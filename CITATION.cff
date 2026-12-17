@@ -4,6 +4,5 @@ title: "kma-ai-lab: AI Security & RAG/GraphRAG Adversarial Evaluation Suite"
 version: "v7-audit"
 date-released: "2026-12-17"
 authors:
-  - family-names: "Nguyen"
-    given-names: "Dung"
+  - name: "nhomnckh"
 repository-code: "https://github.com/dungactvn/kma-ai-lab"

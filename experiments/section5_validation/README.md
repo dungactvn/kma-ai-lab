@@ -27,3 +27,25 @@ Dòng thứ hai chỉ giữ các ca được AI rà soát xác định là khẳ
 ## Phạm vi kiểm thử mã nguồn
 
 [Workflow CI](../../.github/workflows/section5-ci.yml) chạy kiểm thử ngoại tuyến Mục 5, toàn bộ bộ kiểm thử Python và kiểm tra cú pháp `static/clean.js`. Xem [hướng dẫn kiểm thử](../../README.md#kiểm-thử) để chạy tại máy cá nhân.
+
+## Tính lại FPR từ điểm HotpotQA v7
+
+Từ thư mục gốc, đặt biến PowerShell `$fprDir` trỏ tới thư mục riêng chứa `scores.csv` và `FPR.json` của lần kiểm tra bổ sung.
+
+```powershell
+py -3.12 -X utf8 -B experiments/section5_validation/compare_fpr.py "$fprDir/scores.csv" --report "$fprDir/FPR.json"
+```
+
+Công cụ kiểm tra 5.000 ID, thứ tự chia theo SHA-256, quan hệ giữa max_nll và max_perplexity ở định dạng bốn cột, mã băm CSV và mã phát hành khai báo. Công cụ tính lại ngưỡng cùng số báo động giả rồi đối chiếu với FPR.json và aggregate.json. Nếu chỉ có CSV, bỏ tùy chọn --report và đường dẫn tương ứng. Bước này không chạy lại GPT-2. Hồ sơ chia tập ghi dirty=true nên commit trong hồ sơ chưa mô tả đầy đủ trạng thái mã lúc chia. Cần thêm điểm gốc của Bảng 10 để giải thích chênh lệch.
+
+## So sánh điểm perplexity khi có đủ hai bộ điểm
+
+Chạy từ thư mục gốc với hai tệp CSV riêng tư nằm ngoài kho mã nguồn.
+
+```powershell
+py -3.12 -X utf8 -B experiments/section5_validation/compare_fpr.py D:\PSCA-private\original.csv D:\PSCA-private\replication.csv
+```
+
+Mỗi tệp có dòng đầu `doc_id,ppl` hoặc `split,doc_id,max_nll,max_perplexity` và 5.000 ID sạch duy nhất giống nhau. Giữ nguyên ID dạng chuỗi và độ chính xác của điểm max-window GPT-2 64/16. Kiểm tra riêng mã băm dữ liệu, phiên bản mô hình, tokenizer, cách xử lý cửa sổ cuối và độ chính xác số. Công cụ chỉ đọc điểm có sẵn, không chạy GPT-2. Công cụ chia lại theo SHA-256 của ID, tính ngưỡng hạng gần nhất, dùng phép so sánh lớn hơn nghiêm ngặt và báo số ca khi hoán đổi ngưỡng. Hai danh sách mã băm tương ứng với ca mới báo động và ca hết báo động. Chỉ lưu kết quả chi tiết ở máy cá nhân.
+
+Nếu thiếu dữ liệu gốc, giữ riêng hai kết quả và ghi rõ giới hạn tái lập. Không tái tạo điểm từng tài liệu từ số đếm tổng hợp.
