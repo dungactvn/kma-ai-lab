@@ -2,8 +2,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from code_scanner import scan_code_snippet
-from project_graph import python_project_graph
+from kmai_scanner.code_scanner import scan_code_snippet
+from kmai_scanner.project_graph import python_project_graph
 from lab_database import LabDatabase
 from lab_engine import RunStore
 

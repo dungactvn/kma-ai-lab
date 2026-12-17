@@ -17,16 +17,16 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
-from code_scanner import SEV_RANK, scan_code_snippet
+from kmai_scanner.code_scanner import SEV_RANK, scan_code_snippet
 from job_control import checkpoint
-from js_project_graph import JS_SUFFIXES, js_graph
-from project_graph import function_outline, python_project_graph
+from kmai_scanner.js_project_graph import JS_SUFFIXES, js_graph
+from kmai_scanner.project_graph import function_outline, python_project_graph
 from scan_discovery import RISK, discover, sarif_report
 from sink_repro import MAX_CANDIDATES, RULE_KINDS, SINK_KINDS, verify_candidate
 from sandbox_smoke import IMAGE_ID
 from scan_tools import external_scan
-from query_syntax import parser_status
-from scanner_findings import annotate_source_context, remove_agent_sink_duplicates, remove_unknown_execution_duplicates
+from kmai_scanner.query_syntax import parser_status
+from kmai_scanner.scanner_findings import annotate_source_context, remove_agent_sink_duplicates, remove_unknown_execution_duplicates
 from supply_chain import MODEL_SUFFIX, inventory
 from targets import TargetError
 

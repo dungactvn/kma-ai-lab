@@ -59,7 +59,7 @@ Tham chiếu [Docker CLI](https://docs.docker.com/reference/cli/docker/container
 
 ## Taint Python và lát đồ thị
 
-`project_graph.py` phân giải hàm, phương thức và import. `py_taint.py` theo dõi tham số, giá trị trả về và một số nguồn HTTP, LLM, RAG. Quy tắc bổ sung điểm nhận ở SQL/Cypher, ghi vector, trình nạp pickle/torch, đường dẫn và HTML. Cảnh báo cấu hình gồm debug và CORS wildcard. Các quy tắc là xấp xỉ tĩnh, cần đối chiếu kiểm tra quyền, sanitizer và kiểm soát triển khai.
+`kmai_scanner/project_graph.py` phân giải hàm, phương thức và import. `kmai_scanner/py_taint.py` theo dõi tham số, giá trị trả về và một số nguồn HTTP, LLM, RAG. Quy tắc bổ sung điểm nhận ở SQL/Cypher, ghi vector, trình nạp pickle/torch, đường dẫn và HTML. Cảnh báo cấu hình gồm debug và CORS wildcard. Các quy tắc là xấp xỉ tĩnh, cần đối chiếu kiểm tra quyền, sanitizer và kiểm soát triển khai.
 
 Agent Scan nâng cao chọn phát hiện Semgrep hoặc taint Python/JS, cắt tối đa hai bậc, giới hạn 12 ký hiệu, 20 cạnh và 10.000 byte dữ liệu mỗi lượt. Agent chỉ đọc thông tin cấu trúc và các cạnh được chọn. Scan Code ZIP Python dùng lát đồ thị nếu có phát hiện liên tệp; khi thiếu lát đồ thị, bước tùy chọn chỉ gửi các đoạn trích tĩnh có giới hạn. CLI sandbox chạy mã trong Docker Linux cục bộ, dùng image ID tin cậy và kiểm tra image không tự khai báo volume. Cấu hình vẫn phụ thuộc vào cách ly của Docker host.
 

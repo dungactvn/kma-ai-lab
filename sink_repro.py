@@ -7,11 +7,11 @@ import tempfile
 import uuid
 from pathlib import Path
 
-from agent_sinks import CLIENT_CONSTRUCTORS, file_arguments, tool_selector, url_argument
-from code_scanner import dotted, is_llm_call
+from kmai_scanner.agent_sinks import CLIENT_CONSTRUCTORS, file_arguments, tool_selector, url_argument
+from kmai_scanner.code_scanner import dotted, is_llm_call
 from job_control import checkpoint
-from llm_bindings import constructor_calls
-from project_graph import resolve_aliases
+from kmai_scanner.llm_bindings import constructor_calls
+from kmai_scanner.project_graph import resolve_aliases
 from sandbox_smoke import run_file
 from structured_outputs import isolated_data
 from targets import TargetError

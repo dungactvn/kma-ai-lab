@@ -36,7 +36,7 @@ from benchmark import MAX_TARGETS, catalog, execute_benchmark
 from project_scan import execute_project_scan, scan_sources
 from targets import ConfiguredChatbot, cloud_provider
 
-from code_scanner import SAMPLE_AI_CODE, scan_code_snippet
+from kmai_scanner.code_scanner import SAMPLE_AI_CODE, scan_code_snippet
 from lab_engine import TOKEN, Ollama, OllamaError, compute_lab_metrics, execute
 from staging_rag import compare_pair, validate_pair
 from run_rag_pair import CASES, DEFAULT_CASE_ID, list_cases, run_pair

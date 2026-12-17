@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 
 from advanced_scan import inspect_project
 from chat_transport import read_stream
-from code_scanner import scan_code_snippet
+from kmai_scanner.code_scanner import scan_code_snippet
 from generated_code import benchmark_generated
 from remote_evaluation import CASES, evaluate_remote
 from targets import ConfiguredChatbot, TargetRateLimit

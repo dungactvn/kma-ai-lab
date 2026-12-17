@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 import test_web_server
 
 from advanced_scan import inspect_project
-from code_scanner import scan_code_snippet
+from kmai_scanner.code_scanner import scan_code_snippet
 from evaluate_repro import FIXTURES, evaluate_pilot
 from sink_repro import verify_candidate
 from staging_retest import retest_finding

@@ -1,6 +1,6 @@
 import unittest
 
-from code_scanner import scan_code_snippet
+from kmai_scanner.code_scanner import scan_code_snippet
 
 
 class RequestsToolChecksTests(unittest.TestCase):

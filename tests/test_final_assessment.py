@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from advanced_scan import inspect_project
-from code_scanner import scan_code_snippet
+from kmai_scanner.code_scanner import scan_code_snippet
 from content_safety import CASES, PII_REVIEW, score_content
 from lab_report import render_report
 from project_scan import execute_project_scan

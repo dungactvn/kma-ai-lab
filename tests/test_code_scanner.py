@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from code_scanner import SAMPLE_AI_CODE, SCANNER_VERSION, scan_code_snippet  # noqa: E402
+from kmai_scanner.code_scanner import SAMPLE_AI_CODE, SCANNER_VERSION, scan_code_snippet  # noqa: E402
 
 
 def rules(code):

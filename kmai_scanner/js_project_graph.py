@@ -3,7 +3,7 @@ import posixpath
 import re
 from pathlib import PurePosixPath
 
-from js_taint import js_findings
+from .js_taint import js_findings
 
 JS_SUFFIXES = {".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx"}
 IMPORT = re.compile(r"^import\s+(.*?)\s+from\s+['\"]([^'\"]+)['\"]", re.S)

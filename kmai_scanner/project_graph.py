@@ -4,9 +4,9 @@ import importlib.util
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
-from code_scanner import dotted
-from llm_bindings import constructor_calls
-from url_guards import collect_url_guards
+from .code_scanner import dotted
+from .llm_bindings import constructor_calls
+from .url_guards import collect_url_guards
 
 MAX_FUNCTIONS = 400
 
@@ -98,7 +98,7 @@ def resolve_call(func, call, functions):
 
 def python_project_graph(sources):
     """Compatibility entry point for callers that need graph edges and taint findings."""
-    from py_taint import analyze_python_project
+    from .py_taint import analyze_python_project
     return analyze_python_project(sources)
 
 
