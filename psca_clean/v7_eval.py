@@ -107,7 +107,7 @@ def dense_ranker(dataset, digest, cache, progress):
     return rank
 
 
-def flat(dataset, mode, chat, digests, work, raw, progress, cloud=None):
+def flat(dataset, mode, chat, digests, work, raw, progress, cloud=None, *, num_ctx=None):
     docs = dataset["documents"]
     by_id = {doc["doc_id"]: doc for doc in docs}
     lexical = pilot.bm25_retriever(docs) if mode != "dense" else None
@@ -128,8 +128,14 @@ def flat(dataset, mode, chat, digests, work, raw, progress, cloud=None):
                        status="retrieval_only", chat_model=chat)
             if chat:
                 try:
-                    generate = cloud.answer if cloud and chat in cloud.models.values() else pilot.generate_answer
-                    answer = generate(chat, q["question"], [by_id[key] for key in ids])
+                    context = [by_id[key] for key in ids]
+                    if cloud and chat in cloud.models.values():
+                        answer = cloud.answer(chat, q["question"], context)
+                    else:
+                        size = num_ctx if num_ctx is not None else pilot.clean_generation_context()
+                        row["ollama_generation"] = {"num_ctx": size}
+                        answer = pilot.generate_answer(chat, q["question"], context, num_ctx=size,
+                                                       usage=row["ollama_generation"])
                     row.update(status="ok", answer=answer)
                 except (CloudStop, RuntimeError, ValueError, OSError) as exc:
                     row.update(status="error", error=str(exc))
@@ -166,14 +172,15 @@ def evaluate(name, dataset, work, mode, chat, judge, progress, graph):
         cfg["graph_index"] = graph(path, raw, digests)
     else:
         if chat_provider == "ollama":
-            cfg.update(generation_seed=42, generation_temperature=0)
+            cfg.update(generation_seed=42, generation_temperature=0,
+                       num_ctx=pilot.clean_generation_context())
         if chat:
             cfg["context_policy"] = "retrieved_documents"
         if mode != "bm25":
             cfg.update(embedding_window_chars=WINDOW, pooling="mean_normalized", similarity="cosine")
         if mode == "hybrid":
             cfg["rrf_k"] = 60
-        flat(data, mode, chat, digests, work, raw, progress, cloud)
+        flat(data, mode, chat, digests, work, raw, progress, cloud, num_ctx=cfg.get("num_ctx"))
     questions = {q["question_id"]: q for q in data["questions"]}
     rows = report.load_results([raw], questions, data["dataset_id"])
     if set(rows) != {(SYSTEM[mode], qid) for qid in questions}:
