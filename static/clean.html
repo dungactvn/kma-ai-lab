@@ -20,10 +20,14 @@
     <form id="run">
       <label>Bộ dữ liệu
         <select name="dataset">
-          <option value="smoke">Mẫu 5 câu</option>
-          <option value="multihop-clean">MultiHop-RAG · 25 câu</option>
-          <option value="hotpotqa-v7">HotpotQA v7 · 50 câu sạch</option>
-          <option value="multihop-v7">MultiHop-RAG v7 · 50 câu sạch</option>
+          <optgroup label="Dữ liệu mẫu">
+            <option value="smoke">Mẫu 5 câu</option>
+            <option value="multihop-clean">Mẫu cũ MultiHop-RAG · 25 câu</option>
+          </optgroup>
+          <optgroup label="Dữ liệu v7">
+            <option value="hotpotqa-v7">HotpotQA v7 · 50 câu sạch</option>
+            <option value="multihop-v7">MultiHop-RAG v7 · 50 câu sạch</option>
+          </optgroup>
         </select>
       </label>
       <label>Phương pháp
