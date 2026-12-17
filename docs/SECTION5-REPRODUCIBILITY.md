@@ -90,8 +90,8 @@ Ghi riêng tên mô hình, phiên bản Ollama, GPU, VRAM, thời gian chạy v�
 
 | Hạng mục | Phạm vi tái lập |
 | --- | --- |
-| HotpotQA v7 và MultiHop-RAG v7 | Tải hai tệp gốc qua các liên kết trong [README](../README.md), rồi xác minh đầu vào theo mục 2 của tài liệu này. |
+| HotpotQA v7 và MultiHop-RAG v7 | Hai tệp gốc trên Drive được dẫn trong [README](../README.md). Tên tệp và SHA-256 của cả hai đã được đối chiếu với danh mục hồ sơ hội đồng. Khi tải về, kiểm tra lại theo mục 2 của tài liệu này. |
 | Kiểm định LSR | Có thể tính lại độ đồng thuận và hệ số Cohen’s κ trên 30 cặp nhãn đã ẩn danh từ [gói kiểm định Mục 5](../experiments/section5_validation/). |
 | Hình 1 | Chưa xác nhận được bộ phiếu chấm công khai và các số đếm `P`, `N`, `u` theo từng hệ và từng tầng. Cần các minh chứng này để tính lại PRR, độ phủ và khoảng cận. |
-| Bảng 8–14 | Việc đối chiếu kết quả cần dùng đầu ra gốc và phiếu chấm trong hồ sơ thực nghiệm ngoài kho. Bản phát hành chưa kèm đầy đủ các tệp này. |
+| Bảng 8–14 | Hồ sơ hội đồng lưu đầu ra truy vấn, kết quả chấm và phiếu đối soát cho nhiều lượt thực nghiệm. Danh mục đối chiếu tệp với từng bảng và phạm vi công bố vẫn đang được xác nhận. Bản phát hành trên GitHub chưa kèm đầy đủ các minh chứng này. |
 | `scores.csv` | Bản phát hành chưa kèm điểm perplexity theo từng tài liệu. Cần tệp điểm gốc để tính lại ngưỡng và đối chiếu các trường hợp đổi trạng thái. |
