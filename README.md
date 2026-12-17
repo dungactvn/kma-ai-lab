@@ -6,7 +6,7 @@ KMAI cho phép chạy truy hồi trên dữ liệu sạch, đối chiếu nguồ
 
 [Hướng dẫn tái lập đối chứng sạch và kiểm tra báo cáo V7](docs/SECTION5-REPRODUCIBILITY.md)
 
-Để trích dẫn bản mã nguồn đã dùng cho đợt kiểm tra v7, xem [CITATION.cff](CITATION.cff) và tag [`v7-audit`](https://github.com/dungactvn/kma-ai-lab/tree/v7-audit) tại commit [`6636601fe8772210b05765a130255944872c35b0`](https://github.com/dungactvn/kma-ai-lab/commit/6636601fe8772210b05765a130255944872c35b0).
+Để trích dẫn mã nguồn và công cụ kiểm định Mục 5, xem [CITATION.cff](CITATION.cff) và phiên bản [v7.1.0](https://github.com/dungactvn/kma-ai-lab/tree/v7.1.0). Bản kiểm tra trước đó được lưu tại [v7-audit](https://github.com/dungactvn/kma-ai-lab/tree/v7-audit).
 
 Hai bộ v7 trên web sử dụng 50 truy vấn sạch mỗi bộ. Chỉ số **Đủ nguồn** cho biết có bao nhiêu truy vấn tìm được toàn bộ tài liệu tham chiếu. PRR nghiêm ngặt tại Mục 7.2 được chấm trên từng khẳng định. ANY_ONE tại Mục 7.5 kiểm tra nguồn trích trong câu trả lời trên 100 truy vấn mục tiêu. Báo cáo riêng các lượt đối chứng sạch với Mistral và Qwen. Xem [quy tắc đánh giá nguồn](psca_clean/SECTION5-PRR.md).
 
